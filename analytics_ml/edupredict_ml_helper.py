@@ -350,6 +350,42 @@ def run_pipeline() -> dict[str, Any]:
         else:
             tier = "Low"
 
+        # Determine anomaly reason if flagged
+        if is_anom:
+            if row["gpa"] >= 2.5 and row["avg_attendance_pct"] < 65.0:
+                anomaly_reason = "Sudden Engagement Drop (High Prior GPA)"
+            elif row["avg_attendance_pct"] < 55.0 and row["weekly_logins"] <= 2:
+                anomaly_reason = "Severe Attendance & LMS Disengagement"
+            else:
+                anomaly_reason = "Multi-Feature Statistical Outlier"
+        else:
+            anomaly_reason = "Normal"
+
+        # Determine primary risk driver
+        if row["avg_attendance_pct"] < 62.0 or row["max_missed_streak"] >= 5:
+            primary_risk_driver = "Low Attendance & High Streak"
+        elif row["weekly_logins"] <= 3 or row["late_ratio"] >= 0.35:
+            primary_risk_driver = "Low LMS Engagement & Late Tasks"
+        elif pred_gpa < 2.05 or row["gpa"] < 2.05:
+            primary_risk_driver = "Academic Performance (GPA < 2.05)"
+        elif tier == "Medium":
+            primary_risk_driver = "Moderate Engagement Disconnect"
+        else:
+            primary_risk_driver = "Consistent Engagement & Grades"
+
+        # Actionable intervention recommendation
+        if tier == "High" or is_anom:
+            if "Attendance" in primary_risk_driver or "Sudden" in anomaly_reason:
+                recommended_action = "Urgent advisor outreach regarding missed lectures and attendance recovery plan."
+            elif "LMS" in primary_risk_driver:
+                recommended_action = "Contact student regarding LMS accessibility and provide assignment timeline assistance."
+            else:
+                recommended_action = "Recommend department academic tutoring and faculty office hour check-in."
+        elif tier == "Medium":
+            recommended_action = "Monitor weekly logins and attendance; provide peer study group info."
+        else:
+            recommended_action = "On track; recognize positive academic progress."
+
         student_predictions.append({
             "student_id": row["student_id"],
             "name": row["name"],
@@ -364,8 +400,11 @@ def run_pipeline() -> dict[str, Any]:
             "risk_score": risk_score,
             "dropout_probability": prob,
             "risk_tier": tier,
+            "primary_risk_driver": primary_risk_driver,
             "anomaly_score": anom_score,
             "is_anomaly": is_anom,
+            "anomaly_reason": anomaly_reason,
+            "recommended_action": recommended_action,
         })
 
     # (c) Course Demand Forecasting

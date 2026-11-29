@@ -244,3 +244,42 @@ tbody tr:hover { background: #f8fafc; cursor: pointer; }
   .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .nav-list { flex-direction: row; flex-wrap: wrap; }
 }
+
+/* Quick-Start Hub & Diagnostics */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.75rem;
+}
+.stack-item {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.stack-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.stack-item code {
+  background: #0f172a;
+  color: #38bdf8;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  overflow-x: auto;
+  user-select: all;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}

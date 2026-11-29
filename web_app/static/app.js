@@ -223,6 +223,7 @@ async function loadStudentsTable() {
         <td>${s.weekly_logins}</td>
         <td>${s.risk_score}</td>
         <td><span class="badge ${badgeClass(s.risk_tier)}">${s.risk_tier}</span></td>
+        <td><span class="muted" style="font-size:0.8rem;">${s.primary_risk_driver || "Normal"}</span></td>
         <td>${s.is_anomaly ? '<span class="badge badge-high">Anomaly</span>' : '<span class="muted">Normal</span>'}</td>
       </tr>`
     )
@@ -237,18 +238,59 @@ async function openStudentModal(sid) {
   const data = await api(`/api/student/${sid}`);
   const p = data.profile;
   el("modal-student-title").textContent = `${p.student_id} — ${p.name}`;
+
+  const anomSection = p.is_anomaly
+    ? `<div class="item-card" style="border-color: #fca5a5; background: #fff5f5;">
+         <div>
+           <strong style="color: #b91c1c;">Anomaly Diagnosis: ${p.anomaly_reason || "Statistical Outlier"}</strong>
+           <div class="muted">Anomaly score: ${p.anomaly_score} (Diverges significantly from peer cohort baseline)</div>
+         </div>
+         <span class="badge badge-high">Outlier</span>
+       </div>`
+    : "";
+
+  const recSection = p.recommended_action
+    ? `<div class="item-card" style="background: #f0fdf4; border-color: #bbf7d0;">
+         <div>
+           <strong style="color: #166534;">Recommended Intervention:</strong>
+           <div class="muted">${p.recommended_action}</div>
+         </div>
+       </div>`
+    : "";
+
   el("modal-student-body").innerHTML = `
     <div class="item-card">
       <div><strong>Department:</strong> ${p.department} (${p.enrollment_year})</div>
       <span class="badge ${badgeClass(p.risk_tier)}">${p.risk_tier} Risk (${p.risk_score})</span>
     </div>
+    <div class="item-card">
+      <div><strong>Primary Risk Driver:</strong> ${p.primary_risk_driver || "Normal Engagement"}</div>
+      <div class="muted">Dropout Probability: <strong>${Math.round(p.dropout_probability * 100)}%</strong></div>
+    </div>
+    ${anomSection}
+    ${recSection}
     <p class="muted">Actual GPA: <strong>${p.actual_gpa}</strong> | Predicted GPA: <strong>${p.predicted_gpa}</strong> | Avg Attendance: <strong>${p.avg_attendance_pct}%</strong> | Weekly Logins: <strong>${p.weekly_logins}</strong></p>
-    <h4>Course Attendance</h4>
+    <h4>Course Attendance Records</h4>
     ${data.attendance_records
-      .map((a) => `<div class="item-card"><span>${a.course_id}</span><span>${a.attendance_pct || "N/A"}% (streak: ${a.missed_classes_streak || 0})</span></div>`)
+      .map((a) => `<div class="item-card"><span>${a.course_id}</span><span>${a.attendance_pct || "N/A"}% (missed streak: ${a.missed_classes_streak || 0})</span></div>`)
       .join("")}
+    <div class="modal-actions">
+      <button id="modal-intervene-btn" class="btn btn-primary btn-sm" data-sid="${p.student_id}">Open Intervention Ticket</button>
+    </div>
   `;
+
   el("student-modal").classList.remove("hidden");
+
+  const interveneBtn = el("modal-intervene-btn");
+  if (interveneBtn) {
+    interveneBtn.addEventListener("click", () => {
+      el("student-modal").classList.add("hidden");
+      switchView("alerts-support");
+      el("tkt-student-id").value = p.student_id;
+      el("tkt-subject").value = `Intervention for ${p.student_id} (${p.primary_risk_driver || "Academic Support"})`;
+      el("tkt-notes").value = `Recommended action: ${p.recommended_action || "Advisor outreach required."}`;
+    });
+  }
 }
 
 async function loadStudentSelf() {
@@ -269,9 +311,32 @@ async function loadStudentSelf() {
     .map((a) => `<div class="item-card"><strong>${a.course_id}</strong><span>${a.attendance_pct || "N/A"}% attendance</span></div>`)
     .join("");
 
-  el("student-self-alerts").innerHTML = data.alerts.length
-    ? data.alerts.map((a) => `<div class="item-card"><span>${a.reason}</span><span class="badge ${badgeClass(a.severity)}">${a.status}</span></div>`).join("")
-    : `<p class="muted">No active academic alerts. Keep up the great work!</p>`;
+  const advice = p.recommended_action
+    ? `<div class="item-card" style="background: #f0fdf4; border-color: #bbf7d0;">
+         <div>
+           <strong style="color: #166534;">Diagnostic Guidance:</strong>
+           <div class="muted">${p.recommended_action}</div>
+         </div>
+       </div>`
+    : "";
+
+  el("student-self-alerts").innerHTML = `
+    ${advice}
+    ${data.alerts.length
+      ? data.alerts.map((a) => `<div class="item-card"><span>${a.reason}</span><span class="badge ${badgeClass(a.severity)}">${a.status}</span></div>`).join("")
+      : `<p class="muted">No active academic alerts. Keep up the great work!</p>`}
+  `;
+
+  const helpBtn = el("student-help-btn");
+  if (helpBtn) {
+    helpBtn.onclick = () => {
+      switchView("alerts-support");
+      el("tkt-student-id").value = p.student_id;
+      el("tkt-category").value = "academic";
+      el("tkt-subject").value = `Tutoring & Study Advice Request (${p.student_id})`;
+      el("tkt-notes").value = "I would like to request academic tutoring or an advisor meeting for my courses.";
+    };
+  }
 }
 
 async function loadCourseDemand() {

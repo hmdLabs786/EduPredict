@@ -134,6 +134,7 @@
                   <th>Logins/wk</th>
                   <th>Risk Score</th>
                   <th>Risk Tier</th>
+                  <th>Primary Risk Driver</th>
                   <th>Anomaly</th>
                 </tr>
               </thead>
@@ -152,8 +153,11 @@
             <div id="student-self-courses" class="stack"></div>
           </div>
           <div class="card">
-            <h3>Personal Alerts &amp; Recommendations</h3>
+            <h3>Personal Alerts &amp; Diagnostic Guidance</h3>
             <div id="student-self-alerts" class="stack"></div>
+            <div class="mt-lg">
+              <button id="student-help-btn" class="btn btn-primary btn-sm">Request Tutoring / Advisor Outreach</button>
+            </div>
           </div>
         </div>
       </section>
@@ -166,6 +170,9 @@
             <div class="btn-group">
               <a href="/api/export/students" class="btn btn-outline btn-sm">Export Predictions CSV</a>
               <a href="/api/export/courses" class="btn btn-outline btn-sm">Export Course Demand CSV</a>
+              <a href="/api/export/anomalies" class="btn btn-outline btn-sm">Export Anomalies CSV</a>
+              <a href="/api/export/overview" class="btn btn-outline btn-sm">Export Overview KPIs CSV</a>
+              <a href="/api/export/master" class="btn btn-outline btn-sm">Export Full Master CSV</a>
             </div>
           </div>
           <div class="table-wrap">
@@ -199,6 +206,28 @@
           <div class="card">
             <h3>Recent LMS Stream Batches &amp; Anomalies</h3>
             <div id="pipeline-stream" class="stack"></div>
+          </div>
+        </div>
+        <div class="card mt-lg">
+          <h3>Big Data Stack &amp; Terminal Quick-Start Hub</h3>
+          <p class="muted">Run distributed pipeline services alongside the web portal:</p>
+          <div class="stack-grid">
+            <div class="stack-item">
+              <span class="stack-badge">Hadoop / HDFS</span>
+              <code>./hadoop_impala/hdfs_ingest.sh --stream</code>
+            </div>
+            <div class="stack-item">
+              <span class="stack-badge">Apache Impala</span>
+              <code>impala-shell -f hadoop_impala/analytics_queries.sql</code>
+            </div>
+            <div class="stack-item">
+              <span class="stack-badge">MongoDB</span>
+              <code>mongosh "mongodb://localhost:27017/edupredict" mongodb/seed_mongodb.js</code>
+            </div>
+            <div class="stack-item">
+              <span class="stack-badge">Tableau Exports</span>
+              <code>python3 tableau/prepare_tableau_data.py</code>
+            </div>
           </div>
         </div>
       </section>

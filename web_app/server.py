@@ -365,6 +365,15 @@ class EduPredictHandler(BaseHTTPRequestHandler):
         if path == "/api/export/courses":
             return self._send_file(PROCESSED_DIR / "course_demand_forecast.csv", "course_demand_forecast.csv")
 
+        if path == "/api/export/anomalies":
+            return self._send_file(PROJECT_ROOT / "tableau" / "exports" / "tableau_anomalies.csv", "tableau_anomalies.csv")
+
+        if path == "/api/export/overview":
+            return self._send_file(PROJECT_ROOT / "tableau" / "exports" / "tableau_overview_kpis.csv", "tableau_overview_kpis.csv")
+
+        if path == "/api/export/master":
+            return self._send_file(PROJECT_ROOT / "tableau" / "exports" / "tableau_student_risk_master.csv", "tableau_student_risk_master.csv")
+
         return self._send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
 
     def do_POST(self) -> None:

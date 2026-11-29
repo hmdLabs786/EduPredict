@@ -88,19 +88,24 @@ def main() -> None:
             "risk_score": float(p["risk_score"]),
             "dropout_probability": float(p["dropout_probability"]),
             "risk_tier": p["risk_tier"],
+            "primary_risk_driver": p.get("primary_risk_driver", "Normal"),
             "anomaly_score": float(p["anomaly_score"]),
             "is_anomaly": int(p["is_anomaly"]),
+            "anomaly_reason": p.get("anomaly_reason", "Normal"),
+            "recommended_action": p.get("recommended_action", "On track"),
         }
         student_master.append(row)
         dept_buckets[dept].append(row)
 
         if row["is_anomaly"] == 1:
-            if row["actual_gpa"] >= 2.5 and row["avg_attendance_pct"] < 65.0:
-                reason = "Sudden Engagement Drop (High Prior GPA)"
-            elif row["avg_attendance_pct"] < 55.0 and row["weekly_logins"] <= 2:
-                reason = "Severe Attendance & LMS Disengagement"
-            else:
-                reason = "Multi-Feature Statistical Outlier"
+            reason = row["anomaly_reason"]
+            if reason == "Normal":
+                if row["actual_gpa"] >= 2.5 and row["avg_attendance_pct"] < 65.0:
+                    reason = "Sudden Engagement Drop (High Prior GPA)"
+                elif row["avg_attendance_pct"] < 55.0 and row["weekly_logins"] <= 2:
+                    reason = "Severe Attendance & LMS Disengagement"
+                else:
+                    reason = "Multi-Feature Statistical Outlier"
             anomalies.append({
                 "student_id": row["student_id"],
                 "name": row["name"],

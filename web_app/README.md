@@ -28,3 +28,10 @@ Then open `http://127.0.0.1:8080` in your browser and click any of the **4 Quick
 ## Data Source Behavior
 - If `pymongo` is installed and MongoDB is running at `mongodb://localhost:27017`, the server detects it (`source=mongodb`).
 - Otherwise, it automatically falls back to `/data/*.csv` and `/data/processed/*.json`, persisting alerts, rules, and support tickets in `web_app/local_state.json`.
+
+## Export & API Endpoints
+- `/api/export/students` — Student ML predictions CSV
+- `/api/export/courses` — Course demand forecast CSV
+- `/api/export/anomalies` — Flagged student anomalies CSV
+- `/api/export/overview` — Institutional overview & department KPIs CSV
+- `/api/export/master` — Full denormalized Tableau master CSV
