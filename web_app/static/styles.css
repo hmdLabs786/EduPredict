@@ -227,6 +227,7 @@ tbody tr:hover { background: #f8fafc; cursor: pointer; }
   display: grid; place-items: center;
   padding: 1rem;
   z-index: 50;
+  cursor: pointer;
 }
 .modal-card {
   width: 100%; max-width: 560px;
@@ -235,6 +236,7 @@ tbody tr:hover { background: #f8fafc; cursor: pointer; }
   padding: 1.25rem;
   max-height: 85vh;
   overflow-y: auto;
+  cursor: default;
 }
 
 @media (max-width: 820px) {

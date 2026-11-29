@@ -107,6 +107,9 @@ async function setupShell() {
   el("data-source-pill").textContent = `Source: ${health.data_source} (${health.students_count} students)`;
 
   const navItems = ROLE_NAV[user.role] || ROLE_NAV.student;
+  if (user.student_id) {
+    el("tkt-student-id").value = user.student_id;
+  }
   const navEl = el("sidebar-nav");
   navEl.innerHTML = navItems
     .map((item) => `<button class="nav-item" data-view="${item.id}">${item.label}</button>`)
@@ -388,7 +391,18 @@ el("logout-btn").addEventListener("click", () => {
   el(id).addEventListener("change", loadStudentsTable);
 });
 
+// Modal close handlers (button, backdrop click, Escape key)
 el("modal-close").addEventListener("click", () => el("student-modal").classList.add("hidden"));
+el("student-modal").addEventListener("click", (e) => {
+  if (e.target === el("student-modal")) {
+    el("student-modal").classList.add("hidden");
+  }
+});
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !el("student-modal").classList.contains("hidden")) {
+    el("student-modal").classList.add("hidden");
+  }
+});
 
 el("ticket-form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -407,6 +421,7 @@ el("ticket-form").addEventListener("submit", async (e) => {
   const msg = el("ticket-msg");
   msg.textContent = "Support ticket submitted successfully.";
   msg.classList.remove("hidden");
+  setTimeout(() => msg.classList.add("hidden"), 3500);
   loadAlertsAndTickets();
 });
 
@@ -423,4 +438,5 @@ el("rules-form").addEventListener("submit", async (e) => {
   const msg = el("rules-msg");
   msg.textContent = "Alert rules saved.";
   msg.classList.remove("hidden");
+  setTimeout(() => msg.classList.add("hidden"), 3500);
 });
