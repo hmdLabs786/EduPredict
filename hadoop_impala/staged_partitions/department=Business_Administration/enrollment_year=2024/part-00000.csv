@@ -1,0 +1,43 @@
+student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
+STU0043,Oliver Lewis,20,Female,Business Administration,2024,3.01,High
+STU0064,Mateo Lee,18,Male,Business Administration,2024,2.97,High
+STU0067,Aarav Young,,Male,Business Administration,2024,3.43,Middle
+STU0086,Aisha Jackson,20,Male,Business Administration,2024,2.98,High
+STU0090,Ethan Davis,19,Female,Business Administration,2024,1.58,Middle
+STU0142,Samuel Young,20,Male,Business Administration,2024,3.09,Upper-Middle
+STU0159,Nadia Lewis,23,Male,Business Administration,2024,3.68,Lower-Middle
+STU0160,Isabella Singh,20,Male,Business Administration,2024,1.66,Upper-Middle
+STU0213,Ananya Garcia,25,Male,Business Administration,2024,2.96,Middle
+STU0273,Mateo Williams,20,Male,Business Administration,2024,3.24,Middle
+STU0366,Fatima Johnson,26,Female,Business Administration,2024,3.34,Upper-Middle
+STU0367,Leo Ali,20,Male,Business Administration,2024,3.87,Lower-Middle
+STU0403,Nadia Rodriguez,20,Male,Business Administration,2024,2.52,Middle
+STU0411,Grace Singh,18,Non-Binary,Business Administration,2024,2.84,Middle
+STU0435,,20,Non-Binary,Business Administration,2024,3.33,Low
+STU0458,Benjamin Wilson,19,Female,Business Administration,2024,2.77,High
+STU0459,,20,Female,Business Administration,2024,3.16,Middle
+STU0461,Zara Martinez,19,Female,Business Administration,2024,3.21,Upper-Middle
+STU0490,Isabella Scott,20,Male,Business Administration,2024,2.86,Low
+STU0514,Daniel Thomas,22,Male,Business Administration,2024,3.48,High
+STU0528,Elijah Anderson,22,Male,Business Administration,2024,3.53,Low
+STU0552,Owen Wright,25,Female,Business Administration,2024,2.41,Low
+STU0556,Owen Lee,18,Male,Business Administration,2024,3.13,Upper-Middle
+STU0574,Mateo Chen,20,Male,Business Administration,2024,3.68,Middle
+STU0598,Fatima Taylor,18,Female,Business Administration,2024,2.89,Middle
+STU0641,Oliver Jackson,19,Male,Business Administration,2024,3.1,Middle
+STU0663,Ethan Ali,20,Male,Business Administration,2024,2.77,
+STU0679,Maya Miller,21,Female,Business Administration,2024,3.9,Low
+STU0689,Ananya Rodriguez,,Male,Business Administration,2024,4.0,Lower-Middle
+STU0706,Priya Kim,25,Female,Business Administration,2024,3.3,
+STU0750,Olivia Davis,19,,Business Administration,2024,4.0,Middle
+STU0762,Layla Garcia,19,Female,Business Administration,2024,3.62,Low
+STU0766,Daniel Scott,25,Female,Business Administration,2024,3.49,Middle
+STU0783,Nadia Jackson,20,Male,Business Administration,2024,2.77,Upper-Middle
+STU0810,Noah Wilson,22,,Business Administration,2024,2.31,Lower-Middle
+STU0814,Aisha Chen,23,Male,Business Administration,2024,3.22,Upper-Middle
+STU0819,Fatima Moore,22,Female,Business Administration,2024,2.88,Middle
+STU0824,Meera Scott,21,,Business Administration,2024,3.3,Upper-Middle
+STU0841,Hannah Lewis,23,Male,Business Administration,2024,3.14,Lower-Middle
+STU0863,Meera Lee,21,Non-Binary,Business Administration,2024,3.73,Upper-Middle
+STU0870,Elijah Rodriguez,20,Male,Business Administration,2024,2.76,Lower-Middle
+STU0979,,19,Female,Business Administration,2024,2.48,Lower-Middle

@@ -1,0 +1,91 @@
+student_id,name,department,actual_gpa,avg_attendance_pct,max_missed_streak,weekly_logins,risk_score,risk_tier,anomaly_score,anomaly_reason
+STU0007,Meera Williams,Data Science,1.42,40.23,9,1.0,89.2,High,2.94,Severe Attendance & LMS Disengagement
+STU0026,Noah Taylor,Mechanical Engineering,1.49,49.77,12,0.0,89.2,High,2.811,Severe Attendance & LMS Disengagement
+STU0028,Layla Ali,Computer Science,1.68,60.1,13,2.0,88.8,High,2.617,Multi-Feature Statistical Outlier
+STU0031,Daniel Brown,Data Science,1.48,40.97,14,3.0,92.6,High,3.003,Multi-Feature Statistical Outlier
+STU0033,Hannah Kim,Psychology,1.08,54.0,14,2.0,90.2,High,2.728,Severe Attendance & LMS Disengagement
+STU0045,Samuel Khan,Mechanical Engineering,1.65,39.74,13,1.0,89.8,High,2.944,Severe Attendance & LMS Disengagement
+STU0047,Mateo Williams,Mechanical Engineering,1.52,55.65,13,0.0,89.1,High,3.097,Multi-Feature Statistical Outlier
+STU0072,Meera King,Data Science,1.56,44.86,9,2.0,89.5,High,3.095,Severe Attendance & LMS Disengagement
+STU0081,Samuel King,Mechanical Engineering,1.22,54.38,11,0.0,71.0,High,2.051,Severe Attendance & LMS Disengagement
+STU0086,Aisha Jackson,Business Administration,2.98,76.85,0,21.0,6.0,Low,1.397,Multi-Feature Statistical Outlier
+STU0090,Ethan Davis,Business Administration,1.58,49.12,12,1.0,88.8,High,2.573,Severe Attendance & LMS Disengagement
+STU0095,Ananya Wright,Data Science,1.28,48.47,12,0.0,91.1,High,2.919,Severe Attendance & LMS Disengagement
+STU0096,Owen Taylor,Data Science,1.51,51.57,8,1.0,85.6,High,2.467,Severe Attendance & LMS Disengagement
+STU0100,Benjamin Scott,Electrical Engineering,1.92,54.12,11,0.0,75.1,High,2.163,Severe Attendance & LMS Disengagement
+STU0105,James Anderson,Computer Science,1.67,42.08,6,3.0,88.0,High,2.969,Multi-Feature Statistical Outlier
+STU0115,James Ali,Data Science,1.28,55.62,11,2.0,83.0,High,2.194,Multi-Feature Statistical Outlier
+STU0128,Lucas Thomas,Computer Science,1.38,47.23,12,1.0,88.6,High,2.865,Severe Attendance & LMS Disengagement
+STU0143,Maya Rodriguez,Computer Science,1.34,45.03,14,1.0,92.2,High,3.152,Severe Attendance & LMS Disengagement
+STU0160,Isabella Singh,Business Administration,1.66,40.15,13,0.0,88.6,High,2.602,Severe Attendance & LMS Disengagement
+STU0164,Elijah Garcia,Computer Science,2.05,38.12,14,0.0,91.1,High,2.883,Severe Attendance & LMS Disengagement
+STU0197,Grace Scott,Mechanical Engineering,1.31,44.66,14,1.0,90.4,High,2.915,Severe Attendance & LMS Disengagement
+STU0204,Aisha Scott,Electrical Engineering,2.95,51.92,14,0.0,80.9,High,2.436,Sudden Engagement Drop (High Prior GPA)
+STU0221,Samuel Ali,Mechanical Engineering,1.59,45.9,10,1.0,88.8,High,2.824,Severe Attendance & LMS Disengagement
+STU0224,Hannah Jackson,Electrical Engineering,2.05,40.92,12,3.0,89.4,High,2.592,Multi-Feature Statistical Outlier
+STU0226,Oliver Moore,Data Science,1.6,48.38,13,10.0,90.3,High,3.201,Multi-Feature Statistical Outlier
+STU0229,James Ali,Computer Science,1.48,62.12,14,0.0,85.8,High,2.468,Multi-Feature Statistical Outlier
+STU0239,Lucas Scott,Mechanical Engineering,1.95,36.83,13,1.0,90.2,High,3.022,Severe Attendance & LMS Disengagement
+STU0251,Zara Taylor,Psychology,1.55,57.33,13,2.0,89.2,High,2.624,Multi-Feature Statistical Outlier
+STU0271,Daniel Scott,Psychology,1.77,44.35,14,0.0,90.4,High,3.291,Severe Attendance & LMS Disengagement
+STU0282,Caleb Lewis,Psychology,1.62,33.1,14,10.0,89.0,High,2.929,Multi-Feature Statistical Outlier
+STU0285,Mateo Walker,Business Administration,2.91,40.17,14,0.0,90.3,High,3.181,Sudden Engagement Drop (High Prior GPA)
+STU0301,Ethan Davis,Mechanical Engineering,0.82,46.36,13,10.0,80.4,High,2.297,Multi-Feature Statistical Outlier
+STU0313,Caleb Wilson,Psychology,2.65,88.38,2,16.0,6.0,Low,1.582,Multi-Feature Statistical Outlier
+STU0345,Ananya Anderson,Computer Science,1.39,42.75,7,1.0,62.0,High,2.177,Severe Attendance & LMS Disengagement
+STU0348,Layla Jackson,Computer Science,3.11,90.53,1,19.0,4.4,Low,1.731,Multi-Feature Statistical Outlier
+STU0349,Oliver Jackson,Mechanical Engineering,2.05,55.42,12,0.0,86.1,High,2.45,Multi-Feature Statistical Outlier
+STU0353,Sebastian Lewis,Mechanical Engineering,3.19,55.65,14,1.0,87.0,High,2.506,Sudden Engagement Drop (High Prior GPA)
+STU0368,Owen Clark,Data Science,1.62,38.88,11,0.0,88.7,High,2.67,Severe Attendance & LMS Disengagement
+STU0371,Olivia Martinez,Electrical Engineering,1.62,51.0,13,1.0,88.6,High,2.632,Severe Attendance & LMS Disengagement
+STU0388,Chloe Davis,Psychology,1.28,52.4,14,0.0,87.5,High,2.524,Severe Attendance & LMS Disengagement
+STU0390,Caleb Wright,Mechanical Engineering,1.65,58.85,13,1.0,86.8,High,2.491,Multi-Feature Statistical Outlier
+STU0430,Daniel Scott,Psychology,1.74,62.67,11,1.0,54.7,Medium,1.988,Multi-Feature Statistical Outlier
+STU0433,Mateo Kim,Psychology,1.97,44.12,11,1.0,91.4,High,3.106,Severe Attendance & LMS Disengagement
+STU0460,Sebastian Jackson,Psychology,2.83,38.97,9,0.0,88.2,High,2.857,Sudden Engagement Drop (High Prior GPA)
+STU0471,Isabella Harris,Mechanical Engineering,1.9,53.5,13,2.0,72.1,High,2.307,Severe Attendance & LMS Disengagement
+STU0518,Samuel Patel,Electrical Engineering,1.22,52.64,13,2.0,88.9,High,2.606,Severe Attendance & LMS Disengagement
+STU0534,Hannah Hall,Computer Science,3.19,91.38,1,12.0,5.2,Low,1.329,Multi-Feature Statistical Outlier
+STU0550,Daniel Scott,Psychology,1.57,43.88,14,0.0,90.8,High,3.208,Severe Attendance & LMS Disengagement
+STU0559,Hannah Jackson,Business Administration,1.62,44.0,13,10.0,89.2,High,2.775,Multi-Feature Statistical Outlier
+STU0566,Owen Walker,Business Administration,1.16,49.23,11,2.0,89.5,High,3.099,Severe Attendance & LMS Disengagement
+STU0575,Samuel Khan,Business Administration,1.44,39.54,14,1.0,90.1,High,2.898,Severe Attendance & LMS Disengagement
+STU0592,Samuel Williams,Business Administration,3.08,45.12,12,3.0,88.6,High,2.742,Sudden Engagement Drop (High Prior GPA)
+STU0604,Liam Thomas,Psychology,3.19,39.85,13,0.0,89.8,High,3.072,Sudden Engagement Drop (High Prior GPA)
+STU0605,Aarav Chen,Psychology,3.01,46.62,9,2.0,89.6,High,2.879,Sudden Engagement Drop (High Prior GPA)
+STU0617,Daniel Scott,Electrical Engineering,2.02,51.83,13,10.0,83.9,High,2.206,Multi-Feature Statistical Outlier
+STU0619,Caleb Torres,Psychology,1.08,40.58,14,2.0,91.4,High,3.435,Severe Attendance & LMS Disengagement
+STU0634,Priya Wright,Computer Science,1.73,50.3,14,1.0,89.0,High,3.099,Severe Attendance & LMS Disengagement
+STU0644,Isabella Wright,Psychology,1.8,51.23,14,2.0,74.9,High,2.356,Severe Attendance & LMS Disengagement
+STU0655,Ethan Wilson,Business Administration,1.47,46.52,12,3.0,90.3,High,2.846,Multi-Feature Statistical Outlier
+STU0658,Isabella Martinez,Mechanical Engineering,2.7,84.74,2,18.0,5.9,Low,1.425,Multi-Feature Statistical Outlier
+STU0666,Ananya Wright,Electrical Engineering,1.05,44.48,12,1.0,90.9,High,3.315,Severe Attendance & LMS Disengagement
+STU0678,Nadia Kim,Psychology,1.05,39.4,13,1.0,89.2,High,3.101,Severe Attendance & LMS Disengagement
+STU0693,Layla Taylor,Data Science,1.78,52.92,10,0.0,87.9,High,2.939,Severe Attendance & LMS Disengagement
+STU0715,Chloe Kim,Computer Science,1.66,43.17,12,1.0,88.3,High,2.66,Severe Attendance & LMS Disengagement
+STU0719,Priya Kim,Mechanical Engineering,1.58,58.67,14,2.0,89.8,High,3.066,Multi-Feature Statistical Outlier
+STU0722,Daniel Scott,Computer Science,1.63,51.43,13,0.0,90.7,High,2.959,Severe Attendance & LMS Disengagement
+STU0724,Sophia Torres,Data Science,2.17,85.96,1,18.0,4.9,Low,1.374,Multi-Feature Statistical Outlier
+STU0726,Sebastian Martinez,Psychology,3.31,89.55,1,20.0,4.8,Low,1.713,Multi-Feature Statistical Outlier
+STU0734,Sebastian Wilson,Psychology,3.47,50.04,13,1.0,91.1,High,2.93,Sudden Engagement Drop (High Prior GPA)
+STU0737,Isabella Kim,Psychology,2.4,85.53,2,18.0,4.7,Low,1.29,Multi-Feature Statistical Outlier
+STU0748,Aisha Davis,Business Administration,1.61,44.6,9,1.0,89.5,High,3.112,Severe Attendance & LMS Disengagement
+STU0755,Ananya Lee,Data Science,3.49,65.2,14,1.0,65.3,High,2.242,Multi-Feature Statistical Outlier
+STU0759,Maya Wilson,Electrical Engineering,1.79,55.76,12,1.0,82.2,High,2.611,Multi-Feature Statistical Outlier
+STU0760,Sebastian Garcia,Data Science,0.77,42.78,12,1.0,78.9,High,2.176,Severe Attendance & LMS Disengagement
+STU0778,Priya Clark,Psychology,1.42,53.1,10,2.0,78.7,High,2.327,Severe Attendance & LMS Disengagement
+STU0781,Owen Lewis,Psychology,3.29,87.75,3,20.0,5.1,Low,1.558,Multi-Feature Statistical Outlier
+STU0782,Chloe Anderson,Business Administration,3.36,46.68,14,3.0,90.0,High,2.777,Sudden Engagement Drop (High Prior GPA)
+STU0826,Sophia Rodriguez,Electrical Engineering,2.84,43.74,13,0.0,90.2,High,3.119,Sudden Engagement Drop (High Prior GPA)
+STU0827,Aisha Ali,Data Science,1.77,47.83,11,0.0,88.6,High,2.649,Severe Attendance & LMS Disengagement
+STU0829,Benjamin Jackson,Data Science,1.72,41.88,14,0.0,90.5,High,3.182,Severe Attendance & LMS Disengagement
+STU0834,Oliver Young,Computer Science,2.31,85.87,3,10.0,4.8,Low,1.482,Multi-Feature Statistical Outlier
+STU0850,Lucas Wilson,Business Administration,3.51,46.15,10,2.0,78.9,High,2.226,Sudden Engagement Drop (High Prior GPA)
+STU0868,Isabella Patel,Electrical Engineering,2.05,46.58,10,0.0,87.6,High,2.887,Severe Attendance & LMS Disengagement
+STU0883,Owen Harris,Business Administration,1.24,55.64,8,2.0,84.9,High,2.59,Multi-Feature Statistical Outlier
+STU0891,Chloe Williams,Business Administration,2.05,66.42,14,1.0,85.9,High,2.612,Multi-Feature Statistical Outlier
+STU0907,Aisha Brown,Mechanical Engineering,1.87,56.5,13,1.0,86.7,High,2.429,Multi-Feature Statistical Outlier
+STU0914,Samuel Brown,Mechanical Engineering,1.92,40.4,12,1.0,89.1,High,2.725,Severe Attendance & LMS Disengagement
+STU0945,Liam Rodriguez,Mechanical Engineering,1.29,38.38,8,3.0,87.8,High,2.609,Multi-Feature Statistical Outlier
+STU0981,Meera Wright,Computer Science,1.07,48.4,13,0.0,86.3,High,2.391,Severe Attendance & LMS Disengagement
+STU0997,Aarav Walker,Psychology,1.44,40.35,13,2.0,90.2,High,2.995,Severe Attendance & LMS Disengagement

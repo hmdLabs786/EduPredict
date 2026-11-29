@@ -1,0 +1,35 @@
+student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
+STU0021,Layla Taylor,22,Male,Mechanical Engineering,2022,2.82,Low
+STU0044,Aisha Young,19,Female,Mechanical Engineering,2022,2.93,Middle
+STU0058,Mateo Wright,23,Non-Binary,Mechanical Engineering,2022,3.66,
+STU0118,,22,Male,Mechanical Engineering,2022,2.05,Lower-Middle
+STU0130,Nadia Singh,,Male,Mechanical Engineering,2022,3.22,Upper-Middle
+STU0145,Meera Lee,18,Male,Mechanical Engineering,2022,3.41,Upper-Middle
+STU0197,Grace Scott,20,Female,Mechanical Engineering,2022,1.31,Middle
+STU0205,Caleb Young,20,Male,Mechanical Engineering,2022,3.36,High
+STU0206,Leo Hall,18,Male,Mechanical Engineering,2022,2.84,Lower-Middle
+STU0243,Zara Wright,18,Male,Mechanical Engineering,2022,2.38,Upper-Middle
+STU0288,Isabella Allen,,Female,Mechanical Engineering,2022,2.6,Lower-Middle
+STU0301,Ethan Davis,23,Female,Mechanical Engineering,2022,0.82,Low
+STU0353,Sebastian Lewis,,Female,Mechanical Engineering,2022,3.19,Lower-Middle
+STU0374,Noah Lewis,21,Female,Mechanical Engineering,2022,2.32,Lower-Middle
+STU0390,Caleb Wright,19,Female,Mechanical Engineering,2022,1.65,Middle
+STU0443,Elijah Harris,20,Female,Mechanical Engineering,2022,2.95,Lower-Middle
+STU0444,Samuel Miller,22,Female,Mechanical Engineering,2022,2.85,Middle
+STU0475,Ethan Davis,25,Female,Mechanical Engineering,2022,3.69,
+STU0491,Maya Moore,22,,Mechanical Engineering,2022,3.06,Upper-Middle
+STU0503,,21,Male,Mechanical Engineering,2022,3.6,Middle
+STU0505,Owen Scott,19,Female,Mechanical Engineering,2022,2.5,Middle
+STU0541,Benjamin Torres,19,Female,Mechanical Engineering,2022,3.32,Lower-Middle
+STU0568,Elena Ali,18,Female,Mechanical Engineering,2022,2.9,Upper-Middle
+STU0573,,,Female,Mechanical Engineering,2022,2.73,Lower-Middle
+STU0576,Samuel Martinez,20,Female,Mechanical Engineering,2022,,Lower-Middle
+STU0631,Owen Wright,20,,Mechanical Engineering,2022,3.37,Middle
+STU0646,Samuel Davis,20,Male,Mechanical Engineering,2022,3.77,Upper-Middle
+STU0658,Isabella Martinez,21,Female,Mechanical Engineering,2022,2.7,High
+STU0683,Daniel Rodriguez,21,Female,Mechanical Engineering,2022,3.88,Middle
+STU0712,,20,Male,Mechanical Engineering,2022,3.31,Upper-Middle
+STU0853,Lucas Clark,21,Female,Mechanical Engineering,2022,2.73,Lower-Middle
+STU0854,Elena Williams,21,Female,Mechanical Engineering,2022,3.26,Middle
+STU0938,Noah King,21,Female,Mechanical Engineering,2022,2.66,High
+STU0986,Benjamin Young,20,Male,Mechanical Engineering,2022,3.21,Low

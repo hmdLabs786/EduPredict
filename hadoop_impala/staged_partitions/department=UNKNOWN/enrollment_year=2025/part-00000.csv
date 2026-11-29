@@ -1,0 +1,14 @@
+student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
+STU0052,Caleb Allen,22,Female,,2025,2.99,Middle
+STU0140,Sophia Moore,18,Male,,2025,2.18,Lower-Middle
+STU0151,Ananya Martinez,23,Male,,2025,2.97,Low
+STU0162,,20,Female,,2025,2.61,Middle
+STU0183,Daniel Kim,21,Male,,2025,3.71,Lower-Middle
+STU0194,,21,Female,,2025,2.05,Upper-Middle
+STU0209,Layla Torres,22,Female,,2025,2.05,Lower-Middle
+STU0259,Chloe Scott,19,Female,,2025,4.0,High
+STU0342,,20,Female,,2025,3.13,Low
+STU0388,Chloe Davis,21,Non-Binary,,2025,1.28,Lower-Middle
+STU0620,Grace Kim,20,Male,,2025,2.63,Lower-Middle
+STU0780,Mateo Patel,25,Male,,2025,3.0,Upper-Middle
+STU0937,Daniel Taylor,18,Male,,2025,,Lower-Middle

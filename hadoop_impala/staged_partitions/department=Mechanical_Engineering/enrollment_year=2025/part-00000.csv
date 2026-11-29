@@ -1,0 +1,40 @@
+student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
+STU0011,Nadia Davis,20,Female,Mechanical Engineering,2025,2.72,Low
+STU0012,Nadia Lee,19,Male,Mechanical Engineering,2025,2.84,Low
+STU0045,Samuel Khan,21,Male,Mechanical Engineering,2025,1.65,Lower-Middle
+STU0081,Samuel King,23,Male,Mechanical Engineering,2025,1.22,Middle
+STU0092,Layla Young,18,Female,Mechanical Engineering,2025,3.41,Middle
+STU0188,Zara Chen,21,Male,Mechanical Engineering,2025,2.81,Middle
+STU0196,Nadia Wright,22,Female,Mechanical Engineering,2025,3.61,Low
+STU0253,Elijah Young,19,,Mechanical Engineering,2025,3.62,Middle
+STU0278,,22,Male,Mechanical Engineering,2025,3.11,Lower-Middle
+STU0284,Sebastian Walker,22,Female,Mechanical Engineering,2025,2.3,High
+STU0409,Aarav Scott,23,,Mechanical Engineering,2025,3.21,High
+STU0454,Lucas Torres,18,Female,Mechanical Engineering,2025,2.74,Upper-Middle
+STU0464,Benjamin Rodriguez,18,Male,Mechanical Engineering,2025,2.3,Upper-Middle
+STU0485,Daniel Martinez,18,Female,Mechanical Engineering,2025,3.7,High
+STU0507,Samuel Walker,18,Male,Mechanical Engineering,2025,2.68,Low
+STU0533,Liam Scott,20,Male,Mechanical Engineering,2025,2.05,High
+STU0571,Olivia Singh,18,Male,Mechanical Engineering,2025,3.15,Middle
+STU0580,Maya Wright,22,Male,Mechanical Engineering,2025,2.83,Upper-Middle
+STU0586,Benjamin Taylor,20,Male,Mechanical Engineering,2025,3.43,Lower-Middle
+STU0601,Maya Brown,21,Male,Mechanical Engineering,2025,3.65,Low
+STU0624,Sebastian Ali,20,Male,Mechanical Engineering,2025,2.87,Upper-Middle
+STU0640,Chloe Young,20,Male,Mechanical Engineering,2025,3.28,Lower-Middle
+STU0652,Maya Harris,20,Male,Mechanical Engineering,2025,2.86,Upper-Middle
+STU0669,Oliver Wilson,21,Male,Mechanical Engineering,2025,2.72,High
+STU0682,James Jackson,19,Female,Mechanical Engineering,2025,3.46,Upper-Middle
+STU0719,Priya Kim,21,Female,Mechanical Engineering,2025,1.58,Low
+STU0742,,20,Female,Mechanical Engineering,2025,,Middle
+STU0747,Isabella Ali,20,Female,Mechanical Engineering,2025,2.78,Low
+STU0757,Grace Martinez,20,Female,Mechanical Engineering,2025,3.45,Low
+STU0779,Mateo Taylor,20,Male,Mechanical Engineering,2025,2.46,High
+STU0807,Layla Khan,23,Female,Mechanical Engineering,2025,2.86,
+STU0808,Layla Moore,24,Female,Mechanical Engineering,2025,2.99,High
+STU0815,Grace Garcia,19,Female,Mechanical Engineering,2025,2.34,High
+STU0849,Hannah Patel,19,Male,Mechanical Engineering,2025,2.81,Upper-Middle
+STU0936,Ethan Johnson,20,Female,Mechanical Engineering,2025,3.47,High
+STU0945,Liam Rodriguez,18,Female,Mechanical Engineering,2025,1.29,Middle
+STU0947,Olivia Rodriguez,19,Female,Mechanical Engineering,2025,2.88,Lower-Middle
+STU0980,Aarav Miller,20,Female,Mechanical Engineering,2025,3.11,Middle
+STU0998,Aisha Torres,,Male,Mechanical Engineering,2025,3.24,High

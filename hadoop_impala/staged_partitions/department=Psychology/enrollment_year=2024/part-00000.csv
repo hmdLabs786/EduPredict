@@ -1,0 +1,54 @@
+student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
+STU0002,Leo Wilson,21,Female,Psychology,2024,3.35,Middle
+STU0003,Mateo Taylor,19,Male,Psychology,2024,3.19,Upper-Middle
+STU0005,Benjamin Wilson,21,Male,Psychology,2024,3.09,Middle
+STU0010,Priya Singh,22,Male,Psychology,2024,2.46,Lower-Middle
+STU0049,Layla Young,23,,Psychology,2024,2.81,Middle
+STU0050,Aarav Singh,22,Male,Psychology,2024,3.13,Low
+STU0051,Fatima Brown,20,Female,Psychology,2024,2.78,
+STU0073,Nadia Scott,20,Male,Psychology,2024,2.84,Lower-Middle
+STU0074,Elijah Brown,21,Male,Psychology,2024,3.49,Upper-Middle
+STU0075,Priya Martinez,19,Female,Psychology,2024,3.16,High
+STU0079,Ananya Chen,20,Male,Psychology,2024,3.56,High
+STU0084,Noah Anderson,23,Female,Psychology,2024,3.45,Upper-Middle
+STU0113,Oliver Thomas,21,Female,Psychology,2024,3.24,Middle
+STU0138,Leo Singh,20,Male,Psychology,2024,2.05,Upper-Middle
+STU0179,Sophia Clark,22,Male,Psychology,2024,3.56,Upper-Middle
+STU0198,Leo Garcia,22,Female,Psychology,2024,2.76,Upper-Middle
+STU0210,Leo Rodriguez,18,Female,Psychology,2024,3.08,Lower-Middle
+STU0286,Noah Lewis,19,Male,Psychology,2024,3.3,Middle
+STU0291,Oliver Khan,21,Female,Psychology,2024,3.0,Lower-Middle
+STU0297,Elijah King,20,Male,Psychology,2024,2.73,Low
+STU0334,Fatima Torres,20,Male,Psychology,2024,3.25,Middle
+STU0339,,20,Female,Psychology,2024,3.72,Upper-Middle
+STU0351,Aarav Harris,18,Female,Psychology,2024,3.53,Lower-Middle
+STU0415,,19,Female,Psychology,2024,3.32,Middle
+STU0479,Ananya Patel,21,Female,Psychology,2024,3.07,High
+STU0482,James Miller,19,Female,Psychology,2024,3.44,High
+STU0511,,19,Female,Psychology,2024,2.83,Upper-Middle
+STU0530,Leo Wilson,23,Male,Psychology,2024,3.57,High
+STU0532,Olivia Singh,18,Male,Psychology,2024,3.42,
+STU0548,,21,Female,Psychology,2024,3.06,Low
+STU0591,Owen Khan,20,Female,Psychology,2024,3.59,Lower-Middle
+STU0603,Daniel Scott,21,Non-Binary,Psychology,2024,3.67,Middle
+STU0604,Liam Thomas,19,,Psychology,2024,3.19,
+STU0610,Grace Garcia,18,Male,Psychology,2024,3.03,Middle
+STU0638,Leo Garcia,21,Female,Psychology,2024,2.89,Middle
+STU0659,Layla Garcia,18,Female,Psychology,2024,2.51,Middle
+STU0664,Mateo Scott,20,Male,Psychology,2024,3.37,Upper-Middle
+STU0665,Elena Harris,20,Male,Psychology,2024,3.08,Upper-Middle
+STU0716,Fatima Kim,18,Female,Psychology,2024,3.47,Upper-Middle
+STU0792,Noah Torres,22,Male,Psychology,2024,3.44,Middle
+STU0813,Hannah Khan,21,Male,Psychology,2024,3.95,Low
+STU0836,Grace Wilson,21,,Psychology,2024,3.29,Low
+STU0848,Ethan Ali,19,Male,Psychology,2024,3.4,Middle
+STU0887,Zara Jackson,20,Female,Psychology,2024,2.89,High
+STU0894,Fatima Anderson,19,,Psychology,2024,3.1,Low
+STU0920,Maya Hall,21,Female,Psychology,2024,3.56,Lower-Middle
+STU0924,Meera Hall,20,Female,Psychology,2024,3.12,Middle
+STU0931,Elijah Moore,19,Female,Psychology,2024,2.64,Upper-Middle
+STU0941,Ethan Young,,Female,Psychology,2024,2.67,Middle
+STU0948,Oliver Chen,19,Female,Psychology,2024,3.25,Middle
+STU0959,Meera Wilson,21,Female,Psychology,2024,3.33,Upper-Middle
+STU0983,Elena Wright,20,Female,Psychology,2024,2.32,Lower-Middle
+STU0999,Mateo Thomas,24,Female,Psychology,2024,2.63,Middle

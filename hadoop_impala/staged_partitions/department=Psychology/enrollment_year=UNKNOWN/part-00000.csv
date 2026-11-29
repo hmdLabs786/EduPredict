@@ -1,0 +1,13 @@
+student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
+STU0099,Samuel Wright,24,Female,Psychology,,2.51,Lower-Middle
+STU0178,Noah Johnson,20,Male,Psychology,,2.97,Lower-Middle
+STU0277,Samuel Harris,20,Female,Psychology,,2.05,Low
+STU0341,Aisha Khan,18,Female,Psychology,,2.73,Middle
+STU0382,Ethan Scott,22,Female,Psychology,,3.14,Middle
+STU0419,Noah Scott,23,,Psychology,,3.08,Upper-Middle
+STU0430,Daniel Scott,21,Male,Psychology,,1.74,Middle
+STU0637,Maya Scott,21,Female,Psychology,,2.84,Middle
+STU0707,Leo Torres,18,Female,Psychology,,3.21,High
+STU0847,Meera Singh,23,Male,Psychology,,3.41,High
+STU0967,Isabella Martinez,21,Male,Psychology,,2.98,Middle
+STU0995,Sebastian Singh,22,Male,Psychology,,3.26,

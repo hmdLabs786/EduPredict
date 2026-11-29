@@ -1,0 +1,7 @@
+department,total_students,avg_gpa,avg_predicted_gpa,avg_attendance_pct,avg_engagement_score,high_risk_count,medium_risk_count,low_risk_count,anomaly_count
+Business Administration,145,3.0,3.01,83.4,43.8,13,0,132,14
+Computer Science,160,3.05,3.04,85.1,50.3,11,0,149,14
+Data Science,158,2.97,3.02,84.0,47.4,13,0,145,14
+Electrical Engineering,159,2.99,3.05,85.0,45.7,10,0,149,10
+Mechanical Engineering,160,2.96,3.0,83.4,43.1,16,0,144,17
+Psychology,218,3.02,3.02,84.1,45.2,16,1,201,21

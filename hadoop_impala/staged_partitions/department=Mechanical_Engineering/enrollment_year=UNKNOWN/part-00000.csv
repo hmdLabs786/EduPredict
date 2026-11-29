@@ -1,0 +1,10 @@
+student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
+STU0065,Samuel Hall,,Male,Mechanical Engineering,,2.98,Upper-Middle
+STU0241,,23,Male,Mechanical Engineering,,3.27,Low
+STU0335,Aarav Lewis,24,Male,Mechanical Engineering,,2.87,Middle
+STU0462,Chloe Kim,19,Male,Mechanical Engineering,,3.24,Upper-Middle
+STU0484,Leo Wilson,20,Female,Mechanical Engineering,,3.07,Lower-Middle
+STU0499,Noah Thomas,20,Female,Mechanical Engineering,,3.28,Upper-Middle
+STU0558,Elijah Thomas,18,Female,Mechanical Engineering,,2.53,High
+STU0714,Grace Ali,18,Female,Mechanical Engineering,,3.46,Upper-Middle
+STU0914,Samuel Brown,19,Male,Mechanical Engineering,,1.92,Lower-Middle

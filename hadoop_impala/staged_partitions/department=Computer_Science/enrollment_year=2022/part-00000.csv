@@ -1,0 +1,36 @@
+student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
+STU0032,Daniel Torres,19,Female,Computer Science,2022,2.84,Middle
+STU0041,Daniel Khan,20,Non-Binary,Computer Science,2022,2.5,Lower-Middle
+STU0054,Fatima Moore,19,Female,Computer Science,2022,,Lower-Middle
+STU0128,Lucas Thomas,22,Male,Computer Science,2022,1.38,Middle
+STU0175,Elena Brown,22,Male,Computer Science,2022,2.47,Middle
+STU0258,Hannah Walker,21,Female,Computer Science,2022,3.49,Upper-Middle
+STU0275,Noah Moore,23,Female,Computer Science,2022,3.16,Lower-Middle
+STU0300,Benjamin Chen,19,Female,Computer Science,2022,3.19,Lower-Middle
+STU0322,Lucas Torres,22,Female,Computer Science,2022,3.13,Middle
+STU0361,Nadia Williams,20,Male,Computer Science,2022,3.95,Middle
+STU0383,Liam Jackson,18,Male,Computer Science,2022,3.32,Upper-Middle
+STU0422,Mateo Davis,20,Female,Computer Science,2022,3.28,Middle
+STU0423,Elena Hall,20,Male,Computer Science,2022,3.25,Low
+STU0429,Zara Rodriguez,21,Female,Computer Science,2022,3.46,Low
+STU0466,Oliver Jackson,20,Non-Binary,Computer Science,2022,2.76,Low
+STU0477,Noah Miller,,Female,Computer Science,2022,3.82,
+STU0486,Layla Chen,19,Male,Computer Science,2022,,Middle
+STU0497,Chloe Lewis,20,Female,Computer Science,2022,3.0,High
+STU0577,Sebastian Ali,18,Female,Computer Science,2022,3.36,Low
+STU0579,Daniel Rodriguez,19,Female,Computer Science,2022,3.66,High
+STU0634,Priya Wright,21,Male,Computer Science,2022,1.73,Lower-Middle
+STU0651,Liam Wright,20,Female,Computer Science,2022,3.7,Middle
+STU0667,Ethan Walker,,,Computer Science,2022,3.48,High
+STU0671,James Rodriguez,19,Female,Computer Science,2022,2.05,
+STU0695,James Thomas,,Male,Computer Science,2022,2.38,Lower-Middle
+STU0710,Layla Miller,,Male,Computer Science,2022,3.64,Low
+STU0722,,19,Female,Computer Science,2022,1.63,Low
+STU0743,Nadia Chen,19,Female,Computer Science,2022,3.4,High
+STU0797,Samuel Clark,21,Male,Computer Science,2022,3.89,Lower-Middle
+STU0817,Samuel Taylor,24,Male,Computer Science,2022,3.56,Lower-Middle
+STU0866,Aisha Wright,18,Male,Computer Science,2022,2.59,Low
+STU0902,James Wilson,19,Female,Computer Science,2022,3.05,
+STU0911,Ethan Davis,19,Male,Computer Science,2022,3.72,Low
+STU0913,Benjamin Thomas,20,Female,Computer Science,2022,3.16,Lower-Middle
+STU0993,Oliver Taylor,20,Male,Computer Science,2022,3.19,Upper-Middle

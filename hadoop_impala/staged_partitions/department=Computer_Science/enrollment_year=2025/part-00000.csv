@@ -1,0 +1,39 @@
+student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
+STU0035,Olivia Allen,18,Male,Computer Science,2025,3.2,Low
+STU0091,Liam Wright,18,Male,Computer Science,2025,2.7,High
+STU0103,Daniel Harris,21,Male,Computer Science,2025,3.62,Lower-Middle
+STU0124,Caleb King,24,Female,Computer Science,2025,3.09,Lower-Middle
+STU0125,Leo Rodriguez,20,Male,Computer Science,2025,3.2,Lower-Middle
+STU0202,Isabella Kim,22,Male,Computer Science,2025,3.99,Upper-Middle
+STU0230,Priya Young,23,Male,Computer Science,2025,2.3,Lower-Middle
+STU0298,Ethan Jackson,20,Non-Binary,Computer Science,2025,3.12,Upper-Middle
+STU0310,Sebastian King,20,Male,Computer Science,2025,3.1,Lower-Middle
+STU0317,Ethan Garcia,25,Female,Computer Science,2025,3.27,Upper-Middle
+STU0327,Caleb Patel,18,Male,Computer Science,2025,2.92,Low
+STU0408,Elijah Wilson,19,Male,Computer Science,2025,2.83,High
+STU0413,Aisha Martinez,18,Female,Computer Science,2025,3.3,Middle
+STU0445,Mateo Scott,22,Female,Computer Science,2025,2.96,Lower-Middle
+STU0449,Chloe Wright,24,Male,Computer Science,2025,3.33,Upper-Middle
+STU0468,Olivia Kim,19,,Computer Science,2025,2.96,Middle
+STU0469,Aisha Torres,22,Female,Computer Science,2025,3.0,Lower-Middle
+STU0508,Ethan Khan,20,Female,Computer Science,2025,3.11,Middle
+STU0564,Oliver Thomas,22,Female,Computer Science,2025,,Middle
+STU0581,,22,Male,Computer Science,2025,3.21,Lower-Middle
+STU0587,Caleb King,24,Male,Computer Science,2025,2.7,High
+STU0642,Isabella Hall,21,Female,Computer Science,2025,3.16,Lower-Middle
+STU0648,Chloe Lee,19,Male,Computer Science,2025,3.58,
+STU0654,Ananya Moore,,Male,Computer Science,2025,3.48,Middle
+STU0713,Ananya Torres,21,Female,Computer Science,2025,2.43,High
+STU0736,,21,Female,Computer Science,2025,3.17,Low
+STU0777,Liam Chen,19,,Computer Science,2025,3.37,High
+STU0786,Ananya Miller,20,Female,Computer Science,2025,3.43,Upper-Middle
+STU0799,Fatima Taylor,19,Male,Computer Science,2025,3.45,Lower-Middle
+STU0803,Nadia Allen,19,Female,Computer Science,2025,2.78,Low
+STU0816,Daniel Torres,23,Male,Computer Science,2025,,Lower-Middle
+STU0880,Ethan Kim,20,Male,Computer Science,2025,,High
+STU0892,Fatima Lee,,Non-Binary,Computer Science,2025,3.25,Upper-Middle
+STU0932,Aarav Allen,21,Female,Computer Science,2025,2.7,Lower-Middle
+STU0935,Sophia Anderson,25,,Computer Science,2025,3.24,
+STU0939,Liam Walker,19,Female,Computer Science,2025,,Low
+STU0973,Grace Lee,19,Male,Computer Science,2025,3.71,Lower-Middle
+STU0985,Chloe Torres,20,Female,Computer Science,2025,3.3,Upper-Middle

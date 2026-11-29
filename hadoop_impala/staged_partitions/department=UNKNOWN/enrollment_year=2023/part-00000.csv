@@ -1,0 +1,12 @@
+student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
+STU0177,James Allen,18,Male,,2023,3.03,High
+STU0207,Ananya Moore,20,Male,,2023,,Lower-Middle
+STU0222,Daniel Scott,19,Male,,2023,2.46,High
+STU0287,Layla Singh,18,Male,,2023,2.57,Lower-Middle
+STU0370,Benjamin Clark,23,,,2023,2.43,Middle
+STU0404,Sophia Khan,19,Female,,2023,3.54,Middle
+STU0465,Caleb Anderson,23,Female,,2023,2.54,Lower-Middle
+STU0583,Priya Young,21,Female,,2023,2.52,Upper-Middle
+STU0619,Caleb Torres,21,Female,,2023,1.08,Middle
+STU0918,James Davis,18,Female,,2023,,Lower-Middle
+STU0976,Meera Johnson,19,Male,,2023,3.09,Lower-Middle

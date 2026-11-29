@@ -1,0 +1,11 @@
+student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
+STU0025,Benjamin Rodriguez,18,Male,,2022,3.29,Lower-Middle
+STU0094,Fatima Davis,19,Male,,2022,2.92,High
+STU0244,Grace Thomas,22,Female,,2022,3.3,Middle
+STU0282,Caleb Lewis,21,Male,,2022,1.62,Lower-Middle
+STU0455,Owen Khan,21,Male,,2022,2.81,Lower-Middle
+STU0467,Ananya Walker,18,Male,,2022,2.84,Lower-Middle
+STU0639,Priya Anderson,21,Non-Binary,,2022,2.39,Upper-Middle
+STU0728,,19,,,2022,3.63,Low
+STU0763,Aisha Lee,20,Female,,2022,3.45,High
+STU0992,Ethan Walker,21,,,2022,2.37,Upper-Middle

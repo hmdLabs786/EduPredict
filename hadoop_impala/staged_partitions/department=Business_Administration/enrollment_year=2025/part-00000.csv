@@ -1,0 +1,39 @@
+student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
+STU0029,Noah Wilson,20,Male,Business Administration,2025,3.41,Low
+STU0056,Sophia Walker,20,Female,Business Administration,2025,3.42,Upper-Middle
+STU0097,Noah Moore,22,Female,Business Administration,2025,2.34,Lower-Middle
+STU0114,Liam Lee,22,Male,Business Administration,2025,3.26,Low
+STU0116,Mateo Thomas,23,Female,Business Administration,2025,,Lower-Middle
+STU0121,Sebastian Brown,18,Female,Business Administration,2025,3.35,Middle
+STU0134,Chloe Allen,20,Male,Business Administration,2025,3.44,Lower-Middle
+STU0135,Ethan Ali,20,Female,Business Administration,2025,2.94,Low
+STU0136,Maya Williams,20,Female,Business Administration,2025,2.68,Middle
+STU0200,,24,Female,Business Administration,2025,3.36,Lower-Middle
+STU0231,Meera Khan,24,Non-Binary,Business Administration,2025,3.66,Low
+STU0236,Aarav Thomas,,Male,Business Administration,2025,3.07,Lower-Middle
+STU0308,Priya Davis,20,Male,Business Administration,2025,3.16,
+STU0354,Elena Garcia,19,Male,Business Administration,2025,2.97,Lower-Middle
+STU0356,Caleb Wright,19,Male,Business Administration,2025,2.92,Lower-Middle
+STU0387,Olivia Rodriguez,19,Male,Business Administration,2025,2.78,Low
+STU0395,Noah Williams,20,Male,Business Administration,2025,2.19,Low
+STU0397,Ethan Singh,20,Male,Business Administration,2025,3.75,Lower-Middle
+STU0400,Sophia Harris,22,Male,Business Administration,2025,2.17,
+STU0412,Owen Chen,19,Male,Business Administration,2025,,Lower-Middle
+STU0414,Lucas Johnson,21,Non-Binary,Business Administration,2025,2.58,Lower-Middle
+STU0504,Grace Johnson,22,Female,Business Administration,2025,3.94,Lower-Middle
+STU0517,Mateo Singh,19,Male,Business Administration,2025,2.64,Low
+STU0547,Hannah Hall,19,Male,Business Administration,2025,2.66,Low
+STU0567,Ananya Thomas,20,Male,Business Administration,2025,3.31,Low
+STU0575,Samuel Khan,23,Female,Business Administration,2025,1.44,Lower-Middle
+STU0585,Caleb Clark,23,Female,Business Administration,2025,2.61,Upper-Middle
+STU0611,Elijah Young,19,Male,Business Administration,2025,2.87,Lower-Middle
+STU0698,Elena Ali,19,Female,Business Administration,2025,3.33,Lower-Middle
+STU0748,Aisha Davis,22,Male,Business Administration,2025,1.61,Low
+STU0769,Priya Singh,21,Male,Business Administration,2025,,Lower-Middle
+STU0837,Zara Rodriguez,19,Male,Business Administration,2025,4.0,Middle
+STU0891,Chloe Williams,20,Male,Business Administration,2025,2.05,Lower-Middle
+STU0921,Elena Wilson,21,Female,Business Administration,2025,3.68,High
+STU0946,Olivia Scott,19,Male,Business Administration,2025,3.93,Middle
+STU0964,,20,Male,Business Administration,2025,3.08,Lower-Middle
+STU0968,Lucas Thomas,,Male,Business Administration,2025,2.81,Lower-Middle
+STU1000,Isabella Khan,21,Female,Business Administration,2025,2.11,Middle

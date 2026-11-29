@@ -1,0 +1,37 @@
+student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
+STU0009,Hannah Harris,18,Male,Electrical Engineering,2022,3.0,High
+STU0020,Isabella Singh,19,Male,Electrical Engineering,2022,3.1,Lower-Middle
+STU0057,Sebastian Anderson,20,Male,Electrical Engineering,2022,2.79,Lower-Middle
+STU0059,Sophia Williams,21,Male,Electrical Engineering,2022,3.1,Middle
+STU0144,Hannah Wilson,21,Male,Electrical Engineering,2022,2.71,Middle
+STU0189,Sophia Miller,22,Female,Electrical Engineering,2022,3.79,Lower-Middle
+STU0193,,18,Female,Electrical Engineering,2022,2.79,Upper-Middle
+STU0218,Owen Davis,20,Female,Electrical Engineering,2022,2.58,Middle
+STU0219,Liam Brown,19,Male,Electrical Engineering,2022,,Upper-Middle
+STU0242,Caleb Brown,21,Female,Electrical Engineering,2022,3.62,Middle
+STU0245,Noah Rodriguez,24,Male,Electrical Engineering,2022,2.52,Upper-Middle
+STU0262,Owen Ali,23,Male,Electrical Engineering,2022,3.79,Upper-Middle
+STU0268,Owen Torres,18,Female,Electrical Engineering,2022,3.54,Middle
+STU0272,Liam Williams,20,Male,Electrical Engineering,2022,2.62,Low
+STU0302,Grace Khan,19,Female,Electrical Engineering,2022,2.73,Middle
+STU0365,Fatima Jackson,20,,Electrical Engineering,2022,3.08,Lower-Middle
+STU0378,Benjamin Anderson,21,Male,Electrical Engineering,2022,3.08,Upper-Middle
+STU0420,Lucas Martinez,19,Non-Binary,Electrical Engineering,2022,3.25,Upper-Middle
+STU0427,Leo Martinez,19,Female,Electrical Engineering,2022,3.32,Lower-Middle
+STU0502,Owen Scott,19,Male,Electrical Engineering,2022,3.31,Low
+STU0515,Grace Wilson,20,Female,Electrical Engineering,2022,2.67,High
+STU0538,Sebastian Lewis,19,Male,Electrical Engineering,2022,3.34,Low
+STU0540,Olivia Scott,22,Male,Electrical Engineering,2022,3.28,
+STU0666,Ananya Wright,19,Male,Electrical Engineering,2022,1.05,Low
+STU0690,Samuel Scott,19,Female,Electrical Engineering,2022,2.82,High
+STU0723,Daniel Harris,21,Female,Electrical Engineering,2022,3.06,Low
+STU0744,,19,Female,Electrical Engineering,2022,2.91,Lower-Middle
+STU0761,Isabella Chen,24,Female,Electrical Engineering,2022,2.34,Lower-Middle
+STU0764,Owen Brown,21,Female,Electrical Engineering,2022,3.13,High
+STU0784,Caleb Anderson,20,Male,Electrical Engineering,2022,3.43,Low
+STU0835,Caleb Taylor,19,Female,Electrical Engineering,2022,,High
+STU0851,Samuel Williams,20,,Electrical Engineering,2022,3.27,Upper-Middle
+STU0912,Benjamin Khan,18,Male,Electrical Engineering,2022,2.93,Low
+STU0929,Grace Brown,22,Female,Electrical Engineering,2022,3.36,Middle
+STU0934,Hannah Young,20,Male,Electrical Engineering,2022,2.25,Low
+STU0944,Daniel Clark,20,Female,Electrical Engineering,2022,2.35,Low

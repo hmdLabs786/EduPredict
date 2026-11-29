@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPredict — Project Report &amp; Architecture Documentation</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      max-width: 920px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    h1 { color: #0f172a; border-bottom: 3px solid #2563eb; padding-bottom: 0.4rem; }
+    h2 { color: #1e3a8a; margin-top: 2rem; border-bottom: 1px solid #cbd5e1; padding-bottom: 0.25rem; }
+    h3 { color: #334155; margin-top: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.55rem 0.7rem; text-align: left; }
+    th { background: #f1f5f9; }
+    pre {
+      background: #0f172a; color: #e2e8f0;
+      padding: 0.9rem 1rem; border-radius: 8px;
+      overflow-x: auto; font-size: 0.86rem;
+    }
+    code { background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88rem; }
+    pre code { background: transparent; padding: 0; }
+    .callout {
+      background: #eff6ff; border-left: 4px solid #2563eb;
+      padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0;
+    }
+    @media print {
+      body { margin: 0.5in; max-width: none; }
+      pre { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <h1>EduPredict — Big Data &amp; Predictive Analytics Platform</h1>
+  <p><strong>Printable Project Report, Architecture &amp; User Documentation</strong></p>
+
+  <div class="callout">
+    <strong>Tip:</strong> Open this file in any browser and use <strong>Ctrl+P → Save as PDF</strong> to export a formatted academic submission PDF.
+  </div>
+
+  <h2>1. Problem Definition &amp; Objectives</h2>
+  <p>
+    Educational institutions store student demographics, attendance logs, and LMS engagement across siloed systems,
+    delaying early intervention for at-risk learners and complicating course capacity planning.
+    <strong>EduPredict</strong> unifies Big Data storage (Hadoop/HDFS &amp; Impala), NoSQL operations (MongoDB),
+    predictive ML (Python/Colab &amp; RStudio), Tableau exports, and an Apache2-compatible role-based web portal.
+  </p>
+
+  <h2>2. Aligned Technology Stack</h2>
+  <table>
+    <thead><tr><th>Layer</th><th>Stack Components</th><th>Directory</th></tr></thead>
+    <tbody>
+      <tr><td>Web &amp; Servers</td><td>Apache2 (<code>mod_proxy</code>, <code>mod_alias</code>) + Python 3 <code>ThreadingHTTPServer</code> + HTML/CSS/JS</td><td><code>/web_app</code></td></tr>
+      <tr><td>Big Data &amp; Storage</td><td>Hadoop HDFS (partitioned staging + stream simulation) &amp; Apache Impala SQL</td><td><code>/hadoop_impala</code></td></tr>
+      <tr><td>Operational Database</td><td>MongoDB (Compass GUI + <code>mongosh</code> <code>$jsonSchema</code> + PyMongo)</td><td><code>/mongodb</code></td></tr>
+      <tr><td>Analytics &amp; ML</td><td>Python ML Helper, Google Colab/Jupyter Notebook, RStudio Script</td><td><code>/analytics_ml</code></td></tr>
+      <tr><td>Visualization</td><td>Tableau Desktop / Public denormalized CSV exports</td><td><code>/tableau</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. System Architecture &amp; Linux Mint Optimization</h2>
+  <ul>
+    <li><strong>Low-Memory Execution:</strong> Core Python scripts use standard library only, keeping RAM usage minimal on 12 GB RAM / HDD systems.</li>
+    <li><strong>MongoDB + Local Fallback:</strong> <code>web_app/server.py</code> connects to MongoDB when available and automatically falls back to <code>/data</code> + <code>/data/processed</code> with state persisted in <code>web_app/local_state.json</code>.</li>
+    <li><strong>Observed Pipeline Metrics:</strong> 1,000 students, 24 courses, 4,254 attendance rows, 1,000 LMS rows (~5% missing values imputed); Ridge GPA <code>RMSE=0.5437</code>, <code>R²=0.5107</code>; Logistic Dropout <code>Accuracy=1.0</code>, <code>F1=1.0</code>; 79 High-Risk students and 90 Anomalies flagged.</li>
+  </ul>
+
+  <h2>4. Data Flow Diagrams (ASCII / Text View)</h2>
+  <pre><code>[DFD Level 0 - Context]
+  Admin / Teacher / Student / Analyst &lt;===&gt; ( EduPredict Platform )
+
+[DFD Level 1 - Subsystems]
+  /data (CSV/JSON) ---&gt; /hadoop_impala (HDFS Partitions + Impala SQL)
+         |
+         +---&gt; /analytics_ml (Imputation, Anomaly, Regression, Classification)
+         |            |
+         |            v
+         |     /data/processed/ ---&gt; /tableau/exports/*.csv (Tableau Dashboards)
+         |            |
+         +----------&gt; /mongodb (8 Collections) / Local JSON Fallback
+                      |
+                      v
+               /web_app (Apache2 + Python REST API + Role-Based Portal)</code></pre>
+
+  <h2>5. Role-Based User Guide</h2>
+  <ul>
+    <li><strong>Admin:</strong> System KPIs, HDFS/stream pipeline status, alert threshold rules, user &amp; ticket governance.</li>
+    <li><strong>Teacher:</strong> Search/filter student risk &amp; GPA predictions, inspect course attendance modals, toggle alerts.</li>
+    <li><strong>Student:</strong> View personal GPA, predicted GPA, attendance breakdown, active alerts, and submit support tickets.</li>
+    <li><strong>Analyst:</strong> Inspect course demand forecasts, utilization rates, and export clean CSV datasets.</li>
+  </ul>
+
+  <h2>6. Quick Verification Commands</h2>
+  <pre><code>python3 data/generate_data.py
+./hadoop_impala/hdfs_ingest.sh --stream
+python3 analytics_ml/edupredict_ml_helper.py
+python3 tableau/prepare_tableau_data.py
+python3 web_app/server.py</code></pre>
+</body>
+</html>
