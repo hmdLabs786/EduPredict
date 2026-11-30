@@ -3,22 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduPredict — Big Data & Predictive Analytics Portal</title>
+  <title>EduPredict — Big Data &amp; Predictive Analytics Portal</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-  <!-- Login View -->
+  <!-- Login Screen -->
   <section id="login-screen" class="login-wrapper">
+    <div class="login-glow"></div>
     <div class="login-card">
       <div class="brand-header">
-        <span class="brand-badge">EP</span>
+        <img src="/static/logo.svg" alt="EduPredict Logo" class="brand-logo" />
         <div>
           <h1>EduPredict</h1>
-          <p class="muted">Big Data &amp; Predictive Analytics Platform</p>
+          <p class="brand-tagline">Academic Intelligence &amp; Early-Warning System</p>
         </div>
       </div>
 
-      <form id="login-form" class="stack">
+      <div class="demo-mode-chip">
+        <span class="chip-pulse"></span>
+        <span>Student Demo Mode &bull; 100 Enrolled Students</span>
+      </div>
+
+      <form id="login-form" class="stack mt-md">
         <label>
           <span>Institutional Email</span>
           <input type="email" id="login-email" placeholder="admin@edupredict.edu" required />
@@ -27,81 +34,211 @@
           <span>Password</span>
           <input type="password" id="login-password" value="demo1234" required />
         </label>
-        <button type="submit" class="btn btn-primary">Sign In</button>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
         <p id="login-error" class="error-text hidden"></p>
       </form>
 
-      <div class="divider"><span>Quick Demo Role Access</span></div>
+      <div class="divider"><span>Instant Demo Access</span></div>
       <div class="demo-grid">
-        <button type="button" class="btn btn-demo" data-role="admin">Admin</button>
-        <button type="button" class="btn btn-demo" data-role="teacher">Teacher</button>
-        <button type="button" class="btn btn-demo" data-role="student">Student</button>
-        <button type="button" class="btn btn-demo" data-role="analyst">Analyst</button>
+        <button type="button" class="btn btn-demo" data-role="admin">
+          <span class="demo-icon">🛡️</span>
+          <span><strong>Admin</strong><small>Full Portal Control</small></span>
+        </button>
+        <button type="button" class="btn btn-demo" data-role="teacher">
+          <span class="demo-icon">👨‍🏫</span>
+          <span><strong>Teacher</strong><small>CS Faculty View</small></span>
+        </button>
+        <button type="button" class="btn btn-demo" data-role="student">
+          <span class="demo-icon">🎓</span>
+          <span><strong>Student</strong><small>STU0001 Portal</small></span>
+        </button>
+        <button type="button" class="btn btn-demo" data-role="analyst">
+          <span class="demo-icon">📈</span>
+          <span><strong>Analyst</strong><small>BI &amp; Demand Data</small></span>
+        </button>
+      </div>
+
+      <div class="login-footer-note">
+        <small class="muted">Lightweight Python 3 architecture &bull; Runs offline with zero external servers</small>
       </div>
     </div>
   </section>
 
   <!-- Main App Shell -->
   <div id="app-shell" class="app-shell hidden">
+    <!-- Sidebar Navigation -->
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <span class="brand-badge">EP</span>
-        <div>
-          <strong>EduPredict</strong>
-          <small id="user-role-badge" class="role-pill">Role</small>
+        <img src="/static/logo.svg" alt="EduPredict" class="sidebar-logo" />
+        <div class="sidebar-brand-text">
+          <strong class="brand-name">EduPredict</strong>
+          <span id="user-role-badge" class="role-pill">Admin</span>
         </div>
+      </div>
+
+      <div class="sidebar-cohort-badge">
+        <span class="badge-dot"></span>
+        <span>Demo: 100 Students Cohort</span>
       </div>
 
       <nav id="sidebar-nav" class="nav-list"></nav>
 
+      <div class="sidebar-extra">
+        <button id="sidebar-how-it-works-btn" class="sidebar-info-card">
+          <div class="info-header">
+            <span class="info-icon">💡</span>
+            <strong>How This Works</strong>
+          </div>
+          <p>Student Demo Mode explanation &amp; local ML architecture.</p>
+        </button>
+      </div>
+
       <div class="sidebar-footer">
         <div class="user-chip">
-          <strong id="user-name">User</strong>
-          <small id="user-dept" class="muted">Department</small>
+          <div class="user-avatar" id="user-avatar">U</div>
+          <div class="user-info">
+            <strong id="user-name">User</strong>
+            <small id="user-dept" class="muted">Department</small>
+          </div>
         </div>
         <button id="logout-btn" class="btn btn-outline btn-sm">Sign Out</button>
       </div>
     </aside>
 
+    <!-- Main Content Area -->
     <main class="main-content">
+      <!-- Topbar Header -->
       <header class="topbar">
         <div>
           <h2 id="view-title">Dashboard</h2>
           <p id="view-subtitle" class="muted">Real-time academic intelligence</p>
         </div>
-        <div class="topbar-meta">
-          <span id="data-source-pill" class="status-pill">Source: loading...</span>
+        <div class="topbar-actions">
+          <button id="btn-quick-refresh" class="btn btn-secondary btn-sm" title="Re-run pipeline and refresh view live">
+            <span class="btn-icon">⚡</span>
+            <span>Refresh Data</span>
+          </button>
+          <button id="topbar-demo-info-btn" class="btn btn-outline btn-sm" title="Student Demo Mode Details">
+            <span class="btn-icon">ℹ️</span>
+            <span>Demo Mode</span>
+          </button>
+          <span id="data-source-pill" class="status-pill">Source: local_json_csv (100 students)</span>
         </div>
       </header>
 
-      <!-- Section: Overview Dashboard -->
+      <!-- Toast Notification Alert Banner -->
+      <div id="toast-banner" class="toast-banner hidden">
+        <span id="toast-icon">✅</span>
+        <span id="toast-msg">Notification message</span>
+      </div>
+
+      <!-- SECTION: Overview Dashboard -->
       <section id="view-dashboard" class="view-section hidden">
+        <!-- Student Demo Mode Explanation Banner -->
+        <div class="demo-explainer-card">
+          <div class="explainer-header">
+            <div class="explainer-title">
+              <span class="explainer-icon">🎓</span>
+              <div>
+                <h3>How This Works (Student Demo Mode)</h3>
+                <p>EduPredict runs on <strong>100 synthesized student records</strong> designed for low-memory student laptops without cloud bills.</p>
+              </div>
+            </div>
+            <button class="explainer-toggle-btn" id="explainer-collapse-btn">Hide Details</button>
+          </div>
+          <div id="explainer-body" class="explainer-body">
+            <div class="explainer-grid">
+              <div class="explainer-item">
+                <span class="item-badge">100 Records</span>
+                <p>Curated 100-student cohort across 6 departments with ~8 at-risk cases and ~5% missing data.</p>
+              </div>
+              <div class="explainer-item">
+                <span class="item-badge">Pure-Python ML</span>
+                <p>Ridge GPA regression, logistic dropout classification, and Z-score anomaly detection with 0 external packages.</p>
+              </div>
+              <div class="explainer-item">
+                <span class="item-badge">Multi-Platform</span>
+                <p>Prepares Hive/Impala HDFS partitions, MongoDB seed collections, and denormalized Tableau exports.</p>
+              </div>
+              <div class="explainer-item">
+                <span class="item-badge">Live Re-Run</span>
+                <p>Click "Refresh Data" anytime to generate new student cases and re-train models live in seconds.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards Grid -->
         <div id="kpi-grid" class="kpi-grid"></div>
+
+        <!-- Interactive Charts Grid -->
         <div class="charts-grid">
-          <div class="card">
-            <h3>Risk Tier Distribution</h3>
+          <div class="card chart-card">
+            <div class="card-header-row">
+              <div>
+                <h3>Dropout Risk Tiers</h3>
+                <p class="muted">Distribution across 100 students</p>
+              </div>
+              <span class="card-tag">Interactive Donut</span>
+            </div>
             <div id="chart-risk-tiers" class="chart-box"></div>
           </div>
-          <div class="card">
-            <h3>Department Avg GPA &amp; Attendance</h3>
+
+          <div class="card chart-card">
+            <div class="card-header-row">
+              <div>
+                <h3>Department Performance</h3>
+                <p class="muted">Average GPA vs. Attendance (%)</p>
+              </div>
+              <span class="card-tag">Dual Metrics</span>
+            </div>
             <div id="chart-dept-stats" class="chart-box"></div>
           </div>
-          <div class="card">
-            <h3>Course Demand vs. Capacity</h3>
+
+          <div class="card chart-card">
+            <div class="card-header-row">
+              <div>
+                <h3>Course Demand &amp; Capacity</h3>
+                <p class="muted">Current enrollment vs. forecast utilization</p>
+              </div>
+              <span class="card-tag">Utilization Gauges</span>
+            </div>
             <div id="chart-course-demand" class="chart-box"></div>
           </div>
-          <div class="card">
-            <h3>Flagged Anomalies by Department</h3>
+
+          <div class="card chart-card">
+            <div class="card-header-row">
+              <div>
+                <h3>Anomalies by Department</h3>
+                <p class="muted">Sudden engagement drops &amp; outliers</p>
+              </div>
+              <span class="card-tag">Early-Warning</span>
+            </div>
             <div id="chart-anomalies" class="chart-box"></div>
           </div>
         </div>
       </section>
 
-      <!-- Section: Student Predictions & Risk Table -->
+      <!-- SECTION: Student Predictions & Risk Table -->
       <section id="view-students" class="view-section hidden">
         <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>Predictive Student Cohort (100 Students)</h3>
+              <p class="muted">Click any student row to view diagnostic breakdown and trigger intervention tickets</p>
+            </div>
+            <div class="table-legend">
+              <span class="legend-chip"><span class="badge badge-high">High Risk</span> Dropout &ge; 60%</span>
+              <span class="legend-chip"><span class="badge badge-medium">Medium</span> 30-59%</span>
+              <span class="legend-chip"><span class="badge badge-low">Low</span> &lt; 30%</span>
+            </div>
+          </div>
+
           <div class="filters-bar">
-            <input type="text" id="filter-search" placeholder="Search by ID or Name..." />
+            <div class="search-input-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="filter-search" placeholder="Search by Student ID (e.g., STU0004) or Name..." />
+            </div>
             <select id="filter-dept">
               <option value="All">All Departments</option>
               <option>Computer Science</option>
@@ -113,23 +250,25 @@
             </select>
             <select id="filter-risk">
               <option value="All">All Risk Tiers</option>
-              <option value="High">High</option>
-              <option value="Medium">Medium</option>
-              <option value="Low">Low</option>
+              <option value="High">High Risk Only</option>
+              <option value="Medium">Medium Risk Only</option>
+              <option value="Low">Low Risk Only</option>
             </select>
             <label class="checkbox-inline">
               <input type="checkbox" id="filter-anomaly" />
-              <span>Anomalies Only</span>
+              <span>Flagged Anomalies Only</span>
             </label>
+            <span id="students-counter" class="counter-pill">Showing: 100 students</span>
           </div>
+
           <div class="table-wrap">
-            <table>
+            <table class="modern-table">
               <thead>
                 <tr>
                   <th>ID</th>
-                  <th>Name</th>
+                  <th>Student Name</th>
                   <th>Department</th>
-                  <th>GPA (Pred)</th>
+                  <th>Actual GPA (Pred)</th>
                   <th>Attendance</th>
                   <th>Logins/wk</th>
                   <th>Risk Score</th>
@@ -144,49 +283,70 @@
         </div>
       </section>
 
-      <!-- Section: Student Personal View -->
+      <!-- SECTION: Student Personal View -->
       <section id="view-student-self" class="view-section hidden">
+        <div class="student-welcome-banner">
+          <div class="welcome-text">
+            <h2>Welcome back, <span id="student-self-name">Student</span>!</h2>
+            <p class="muted">Here is your personal academic status, attendance records, and early-intervention guidance.</p>
+          </div>
+          <span class="student-badge-pill">Personal Student Portal</span>
+        </div>
+
         <div id="student-self-kpis" class="kpi-grid"></div>
+
         <div class="charts-grid">
           <div class="card">
-            <h3>Course Attendance Breakdown</h3>
+            <div class="card-header-row">
+              <h3>Enrolled Courses &amp; Attendance</h3>
+              <span class="card-tag">Term Attendance</span>
+            </div>
             <div id="student-self-courses" class="stack"></div>
           </div>
           <div class="card">
-            <h3>Personal Alerts &amp; Diagnostic Guidance</h3>
+            <div class="card-header-row">
+              <h3>Personal Alerts &amp; Diagnostic Guidance</h3>
+              <span class="card-tag">Advisory Hub</span>
+            </div>
             <div id="student-self-alerts" class="stack"></div>
             <div class="mt-lg">
-              <button id="student-help-btn" class="btn btn-primary btn-sm">Request Tutoring / Advisor Outreach</button>
+              <button id="student-help-btn" class="btn btn-primary btn-sm">
+                <span>Request Tutoring / Advisor Outreach</span>
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section: Analyst Course Demand & Exports -->
+      <!-- SECTION: Analyst Course Demand & Exports -->
       <section id="view-analyst" class="view-section hidden">
         <div class="card">
           <div class="card-header-row">
-            <h3>Course Demand Forecasts &amp; Capacity Utilization</h3>
+            <div>
+              <h3>Course Demand Forecasts &amp; Capacity Utilization</h3>
+              <p class="muted">Forecasted next-term enrollments based on attendance trends and departmental momentum</p>
+            </div>
             <div class="btn-group">
-              <a href="/api/export/students" class="btn btn-outline btn-sm">Export Predictions CSV</a>
-              <a href="/api/export/courses" class="btn btn-outline btn-sm">Export Course Demand CSV</a>
-              <a href="/api/export/anomalies" class="btn btn-outline btn-sm">Export Anomalies CSV</a>
-              <a href="/api/export/overview" class="btn btn-outline btn-sm">Export Overview KPIs CSV</a>
-              <a href="/api/export/master" class="btn btn-outline btn-sm">Export Full Master CSV</a>
+              <a href="/api/export/students" class="btn btn-export btn-sm">📥 Predictions CSV</a>
+              <a href="/api/export/courses" class="btn btn-export btn-sm">📥 Course Demand CSV</a>
+              <a href="/api/export/anomalies" class="btn btn-export btn-sm">📥 Anomalies CSV</a>
+              <a href="/api/export/overview" class="btn btn-export btn-sm">📥 Overview KPIs CSV</a>
+              <a href="/api/export/master" class="btn btn-export btn-sm">📥 Tableau Master CSV</a>
             </div>
           </div>
+
           <div class="table-wrap">
-            <table>
+            <table class="modern-table">
               <thead>
                 <tr>
-                  <th>Course</th>
-                  <th>Name</th>
+                  <th>Course ID</th>
+                  <th>Course Title</th>
                   <th>Department</th>
                   <th>Semester</th>
                   <th>Enrolled / Cap</th>
-                  <th>Utilization</th>
-                  <th>Forecast Next Term</th>
-                  <th>Status</th>
+                  <th>Current Util</th>
+                  <th>Forecast Demand</th>
+                  <th>Demand Status</th>
                 </tr>
               </thead>
               <tbody id="courses-tbody"></tbody>
@@ -195,25 +355,55 @@
         </div>
       </section>
 
-      <!-- Section: Data Ingestion & Pipeline Status -->
+      <!-- SECTION: Data Ingestion & Pipeline Status -->
       <section id="view-pipeline" class="view-section hidden">
+        <!-- Live Refresh Interactive Card -->
+        <div class="pipeline-action-card">
+          <div class="pipeline-action-content">
+            <div class="action-icon">⚙️</div>
+            <div>
+              <h3>Live Data &amp; ML Pipeline Refresh</h3>
+              <p>Re-generate the 100-student dataset, re-train Ridge GPA regression &amp; Logistic risk models, re-stage HDFS partitions, and update the web views in real time.</p>
+            </div>
+          </div>
+          <div class="pipeline-action-controls">
+            <button id="btn-refresh-pipeline" class="btn btn-gradient btn-lg">
+              <span id="refresh-spinner" class="spinner hidden"></span>
+              <span id="refresh-btn-text">⚡ Re-Run Data &amp; ML Refresh (Live)</span>
+            </button>
+            <small id="last-refresh-time" class="muted">Last refreshed: current session</small>
+          </div>
+        </div>
+
         <div id="pipeline-kpis" class="kpi-grid"></div>
+
         <div class="charts-grid">
           <div class="card">
-            <h3>ML Model Evaluation Metrics</h3>
+            <div class="card-header-row">
+              <h3>ML Model Evaluation Metrics</h3>
+              <span class="card-tag">80/20 Stratified Split</span>
+            </div>
             <div id="pipeline-metrics" class="stack"></div>
           </div>
+
           <div class="card">
-            <h3>Recent LMS Stream Batches &amp; Anomalies</h3>
+            <div class="card-header-row">
+              <h3>Micro-Batch LMS Events &amp; Anomalies</h3>
+              <span class="card-tag">Simulated Stream</span>
+            </div>
             <div id="pipeline-stream" class="stack"></div>
           </div>
         </div>
+
         <div class="card mt-lg">
-          <h3>Big Data Stack &amp; Terminal Quick-Start Hub</h3>
-          <p class="muted">Run distributed pipeline services alongside the web portal:</p>
+          <div class="card-header-row">
+            <h3>Big Data Stack &amp; Terminal Quick-Start Hub</h3>
+            <span class="card-tag">Distributed Stack</span>
+          </div>
+          <p class="muted">Run distributed pipeline services locally or inside containers alongside the web portal:</p>
           <div class="stack-grid">
             <div class="stack-item">
-              <span class="stack-badge">Hadoop / HDFS</span>
+              <span class="stack-badge">Hadoop HDFS</span>
               <code>./hadoop_impala/hdfs_ingest.sh --stream</code>
             </div>
             <div class="stack-item">
@@ -232,15 +422,22 @@
         </div>
       </section>
 
-      <!-- Section: Alerts & Support Tickets -->
+      <!-- SECTION: Alerts & Support Tickets -->
       <section id="view-alerts-support" class="view-section hidden">
         <div class="charts-grid">
           <div class="card">
-            <h3>Early-Warning Alerts</h3>
+            <div class="card-header-row">
+              <h3>Early-Warning Alerts</h3>
+              <span class="card-tag">Intervention Queue</span>
+            </div>
             <div id="alerts-list" class="stack"></div>
           </div>
+
           <div class="card">
-            <h3>Submit Feedback / Support Ticket</h3>
+            <div class="card-header-row">
+              <h3>Submit Support / Intervention Ticket</h3>
+              <span class="card-tag">Action Hub</span>
+            </div>
             <form id="ticket-form" class="stack">
               <label>
                 <span>Student ID</span>
@@ -249,10 +446,10 @@
               <label>
                 <span>Category</span>
                 <select id="tkt-category">
-                  <option value="academic">Academic</option>
-                  <option value="attendance">Attendance</option>
-                  <option value="financial">Financial</option>
-                  <option value="technical">Technical</option>
+                  <option value="academic">Academic / Tutoring</option>
+                  <option value="attendance">Attendance Recovery</option>
+                  <option value="financial">Financial Aid Assistance</option>
+                  <option value="technical">LMS / Technical Issue</option>
                 </select>
               </label>
               <label>
@@ -260,30 +457,34 @@
                 <input type="text" id="tkt-subject" placeholder="Brief summary..." required />
               </label>
               <label>
-                <span>Details</span>
-                <textarea id="tkt-notes" rows="3" placeholder="Describe the issue or feedback..."></textarea>
+                <span>Details &amp; Action Notes</span>
+                <textarea id="tkt-notes" rows="3" placeholder="Describe the recommended intervention or student request..."></textarea>
               </label>
               <button type="submit" class="btn btn-primary">Submit Ticket</button>
               <p id="ticket-msg" class="success-text hidden"></p>
             </form>
+
             <h4 class="mt-lg">Recent Tickets</h4>
             <div id="tickets-list" class="stack"></div>
           </div>
         </div>
       </section>
 
-      <!-- Section: Admin Governance -->
+      <!-- SECTION: Admin Governance -->
       <section id="view-admin" class="view-section hidden">
         <div class="charts-grid">
           <div class="card">
-            <h3>Alert Threshold Rules</h3>
+            <div class="card-header-row">
+              <h3>Alert Threshold Rules</h3>
+              <span class="card-tag">Automated Rules</span>
+            </div>
             <form id="rules-form" class="stack">
               <label>
                 <span>High Risk Score Threshold (0-100)</span>
                 <input type="number" id="rule-risk" step="1" min="10" max="95" />
               </label>
               <label>
-                <span>Minimum Attendance (%)</span>
+                <span>Minimum Attendance Threshold (%)</span>
                 <input type="number" id="rule-att" step="1" min="20" max="95" />
               </label>
               <label>
@@ -294,8 +495,12 @@
               <p id="rules-msg" class="success-text hidden"></p>
             </form>
           </div>
+
           <div class="card">
-            <h3>Portal Users</h3>
+            <div class="card-header-row">
+              <h3>Portal Users &amp; Roles</h3>
+              <span class="card-tag">RBAC Directory</span>
+            </div>
             <div id="admin-users-list" class="stack"></div>
           </div>
         </div>
@@ -313,6 +518,55 @@
       <div id="modal-student-body" class="stack"></div>
     </div>
   </div>
+
+  <!-- "How This Works" Info Modal -->
+  <div id="how-it-works-modal" class="modal hidden">
+    <div class="modal-card modal-card-lg">
+      <div class="card-header-row">
+        <div class="modal-title-with-icon">
+          <span class="modal-icon">💡</span>
+          <div>
+            <h3>How This Works (Student Demo Mode)</h3>
+            <p class="muted">EduPredict Semester-End Academic Project Architecture</p>
+          </div>
+        </div>
+        <button id="modal-how-close" class="btn btn-outline btn-sm">&times; Close</button>
+      </div>
+      <div class="modal-body-content stack mt-md">
+        <div class="info-callout">
+          <strong>Why 100 Students?</strong>
+          <p>The dataset was scaled to <strong>100 student records</strong> with <strong>~8 at-risk profiles (~8%)</strong> and <strong>~5% missing values</strong> so the entire project can be evaluated, demonstrated, and run seamlessly on a student laptop without cloud subscription fees, heavy memory overhead, or distributed server clusters.</p>
+        </div>
+
+        <div class="explainer-grid">
+          <div class="explainer-item">
+            <strong>1. Synthetic Data Generator</strong>
+            <p><code>/data/generate_data.py</code> creates realistic student demographics, multi-department course catalogs, attendance records, and LMS logs.</p>
+          </div>
+          <div class="explainer-item">
+            <strong>2. Pure-Python ML Helper</strong>
+            <p><code>/analytics_ml/edupredict_ml_helper.py</code> performs imputation, ridge GPA regression, logistic dropout classification, and Z-score anomaly detection.</p>
+          </div>
+          <div class="explainer-item">
+            <strong>3. Tableau &amp; Impala Staging</strong>
+            <p><code>/tableau/prepare_tableau_data.py</code> exports denormalized CSVs while <code>/hadoop_impala/hdfs_pipeline.py</code> partitions files by department and simulates stream batches.</p>
+          </div>
+          <div class="explainer-item">
+            <strong>4. Instant Live Refresh</strong>
+            <p>The web app includes an integrated endpoint that runs the entire pipeline end-to-end and updates all portal views live on demand.</p>
+          </div>
+        </div>
+
+        <div class="modal-actions mt-md">
+          <button id="modal-how-refresh-btn" class="btn btn-primary btn-sm">Re-Run Pipeline Now</button>
+          <button id="modal-how-dismiss-btn" class="btn btn-outline btn-sm">Got It</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Floating Chart Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip hidden"></div>
 
   <script src="/static/app.js"></script>
 </body>

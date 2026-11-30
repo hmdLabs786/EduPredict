@@ -1,25 +1,25 @@
 course_id,course_name,department,semester,enrolled_count,capacity,utilization_pct,avg_course_attendance,forecasted_next_term_demand,forecast_utilization_pct,demand_status
-CS101,Intro to Programming,Computer Science,Fall 2025,188,207,90.8,84.9,203,98.1,Over-Subscribed
-CS201,Data Structures & Algorithms,Computer Science,Fall 2025,174,209,83.3,84.1,179,85.6,High Demand
-CS301,Database Management Systems,Computer Science,Spring 2026,170,204,83.3,84.7,175,85.8,High Demand
-CS401,Distributed Big Data Systems,Computer Science,Spring 2026,186,216,86.1,84.3,201,93.1,High Demand
-DS101,Foundations of Data Science,Data Science,Fall 2025,181,199,91.0,83.7,195,98.0,Over-Subscribed
-DS202,Statistical Inference,Data Science,Fall 2025,189,210,90.0,83.3,204,97.1,High Demand
-DS305,Applied Machine Learning,Data Science,Spring 2026,181,204,88.7,84.5,195,95.6,High Demand
-DS410,Predictive Analytics Capstone,Data Science,Fall 2025,181,207,87.4,84.7,195,94.2,High Demand
-BA101,Principles of Management,Business Administration,Fall 2025,179,198,90.4,83.2,193,97.5,High Demand
-BA204,Financial Accounting,Business Administration,Fall 2025,159,177,89.8,83.9,172,97.2,High Demand
-BA302,Business Intelligence & Strategy,Business Administration,Spring 2026,158,181,87.3,84.1,171,94.5,High Demand
-BA405,Operations & Supply Chain,Business Administration,Spring 2026,157,204,77.0,83.0,162,79.4,Balanced
-EE101,Intro to Programming,Electrical Engineering,Fall 2025,176,204,86.3,84.9,190,93.1,High Demand
-EE203,Digital Logic Design,Electrical Engineering,Fall 2025,187,222,84.2,86.2,193,86.9,High Demand
-EE304,Signals & Systems,Electrical Engineering,Spring 2026,176,195,90.3,85.0,190,97.4,High Demand
-EE402,Embedded Systems,Electrical Engineering,Spring 2026,171,181,94.5,84.5,185,102.2,Over-Subscribed
-ME101,Engineering Mechanics,Mechanical Engineering,Fall 2025,186,220,84.5,83.1,192,87.3,High Demand
-ME202,Thermodynamics,Mechanical Engineering,Fall 2025,177,194,91.2,83.0,191,98.5,Over-Subscribed
-ME303,Fluid Mechanics,Mechanical Engineering,Spring 2026,168,202,83.2,83.9,173,85.6,High Demand
-ME404,Robotics & Control,Mechanical Engineering,Spring 2026,177,209,84.7,83.5,182,87.1,High Demand
-PSY101,General Psychology,Psychology,Fall 2025,187,220,85.0,83.6,202,91.8,High Demand
-PSY205,Cognitive Science,Psychology,Fall 2025,188,211,89.1,84.3,203,96.2,High Demand
-PSY301,Research Methods in Psychology,Psychology,Spring 2026,172,191,90.1,84.0,186,97.4,High Demand
-PSY402,Educational Psychology,Psychology,Spring 2026,177,204,86.8,85.6,191,93.6,High Demand
+CS101,Intro to Programming,Computer Science,Fall 2025,13,22,59.1,83.2,13,59.1,Balanced
+CS201,Data Structures & Algorithms,Data Science,Fall 2025,13,20,65.0,79.1,13,65.0,Balanced
+CS301,Database Management Systems,Computer Science,Spring 2026,12,18,66.7,81.8,12,66.7,Balanced
+CS401,Distributed Big Data Systems,Computer Science,Spring 2026,13,23,56.5,84.7,13,56.5,Balanced
+DS101,Foundations of Data Science,Data Science,Spring 2026,23,28,82.1,86.6,24,85.7,High Demand
+DS202,Statistical Inference,Data Science,Fall 2025,24,29,82.8,86.0,25,86.2,High Demand
+DS305,Applied Machine Learning,Data Science,Spring 2026,21,23,91.3,88.1,23,100.0,Over-Subscribed
+DS410,Predictive Analytics Capstone,Data Science,Spring 2026,24,30,80.0,87.1,25,83.3,High Demand
+BA101,Principles of Management,Business Administration,Fall 2025,18,24,75.0,84.0,19,79.2,Balanced
+BA204,Financial Accounting,Business Administration,Fall 2025,22,28,78.6,85.6,23,82.1,High Demand
+BA302,Business Intelligence & Strategy,Business Administration,Spring 2026,20,26,76.9,81.5,19,73.1,Balanced
+BA405,Operations & Supply Chain,Business Administration,Spring 2026,18,27,66.7,87.7,19,70.4,Balanced
+EE101,Circuit Analysis,Electrical Engineering,Spring 2026,11,20,55.0,79.8,11,55.0,Balanced
+EE203,Digital Logic Design,Data Science,Fall 2025,20,23,87.0,82.6,22,95.7,High Demand
+EE304,Signals & Systems,Electrical Engineering,Spring 2026,18,21,85.7,86.8,19,90.5,High Demand
+EE402,Embedded Systems,Electrical Engineering,Spring 2026,14,18,77.8,81.6,14,77.8,Balanced
+ME101,Engineering Mechanics,Mechanical Engineering,Fall 2025,19,23,82.6,85.2,20,87.0,High Demand
+ME202,Thermodynamics,Mechanical Engineering,Fall 2025,17,21,81.0,84.5,18,85.7,High Demand
+ME303,Fluid Mechanics,Mechanical Engineering,Spring 2026,22,23,95.7,83.1,24,104.3,Over-Subscribed
+ME404,Robotics & Control,Mechanical Engineering,Spring 2026,19,23,82.6,82.5,20,87.0,High Demand
+PSY101,General Psychology,Psychology,Fall 2025,14,24,58.3,83.4,14,58.3,Balanced
+PSY205,Cognitive Science,Psychology,Fall 2025,15,18,83.3,78.0,15,83.3,High Demand
+PSY301,Research Methods in Psychology,Psychology,Spring 2026,16,21,76.2,85.7,16,76.2,Balanced
+PSY402,Educational Psychology,Data Science,Spring 2026,19,23,82.6,82.3,20,87.0,High Demand

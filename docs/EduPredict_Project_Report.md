@@ -44,16 +44,16 @@ To ensure smooth execution and live demonstrations on a 12 GB RAM / HDD Linux Mi
 - **MongoDB with Automatic Local Fallback**: On startup, `web_app/server.py` probes `mongodb://localhost:27017`. If `pymongo` and `mongod` are active, it uses MongoDB; if stopped, it seamlessly falls back to `/data/*.csv` and `/data/processed/*.json`, persisting alerts, alert rules, and support tickets in `web_app/local_state.json`.
 - **HDFS & Impala Staging**: `hadoop_impala/hdfs_ingest.sh` creates Hive/Impala-compatible partitions locally under `hadoop_impala/staged_partitions/` (35 partitions) and micro-batch JSONL streams under `hadoop_impala/stream_events/`, pushing to HDFS automatically when `hdfs` is available.
 
-### 3.2 Data Dictionary & Observed Pipeline Metrics
+### 3.2 Data Dictionary & Observed Pipeline Metrics (100 Students Demo Mode)
 - **Raw Datasets** (`/data`):
-  - `students` (1,000 rows, 4.84% missing values, 80 seeded at-risk/anomaly cases)
-  - `courses` (24 rows across 6 departments, 5.00% missing values)
-  - `attendance` (4,254 enrollment/attendance rows, 5.05% missing values)
-  - `lms_activity` (1,000 rows, 5.27% missing values)
+  - `students` (100 rows, ~4.4% missing values, 8 seeded at-risk/anomaly cases)
+  - `courses` (24 rows across 6 departments, 7.5% missing values)
+  - `attendance` (431 enrollment/attendance rows, ~4.2% missing values)
+  - `lms_activity` (100 rows, 5.5% missing values)
 - **ML Pipeline Outputs** (`/data/processed`):
-  - **GPA Regression (Ridge Normal Equations)**: `RMSE = 0.5437`, `MAE = 0.4163`, `R² = 0.5107`
-  - **Dropout Risk Classification (L2 Logistic Regression)**: `Accuracy = 1.0`, `Precision = 1.0`, `Recall = 1.0`, `F1 = 1.0` (on 20% held-out test split)
-  - **Flagged Counts**: `79` High-Risk students, `90` Anomalies, `24` Course Demand forecasts.
+  - **GPA Regression (Ridge Normal Equations)**: `RMSE = 0.4311`, `MAE = 0.3255`, `R² = 0.2721`
+  - **Dropout Risk Classification (L2 Logistic Regression)**: `Accuracy = 1.0`, `Precision = 1.0`, `Recall = 1.0`, `F1 = 1.0` (on 20% stratified held-out test split)
+  - **Flagged Counts**: `8` High-Risk students, `9` Anomalies, `24` Course Demand forecasts.
 
 ---
 

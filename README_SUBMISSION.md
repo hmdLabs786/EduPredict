@@ -1,11 +1,11 @@
 # EduPredict — Submission Guide & Verification Checklist
 
 ## 1. Project Assumptions
-- **Synthetic Institutional Data**: `data/generate_data.py` generates reproducible (`SEED = 42`) records for **1,000 students**, **24 courses**, **4,254 attendance rows**, and **1,000 LMS activity rows**, with ~5% missing values and ~8% (80) seeded at-risk/anomaly cases.
+- **Synthetic Institutional Data**: `data/generate_data.py` generates reproducible (`SEED = 42`) records for **100 students**, **24 courses**, **~430 attendance rows**, and **100 LMS activity rows**, with ~5% missing values and ~8% (8) seeded at-risk/anomaly cases.
 - **Lightweight Execution (Linux Mint, 12 GB RAM, HDD)**: Core Python scripts (`generate_data.py`, `edupredict_ml_helper.py`, `prepare_tableau_data.py`, `web_app/server.py`) use Python 3's standard library so they run reliably without heavy daemons or external package dependencies.
-- **Graceful Service Fallback**:
-  - `web_app/server.py` connects to MongoDB (`mongodb://localhost:27017`) when available and automatically falls back to `/data` + `/data/processed/` + `web_app/local_state.json`.
-  - `hadoop_impala/hdfs_ingest.sh` stages 35 Hive/Impala partitions and 3 LMS JSONL stream batches locally when `hdfs` CLI is absent, and uploads to HDFS automatically on a Hadoop node.
+- **Graceful Service Fallback & Live Refresh**:
+  - `web_app/server.py` connects to MongoDB (`mongodb://localhost:27017`) when available and automatically falls back to `/data` + `/data/processed/` + `web_app/local_state.json`. Features a one-click live pipeline refresh endpoint (`POST /api/pipeline/refresh`).
+  - `hadoop_impala/hdfs_ingest.sh` stages Hive/Impala partitions and LMS JSONL stream batches locally when `hdfs` CLI is absent, and uploads to HDFS automatically on a Hadoop node.
 
 ---
 

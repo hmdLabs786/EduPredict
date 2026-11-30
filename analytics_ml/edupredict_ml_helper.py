@@ -316,11 +316,16 @@ def run_pipeline() -> dict[str, Any]:
     sorted_dist = sorted(distances)
     anomaly_threshold = sorted_dist[int(0.91 * len(sorted_dist))]  # top ~9%
 
-    # 5. Train/test split (80/20)
-    indices = list(range(len(enriched)))
-    rng.shuffle(indices)
-    split_idx = int(0.8 * len(indices))
-    train_idx, test_idx = indices[:split_idx], indices[split_idx:]
+    # 5. Stratified train/test split (80/20) preserving risk class distribution
+    pos_idx = [i for i, r in enumerate(enriched) if r["is_high_risk_label"] == 1]
+    neg_idx = [i for i, r in enumerate(enriched) if r["is_high_risk_label"] == 0]
+    rng_split = random.Random(123)
+    rng_split.shuffle(pos_idx)
+    rng_split.shuffle(neg_idx)
+    n_train_pos = max(1, int(0.8 * len(pos_idx)))
+    n_train_neg = int(0.8 * len(neg_idx))
+    train_idx = pos_idx[:n_train_pos] + neg_idx[:n_train_neg]
+    test_idx = pos_idx[n_train_pos:] + neg_idx[n_train_neg:]
 
     # (a) Student Performance (GPA Regression)
     y_gpa = [row["gpa"] for row in enriched]

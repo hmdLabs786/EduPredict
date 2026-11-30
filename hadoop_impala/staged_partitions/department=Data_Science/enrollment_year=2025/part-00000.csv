@@ -1,45 +1,8 @@
 student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0006,Daniel Allen,23,Male,Data Science,2025,3.43,Low
-STU0022,Maya Taylor,19,Female,Data Science,2025,2.69,High
-STU0036,Sebastian Miller,23,Male,Data Science,2025,3.43,Upper-Middle
-STU0085,Oliver Allen,18,,Data Science,2025,3.19,Low
-STU0115,James Ali,21,,Data Science,2025,1.28,Low
-STU0117,Ananya Wright,25,Male,Data Science,2025,2.93,High
-STU0126,Sophia Rodriguez,22,Male,Data Science,2025,2.96,Lower-Middle
-STU0127,Chloe Wilson,22,Male,Data Science,2025,2.84,High
-STU0139,Leo Lewis,18,,Data Science,2025,3.76,Upper-Middle
-STU0141,Priya Miller,20,Male,Data Science,2025,3.3,Middle
-STU0191,Lucas Lewis,20,Female,Data Science,2025,3.39,Middle
-STU0192,Ananya Thomas,22,Female,Data Science,2025,3.16,Lower-Middle
-STU0195,Priya Lewis,20,Male,Data Science,2025,3.16,Lower-Middle
-STU0208,,24,Female,Data Science,2025,3.51,Middle
-STU0233,Layla Moore,19,Male,Data Science,2025,2.72,Low
-STU0315,Leo Allen,19,Male,Data Science,2025,3.31,Middle
-STU0333,Sophia Lee,19,Female,Data Science,2025,3.08,Upper-Middle
-STU0338,Olivia Moore,18,Male,Data Science,2025,3.47,Low
-STU0357,Aisha Wright,19,Male,Data Science,2025,2.9,Middle
-STU0372,Sophia Scott,18,Female,Data Science,2025,3.15,Lower-Middle
-STU0381,Aarav Rodriguez,20,Female,Data Science,2025,2.71,Middle
-STU0385,Mateo Allen,19,Male,Data Science,2025,2.67,High
-STU0393,Olivia Brown,24,Male,Data Science,2025,3.2,Middle
-STU0407,Daniel Williams,19,Male,Data Science,2025,3.17,Lower-Middle
-STU0520,Zara Khan,21,Male,Data Science,2025,3.48,High
-STU0545,Maya Walker,21,Male,Data Science,2025,2.51,Middle
-STU0590,Aisha Williams,20,Female,Data Science,2025,3.53,Upper-Middle
-STU0602,Ananya Lee,20,Male,Data Science,2025,2.55,Lower-Middle
-STU0618,Hannah Young,19,Female,Data Science,2025,3.26,Low
-STU0623,,18,Female,Data Science,2025,3.72,Low
-STU0627,Mateo Walker,20,Male,Data Science,2025,2.55,Low
-STU0629,Caleb Jackson,21,Male,Data Science,2025,3.84,Low
-STU0686,Priya Thomas,22,Male,Data Science,2025,2.51,Upper-Middle
-STU0687,Isabella Williams,25,Female,Data Science,2025,3.13,Lower-Middle
-STU0729,Layla Wright,20,Female,Data Science,2025,,Middle
-STU0772,Ananya Young,20,Male,Data Science,2025,3.37,Middle
-STU0809,Zara Martinez,19,Male,Data Science,2025,3.2,Lower-Middle
-STU0859,Sophia Brown,21,Male,Data Science,2025,3.54,Middle
-STU0878,Leo Kim,22,Female,Data Science,2025,3.44,Upper-Middle
-STU0895,Samuel Taylor,18,Female,Data Science,2025,3.0,Middle
-STU0899,Ananya Wilson,20,Male,Data Science,2025,2.42,Middle
-STU0916,Sebastian King,18,Female,Data Science,2025,2.51,Low
-STU0956,,18,Female,Data Science,2025,3.31,Lower-Middle
-STU0969,Grace Patel,20,Female,Data Science,2025,3.21,Lower-Middle
+STU0005,Nadia Martinez,21,,Data Science,2025,,Upper-Middle
+STU0008,Elijah Ali,22,Female,Data Science,2025,3.2,Upper-Middle
+STU0026,Maya Taylor,19,Female,Data Science,2025,2.69,High
+STU0033,Ethan Chen,20,Female,Data Science,2025,,Lower-Middle
+STU0041,Olivia Taylor,22,Non-Binary,Data Science,2025,3.8,Lower-Middle
+STU0086,Ananya Young,21,,Data Science,2025,,Lower-Middle
+STU0091,Oliver Allen,18,Male,Data Science,2025,3.19,Low

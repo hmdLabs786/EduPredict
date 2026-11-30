@@ -1,25 +1,25 @@
 course_id,course_name,department,semester,enrolled_count,capacity
-CS101,Intro to Programming,Computer Science,Fall 2025,188,207
-CS201,Data Structures & Algorithms,Computer Science,Fall 2025,174,209
-CS301,Database Management Systems,Computer Science,Spring 2026,170,204
-CS401,Distributed Big Data Systems,Computer Science,Spring 2026,186,216
-DS101,Foundations of Data Science,Data Science,Fall 2025,181,199
-DS202,Statistical Inference,Data Science,Fall 2025,189,210
-DS305,Applied Machine Learning,Data Science,Spring 2026,181,204
-DS410,Predictive Analytics Capstone,Data Science,,181,207
-BA101,Principles of Management,Business Administration,Fall 2025,179,198
-BA204,Financial Accounting,Business Administration,,159,177
-BA302,Business Intelligence & Strategy,Business Administration,Spring 2026,158,181
-BA405,Operations & Supply Chain,Business Administration,Spring 2026,157,
-EE101,,Electrical Engineering,Fall 2025,176,204
-EE203,Digital Logic Design,Electrical Engineering,Fall 2025,187,222
-EE304,Signals & Systems,Electrical Engineering,Spring 2026,176,195
-EE402,Embedded Systems,Electrical Engineering,Spring 2026,171,181
-ME101,Engineering Mechanics,Mechanical Engineering,Fall 2025,186,220
-ME202,Thermodynamics,Mechanical Engineering,Fall 2025,177,194
-ME303,Fluid Mechanics,Mechanical Engineering,Spring 2026,168,202
-ME404,Robotics & Control,Mechanical Engineering,Spring 2026,,209
-PSY101,General Psychology,Psychology,Fall 2025,187,220
-PSY205,Cognitive Science,Psychology,Fall 2025,188,211
-PSY301,Research Methods in Psychology,Psychology,Spring 2026,172,191
-PSY402,Educational Psychology,Psychology,Spring 2026,177,
+CS101,Intro to Programming,Computer Science,Fall 2025,13,22
+CS201,Data Structures & Algorithms,,Fall 2025,13,20
+CS301,Database Management Systems,Computer Science,Spring 2026,12,18
+CS401,Distributed Big Data Systems,Computer Science,Spring 2026,13,
+DS101,Foundations of Data Science,Data Science,,23,28
+DS202,Statistical Inference,Data Science,Fall 2025,24,29
+DS305,Applied Machine Learning,Data Science,Spring 2026,21,23
+DS410,Predictive Analytics Capstone,Data Science,Spring 2026,24,30
+BA101,Principles of Management,Business Administration,Fall 2025,18,24
+BA204,Financial Accounting,Business Administration,Fall 2025,22,28
+BA302,Business Intelligence & Strategy,Business Administration,Spring 2026,20,26
+BA405,Operations & Supply Chain,Business Administration,Spring 2026,,27
+EE101,Circuit Analysis,Electrical Engineering,,11,20
+EE203,Digital Logic Design,,Fall 2025,20,23
+EE304,Signals & Systems,Electrical Engineering,Spring 2026,18,21
+EE402,Embedded Systems,Electrical Engineering,Spring 2026,14,18
+ME101,Engineering Mechanics,Mechanical Engineering,Fall 2025,19,23
+ME202,Thermodynamics,Mechanical Engineering,Fall 2025,17,21
+ME303,Fluid Mechanics,Mechanical Engineering,Spring 2026,22,
+ME404,Robotics & Control,Mechanical Engineering,Spring 2026,19,
+PSY101,General Psychology,Psychology,Fall 2025,14,24
+PSY205,Cognitive Science,Psychology,Fall 2025,15,18
+PSY301,Research Methods in Psychology,Psychology,Spring 2026,16,21
+PSY402,Educational Psychology,,Spring 2026,19,23

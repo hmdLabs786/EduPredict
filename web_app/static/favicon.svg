@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="epGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <!-- Background squircle -->
+  <rect width="32" height="32" rx="8" fill="url(#epGrad)" />
+  <!-- Graduation cap base -->
+  <polygon points="16,6 27,11.5 16,17 5,11.5" fill="#ffffff" />
+  <polygon points="16,17 25,12.5 25,15 16,19.5 7,15 7,12.5" fill="rgba(255,255,255,0.75)" />
+  <!-- Cap tassel -->
+  <path d="M25,13.5 L26.5,21.5" stroke="url(#sparkGrad)" stroke-width="1.6" stroke-linecap="round" />
+  <circle cx="26.5" cy="22" r="1.2" fill="#f59e0b" />
+  <!-- Spark / Node connection line -->
+  <circle cx="10" cy="24.5" r="2" fill="#ffffff" />
+  <circle cx="16" cy="22.5" r="2.2" fill="#ffffff" />
+  <circle cx="22" cy="24.5" r="2" fill="#38bdf8" />
+  <path d="M10,24.5 L16,22.5 L22,24.5" stroke="rgba(255,255,255,0.85)" stroke-width="1.3" stroke-linecap="round" />
+</svg>

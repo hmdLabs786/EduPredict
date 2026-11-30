@@ -1,12 +1,12 @@
 {
-  "students_processed": 1000,
+  "students_processed": 100,
   "courses_forecasted": 24,
-  "high_risk_students": 79,
-  "anomalies_flagged": 90,
+  "high_risk_students": 8,
+  "anomalies_flagged": 9,
   "gpa_regression_metrics": {
-    "rmse": 0.5437,
-    "mae": 0.4163,
-    "r2": 0.5107
+    "rmse": 0.4311,
+    "mae": 0.3255,
+    "r2": 0.2721
   },
   "dropout_classification_metrics": {
     "accuracy": 1.0,

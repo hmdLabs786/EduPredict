@@ -1,20 +1,3 @@
 student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0024,Meera Miller,19,Male,,2024,2.48,Middle
-STU0173,Isabella Miller,,Male,,2024,3.54,Middle
-STU0201,Hannah Garcia,21,Female,,2024,3.61,Low
-STU0216,Meera Lee,20,,,2024,2.58,High
-STU0251,Zara Taylor,21,Male,,2024,1.55,High
-STU0280,,22,Male,,2024,3.91,Low
-STU0295,Ethan Taylor,21,Male,,2024,2.56,Middle
-STU0296,Isabella Allen,18,Male,,2024,2.89,Middle
-STU0323,Layla Johnson,18,Female,,2024,3.56,High
-STU0460,Sebastian Jackson,22,Male,,2024,2.83,Low
-STU0495,Mateo Garcia,20,Male,,2024,3.79,Middle
-STU0526,Daniel Thomas,21,Non-Binary,,2024,3.3,Lower-Middle
-STU0569,,20,Female,,2024,2.99,Low
-STU0673,Grace Walker,20,Male,,2024,3.28,High
-STU0676,Layla Allen,21,Male,,2024,3.29,Middle
-STU0726,Sebastian Martinez,20,Male,,2024,3.31,Low
-STU0832,Elena Wright,22,Female,,2024,3.87,Lower-Middle
-STU0904,Lucas Garcia,20,Male,,2024,2.65,Low
-STU0928,Nadia Kim,19,Female,,2024,2.82,Low
+STU0047,Daniel Kim,21,Male,,2024,3.76,Lower-Middle
+STU0081,Priya Martinez,19,Female,,2024,3.16,High

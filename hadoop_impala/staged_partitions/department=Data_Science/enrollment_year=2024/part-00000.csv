@@ -1,37 +1,7 @@
 student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0007,Meera Williams,21,Female,Data Science,2024,1.42,Lower-Middle
-STU0034,Ananya Chen,24,Female,Data Science,2024,3.35,Upper-Middle
-STU0063,Chloe Wright,21,Female,Data Science,2024,3.77,Upper-Middle
-STU0071,Hannah Patel,20,Male,Data Science,2024,2.41,Middle
-STU0077,Liam Rodriguez,20,Female,Data Science,2024,3.12,Low
-STU0088,Sophia Moore,20,Female,Data Science,2024,3.06,Middle
-STU0095,Ananya Wright,24,Female,Data Science,2024,1.28,Upper-Middle
-STU0112,Zara Torres,22,Female,Data Science,2024,2.86,Lower-Middle
-STU0174,Aarav Williams,18,Male,Data Science,2024,3.62,Upper-Middle
-STU0234,Isabella Jackson,20,Female,Data Science,2024,2.58,Middle
-STU0267,Lucas Anderson,18,Male,Data Science,2024,2.71,Middle
-STU0326,Maya Singh,18,Male,Data Science,2024,3.73,Middle
-STU0350,Fatima Miller,18,Male,Data Science,2024,,Middle
-STU0398,Meera Scott,18,Male,Data Science,2024,2.53,Middle
-STU0451,James Lewis,21,Male,Data Science,2024,3.42,Lower-Middle
-STU0481,Samuel Hall,22,Male,Data Science,2024,3.39,Upper-Middle
-STU0489,Elena Davis,18,Male,Data Science,2024,2.91,Lower-Middle
-STU0513,Aarav Brown,20,Male,Data Science,2024,2.96,Low
-STU0535,Liam Clark,20,Female,Data Science,2024,3.49,Lower-Middle
-STU0561,Sophia Khan,25,Male,Data Science,2024,,Low
-STU0565,Samuel King,19,Non-Binary,Data Science,2024,3.19,High
-STU0597,Elena Garcia,21,Female,Data Science,2024,2.96,Middle
-STU0662,Mateo Jackson,21,Female,Data Science,2024,3.2,Lower-Middle
-STU0693,Layla Taylor,21,Female,Data Science,2024,1.78,Low
-STU0711,,23,Female,Data Science,2024,3.3,Low
-STU0724,Sophia Torres,20,Male,Data Science,2024,2.17,Middle
-STU0745,Sophia Jackson,20,Female,Data Science,2024,2.52,Low
-STU0749,Leo Jackson,20,Male,Data Science,2024,2.87,Upper-Middle
-STU0787,Mateo Chen,,Male,Data Science,2024,3.33,Upper-Middle
-STU0840,Elena Miller,19,Male,Data Science,2024,3.52,High
-STU0842,,21,Female,Data Science,2024,2.79,High
-STU0872,Oliver Scott,19,,Data Science,2024,3.04,Middle
-STU0888,Aarav Moore,23,Female,Data Science,2024,3.77,Middle
-STU0890,Isabella Walker,21,Female,Data Science,2024,3.46,Middle
-STU0896,Sebastian Williams,18,Male,Data Science,2024,3.27,Middle
-STU0898,Meera Young,22,Male,Data Science,2024,2.82,Middle
+STU0011,Elena Hall,19,Non-Binary,Data Science,2024,3.23,Low
+STU0030,Fatima Hall,18,Female,Data Science,2024,3.25,Low
+STU0045,Isabella Johnson,18,Non-Binary,Data Science,2024,3.24,Middle
+STU0069,Chloe Wright,21,Female,Data Science,2024,3.77,Upper-Middle
+STU0077,Hannah Patel,20,,Data Science,2024,2.41,Middle
+STU0094,Sophia Moore,20,Female,Data Science,2024,3.06,Middle

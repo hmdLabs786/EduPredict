@@ -64,7 +64,7 @@ python3 tableau/prepare_tableau_data.py
 ```bash
 python3 web_app/server.py
 ```
-Open **`http://127.0.0.1:8080`** in your browser and test with the 4 one-click demo roles: **Admin**, **Teacher**, **Student**, or **Analyst**.
+Open **`http://127.0.0.1:8080`** in your browser. Features a modern, colorful UI with custom SVG branding, interactive visual charts (Donut, Dual-Bar, Gauges), Student Demo Mode (100 students, ~8 at-risk cases), and live one-click pipeline data refresh. Test with the 4 demo roles: **Admin**, **Teacher**, **Student**, or **Analyst**.
 
 ---
 

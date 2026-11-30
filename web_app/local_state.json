@@ -2,227 +2,117 @@
   "alerts": [
     {
       "alert_id": "ALT0001",
-      "student_id": "STU0007",
-      "student_name": "Meera Williams",
-      "department": "Data Science",
+      "student_id": "STU0004",
+      "student_name": "Daniel Kim",
+      "department": "Electrical Engineering",
       "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 2.94)",
+      "reason": "Sudden-drop / statistical anomaly (score 2.461)",
       "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
+      "created_at": "2026-11-30T09:46:00.148592+00:00"
     },
     {
       "alert_id": "ALT0002",
-      "student_id": "STU0026",
-      "student_name": "Noah Taylor",
+      "student_id": "STU0015",
+      "student_name": "Layla Young",
       "department": "Mechanical Engineering",
       "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 2.811)",
+      "reason": "Sudden-drop / statistical anomaly (score 3.025)",
       "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
+      "created_at": "2026-11-30T09:46:00.148592+00:00"
     },
     {
       "alert_id": "ALT0003",
-      "student_id": "STU0028",
-      "student_name": "Layla Ali",
-      "department": "Computer Science",
+      "student_id": "STU0018",
+      "student_name": "Daniel Allen",
+      "department": "Psychology",
       "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 2.617)",
+      "reason": "Sudden-drop / statistical anomaly (score 2.158)",
       "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
+      "created_at": "2026-11-30T09:46:00.148592+00:00"
     },
     {
       "alert_id": "ALT0004",
-      "student_id": "STU0031",
-      "student_name": "Daniel Brown",
-      "department": "Data Science",
-      "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 3.003)",
+      "student_id": "STU0027",
+      "student_name": "Mateo Walker",
+      "department": "Electrical Engineering",
+      "severity": "high",
+      "reason": "Sudden-drop / statistical anomaly (score 1.798)",
       "status": "acknowledged",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
+      "created_at": "2026-11-30T09:46:00.148592+00:00"
     },
     {
       "alert_id": "ALT0005",
-      "student_id": "STU0033",
-      "student_name": "Hannah Kim",
-      "department": "Psychology",
+      "student_id": "STU0029",
+      "student_name": "Benjamin Rodriguez",
+      "department": "Mechanical Engineering",
       "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 2.728)",
+      "reason": "Sudden-drop / statistical anomaly (score 2.915)",
       "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
+      "created_at": "2026-11-30T09:46:00.148592+00:00"
     },
     {
       "alert_id": "ALT0006",
-      "student_id": "STU0045",
-      "student_name": "Samuel Khan",
-      "department": "Mechanical Engineering",
+      "student_id": "STU0032",
+      "student_name": "Grace Garcia",
+      "department": "Business Administration",
       "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 2.944)",
+      "reason": "Sudden-drop / statistical anomaly (score 2.966)",
       "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
+      "created_at": "2026-11-30T09:46:00.148592+00:00"
     },
     {
       "alert_id": "ALT0007",
-      "student_id": "STU0047",
-      "student_name": "Mateo Williams",
-      "department": "Mechanical Engineering",
+      "student_id": "STU0036",
+      "student_name": "James Wilson",
+      "department": "Psychology",
       "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 3.097)",
+      "reason": "Sudden-drop / statistical anomaly (score 2.364)",
       "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
+      "created_at": "2026-11-30T09:46:00.148592+00:00"
     },
     {
       "alert_id": "ALT0008",
-      "student_id": "STU0072",
-      "student_name": "Meera King",
-      "department": "Data Science",
+      "student_id": "STU0082",
+      "student_name": "Oliver Jackson",
+      "department": "Computer Science",
       "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 3.095)",
+      "reason": "Sudden-drop / statistical anomaly (score 3.273)",
       "status": "acknowledged",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
+      "created_at": "2026-11-30T09:46:00.148592+00:00"
     },
     {
       "alert_id": "ALT0009",
-      "student_id": "STU0081",
-      "student_name": "Samuel King",
-      "department": "Mechanical Engineering",
-      "severity": "high",
-      "reason": "Sudden-drop / statistical anomaly (score 2.051)",
-      "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
-    },
-    {
-      "alert_id": "ALT0010",
-      "student_id": "STU0086",
-      "student_name": "Aisha Jackson",
-      "department": "Business Administration",
-      "severity": "high",
-      "reason": "Sudden-drop / statistical anomaly (score 1.397)",
-      "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
-    },
-    {
-      "alert_id": "ALT0011",
-      "student_id": "STU0090",
-      "student_name": "Ethan Davis",
-      "department": "Business Administration",
-      "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 2.573)",
-      "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
-    },
-    {
-      "alert_id": "ALT0012",
       "student_id": "STU0095",
-      "student_name": "Ananya Wright",
-      "department": "Data Science",
-      "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 2.919)",
-      "status": "acknowledged",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
-    },
-    {
-      "alert_id": "ALT0013",
-      "student_id": "STU0096",
-      "student_name": "Owen Taylor",
-      "department": "Data Science",
-      "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 2.467)",
-      "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
-    },
-    {
-      "alert_id": "ALT0014",
-      "student_id": "STU0100",
-      "student_name": "Benjamin Scott",
+      "student_name": "Hannah Khan",
       "department": "Electrical Engineering",
-      "severity": "high",
-      "reason": "Sudden-drop / statistical anomaly (score 2.163)",
+      "severity": "critical",
+      "reason": "Sudden-drop / statistical anomaly (score 2.847)",
       "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
-    },
-    {
-      "alert_id": "ALT0015",
-      "student_id": "STU0105",
-      "student_name": "James Anderson",
-      "department": "Computer Science",
-      "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 2.969)",
-      "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
-    },
-    {
-      "alert_id": "ALT0016",
-      "student_id": "STU0115",
-      "student_name": "James Ali",
-      "department": "Data Science",
-      "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 2.194)",
-      "status": "acknowledged",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
-    },
-    {
-      "alert_id": "ALT0017",
-      "student_id": "STU0128",
-      "student_name": "Lucas Thomas",
-      "department": "Computer Science",
-      "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 2.865)",
-      "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
-    },
-    {
-      "alert_id": "ALT0018",
-      "student_id": "STU0143",
-      "student_name": "Maya Rodriguez",
-      "department": "Computer Science",
-      "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 3.152)",
-      "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
-    },
-    {
-      "alert_id": "ALT0019",
-      "student_id": "STU0160",
-      "student_name": "Isabella Singh",
-      "department": "Business Administration",
-      "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 2.602)",
-      "status": "open",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
-    },
-    {
-      "alert_id": "ALT0020",
-      "student_id": "STU0164",
-      "student_name": "Elijah Garcia",
-      "department": "Computer Science",
-      "severity": "critical",
-      "reason": "Sudden-drop / statistical anomaly (score 2.883)",
-      "status": "acknowledged",
-      "created_at": "2026-11-29T10:17:57.707889+00:00"
+      "created_at": "2026-11-30T09:46:00.148592+00:00"
     }
   ],
   "tickets": [
     {
       "ticket_id": "TKT0001",
-      "student_id": "STU0007",
+      "student_id": "STU0004",
       "submitted_by": "Prof. Alan Brooks (teacher)",
       "category": "attendance",
       "priority": "high",
       "status": "in_progress",
       "subject": "Consecutive missed lectures follow-up",
       "notes": "Advisor outreach scheduled for this week.",
-      "created_at": "2026-11-29T10:17:57.709689+00:00"
+      "created_at": "2026-11-30T09:46:00.148832+00:00"
     },
     {
       "ticket_id": "TKT0002",
       "student_id": "STU0001",
-      "submitted_by": "Elijah Jackson (student)",
+      "submitted_by": "Ethan Williams (student)",
       "category": "academic",
       "priority": "medium",
       "status": "open",
       "subject": "Requesting tutoring for CS301",
       "notes": "Would like weekly study group details.",
-      "created_at": "2026-11-29T10:17:57.709739+00:00"
+      "created_at": "2026-11-30T09:46:00.148853+00:00"
     }
   ],
   "alert_rules": {

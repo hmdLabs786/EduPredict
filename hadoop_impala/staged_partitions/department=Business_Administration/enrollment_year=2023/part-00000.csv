@@ -1,36 +1,8 @@
 student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0070,Benjamin Khan,20,Male,Business Administration,2023,2.79,Upper-Middle
-STU0093,Zara Wilson,19,Male,Business Administration,2023,3.05,High
-STU0161,Olivia Harris,18,Female,Business Administration,2023,2.78,Low
-STU0186,James Ali,18,Male,Business Administration,2023,3.39,Middle
-STU0190,Samuel Kim,21,Female,Business Administration,2023,3.42,Upper-Middle
-STU0252,Elijah Ali,20,Female,Business Administration,2023,2.89,Upper-Middle
-STU0261,Benjamin Jackson,20,Female,Business Administration,2023,2.57,Middle
-STU0264,,20,Female,Business Administration,2023,,Upper-Middle
-STU0270,Olivia Taylor,19,Female,Business Administration,2023,3.02,Lower-Middle
-STU0289,Oliver Scott,19,Non-Binary,Business Administration,2023,2.95,Middle
-STU0292,Noah Young,21,Male,Business Administration,2023,2.68,Middle
-STU0305,Benjamin Walker,21,Female,Business Administration,2023,2.87,Middle
-STU0328,Samuel Williams,21,Male,Business Administration,2023,3.22,Lower-Middle
-STU0358,Chloe Ali,18,Female,Business Administration,2023,3.74,Low
-STU0531,,,Male,Business Administration,2023,3.21,Middle
-STU0546,Grace Chen,18,Male,Business Administration,2023,2.37,Lower-Middle
-STU0554,Owen Anderson,,Male,Business Administration,2023,2.72,Low
-STU0559,Hannah Jackson,21,Female,Business Administration,2023,1.62,Middle
-STU0592,Samuel Williams,22,Female,Business Administration,2023,,Lower-Middle
-STU0599,Ananya Young,20,Male,Business Administration,2023,2.72,Low
-STU0607,Layla Johnson,18,Female,Business Administration,2023,2.93,Lower-Middle
-STU0628,Olivia Khan,21,Male,Business Administration,2023,2.87,Upper-Middle
-STU0668,Aarav Miller,,Male,Business Administration,2023,2.32,Middle
-STU0684,James Torres,18,Female,Business Administration,2023,3.07,
-STU0725,Benjamin Young,19,Female,Business Administration,2023,3.35,Lower-Middle
-STU0758,Elena Lewis,20,Male,Business Administration,2023,2.9,High
-STU0798,Sophia Harris,20,Male,Business Administration,2023,3.34,Low
-STU0801,,21,Female,Business Administration,2023,2.7,Upper-Middle
-STU0825,Ethan Davis,21,Female,Business Administration,2023,3.05,Lower-Middle
-STU0850,Lucas Wilson,22,Female,Business Administration,2023,3.51,Low
-STU0858,Sebastian Singh,20,Female,Business Administration,2023,2.87,Middle
-STU0860,Benjamin Wright,21,Male,Business Administration,2023,3.24,High
-STU0883,Owen Harris,19,Male,Business Administration,2023,1.24,Low
-STU0922,Caleb Moore,19,Non-Binary,Business Administration,2023,2.92,High
-STU0972,Aarav Torres,22,Female,Business Administration,2023,3.02,Middle
+STU0016,Ananya Lewis,22,Female,Business Administration,2023,2.84,Lower-Middle
+STU0043,Owen Anderson,19,Female,Business Administration,2023,3.2,Low
+STU0044,Oliver Hall,,Female,Business Administration,2023,2.83,Middle
+STU0050,Priya Lee,20,Female,Business Administration,2023,3.43,Middle
+STU0059,Meera Taylor,19,Male,Business Administration,2023,2.66,
+STU0076,Benjamin Khan,20,,Business Administration,2023,2.79,Upper-Middle
+STU0099,Zara Wilson,19,Male,Business Administration,2023,3.05,High

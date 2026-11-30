@@ -1,7 +1,2 @@
 student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0060,Isabella Walker,19,Female,Electrical Engineering,,3.49,Low
-STU0155,Zara Clark,20,Male,Electrical Engineering,,2.89,Middle
-STU0170,Ananya Jackson,18,Male,Electrical Engineering,,3.05,Low
-STU0290,Fatima Ali,20,Female,Electrical Engineering,,2.66,High
-STU0617,,19,Male,Electrical Engineering,,2.02,Low
-STU0926,Aarav Brown,20,Female,Electrical Engineering,,3.76,Upper-Middle
+STU0075,Maya Moore,23,Male,Electrical Engineering,,2.93,Middle

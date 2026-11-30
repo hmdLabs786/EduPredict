@@ -1,40 +1,4 @@
 student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0046,Benjamin Wright,20,Female,Mechanical Engineering,2024,,High
-STU0053,Daniel Taylor,22,Male,Mechanical Engineering,2024,3.15,Middle
-STU0055,Olivia Wilson,18,Male,Mechanical Engineering,2024,3.85,Lower-Middle
-STU0080,Maya Taylor,18,Female,Mechanical Engineering,2024,3.75,Middle
-STU0168,Caleb Wright,21,Female,Mechanical Engineering,2024,3.71,High
-STU0176,Ananya Torres,21,Male,Mechanical Engineering,2024,3.48,Middle
-STU0212,Oliver Lewis,20,Male,Mechanical Engineering,2024,,Middle
-STU0232,Isabella Jackson,20,Female,Mechanical Engineering,2024,3.15,High
-STU0255,Sebastian Young,18,Male,Mechanical Engineering,2024,3.33,Middle
-STU0256,Layla Rodriguez,20,Non-Binary,Mechanical Engineering,2024,2.83,Lower-Middle
-STU0263,Olivia Johnson,19,Female,Mechanical Engineering,2024,3.04,Lower-Middle
-STU0274,Liam Anderson,19,Female,Mechanical Engineering,2024,,Low
-STU0294,Sebastian Kim,22,Male,Mechanical Engineering,2024,2.92,
-STU0299,Leo Lee,19,Female,Mechanical Engineering,2024,2.67,Middle
-STU0396,Sebastian Brown,20,Male,Mechanical Engineering,2024,3.0,High
-STU0406,Meera King,19,Female,Mechanical Engineering,2024,2.82,Lower-Middle
-STU0431,Hannah Garcia,20,Female,Mechanical Engineering,2024,3.27,Low
-STU0440,Mateo Singh,20,Female,Mechanical Engineering,2024,2.98,Lower-Middle
-STU0457,James King,22,Male,Mechanical Engineering,2024,3.12,Middle
-STU0471,Isabella Harris,19,Male,Mechanical Engineering,2024,1.9,Low
-STU0500,,20,Male,Mechanical Engineering,2024,2.77,Lower-Middle
-STU0509,Ananya Williams,20,Male,Mechanical Engineering,2024,4.0,Middle
-STU0521,James Martinez,18,Female,Mechanical Engineering,2024,2.65,Lower-Middle
-STU0606,Samuel Singh,23,Female,Mechanical Engineering,2024,3.96,Lower-Middle
-STU0650,Benjamin Miller,21,Male,Mechanical Engineering,2024,2.81,
-STU0657,Maya Allen,20,Female,Mechanical Engineering,2024,2.95,Lower-Middle
-STU0677,Leo Anderson,19,,Mechanical Engineering,2024,3.04,Lower-Middle
-STU0701,Caleb Thomas,18,Male,Mechanical Engineering,2024,3.13,Middle
-STU0718,Owen Garcia,19,Female,Mechanical Engineering,2024,2.93,Lower-Middle
-STU0741,Chloe Anderson,19,Female,Mechanical Engineering,2024,3.09,Lower-Middle
-STU0746,Oliver Chen,18,Female,Mechanical Engineering,2024,3.45,Lower-Middle
-STU0773,Aisha Lewis,18,Male,Mechanical Engineering,2024,3.37,Lower-Middle
-STU0839,,20,Male,Mechanical Engineering,2024,2.87,Low
-STU0844,Meera Kim,20,Non-Binary,Mechanical Engineering,2024,3.78,Middle
-STU0869,James Kim,20,Female,Mechanical Engineering,2024,3.96,Upper-Middle
-STU0907,Aisha Brown,21,,Mechanical Engineering,2024,1.87,Middle
-STU0917,Mateo Taylor,20,Male,Mechanical Engineering,2024,3.59,Upper-Middle
-STU0961,Meera Scott,19,Male,Mechanical Engineering,2024,3.36,
-STU0988,Benjamin Wright,20,Male,Mechanical Engineering,2024,,Middle
+STU0010,Layla Miller,19,Male,Mechanical Engineering,2024,3.68,Upper-Middle
+STU0051,Benjamin Wright,20,Female,Mechanical Engineering,2024,3.73,Low
+STU0071,Samuel Hall,24,Male,Mechanical Engineering,2024,2.98,Upper-Middle

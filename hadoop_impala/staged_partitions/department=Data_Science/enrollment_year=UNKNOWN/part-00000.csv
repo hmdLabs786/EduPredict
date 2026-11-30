@@ -1,9 +1,0 @@
-student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0096,Owen Taylor,20,Male,Data Science,,1.51,Upper-Middle
-STU0172,Nadia Taylor,20,Male,Data Science,,2.94,High
-STU0215,Olivia Garcia,19,Female,Data Science,,2.52,Middle
-STU0360,,18,Male,Data Science,,2.94,Upper-Middle
-STU0439,Samuel Scott,22,Female,Data Science,,3.07,High
-STU0600,Leo King,21,Male,Data Science,,,Lower-Middle
-STU0685,Hannah Thomas,18,Male,Data Science,,3.08,Lower-Middle
-STU0827,Aisha Ali,20,Male,Data Science,,1.77,Upper-Middle

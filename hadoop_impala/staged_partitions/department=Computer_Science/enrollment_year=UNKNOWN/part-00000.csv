@@ -1,8 +1,0 @@
-student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0076,Oliver Jackson,19,Male,Computer Science,,2.56,Low
-STU0105,James Anderson,21,Male,Computer Science,,1.67,
-STU0379,Fatima Clark,26,Male,Computer Science,,2.79,Lower-Middle
-STU0609,Daniel Walker,23,Female,Computer Science,,3.41,Lower-Middle
-STU0735,Mateo Wright,,Female,Computer Science,,2.9,Middle
-STU0775,Lucas Williams,20,Female,Computer Science,,3.23,
-STU0966,Maya Moore,23,Male,Computer Science,,2.92,Middle

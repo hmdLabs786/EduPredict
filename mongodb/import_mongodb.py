@@ -63,6 +63,7 @@ def main() -> None:
         {"user_id": "USR002", "email": "advisor.cs@edupredict.edu", "full_name": "Marcus Chen", "role": "advisor", "department": "Computer Science", "is_active": True},
         {"user_id": "USR003", "email": "advisor.ds@edupredict.edu", "full_name": "Priya Nair", "role": "advisor", "department": "Data Science", "is_active": True},
         {"user_id": "USR004", "email": "faculty.cs@edupredict.edu", "full_name": "Prof. Alan Brooks", "role": "faculty", "department": "Computer Science", "is_active": True},
+        {"user_id": "USR005", "email": "stu0001@edupredict.edu", "full_name": "Ethan Williams", "role": "student", "department": "Computer Science", "is_active": True},
     ]
     db["users"].delete_many({})
     db["users"].insert_many(users)

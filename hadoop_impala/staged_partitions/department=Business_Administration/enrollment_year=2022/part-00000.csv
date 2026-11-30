@@ -1,21 +1,4 @@
 student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0066,Ananya Kim,19,Male,Business Administration,2022,2.98,Middle
-STU0083,Aarav Young,20,Female,Business Administration,2022,3.04,Upper-Middle
-STU0163,Maya Allen,20,Male,Business Administration,2022,3.35,Middle
-STU0344,Nadia Rodriguez,20,Female,Business Administration,2022,3.03,Upper-Middle
-STU0352,Meera Rodriguez,25,Male,Business Administration,2022,3.43,High
-STU0362,Lucas Williams,23,Female,Business Administration,2022,3.48,High
-STU0442,Sebastian King,18,Male,Business Administration,2022,3.81,Upper-Middle
-STU0512,Maya Jackson,21,Female,Business Administration,2022,3.27,Middle
-STU0560,,21,Female,Business Administration,2022,3.44,Low
-STU0566,Owen Walker,21,Male,Business Administration,2022,1.16,Middle
-STU0588,,19,Male,Business Administration,2022,,Upper-Middle
-STU0632,Chloe Rodriguez,19,Male,Business Administration,2022,2.89,Upper-Middle
-STU0645,Benjamin Johnson,19,Female,Business Administration,2022,3.6,Lower-Middle
-STU0655,Ethan Wilson,20,Female,Business Administration,2022,1.47,Low
-STU0688,Caleb Davis,19,Female,Business Administration,2022,2.69,Lower-Middle
-STU0721,Elijah Wright,22,Female,Business Administration,2022,,Upper-Middle
-STU0739,Samuel Lewis,20,,Business Administration,2022,2.97,Middle
-STU0782,Chloe Anderson,,Female,Business Administration,2022,3.36,Low
-STU0845,Olivia Brown,19,Male,Business Administration,2022,3.37,Lower-Middle
-STU0952,,19,Female,Business Administration,2022,3.17,Low
+STU0003,Elena Harris,19,Male,Business Administration,2022,2.83,Lower-Middle
+STU0072,Ananya Kim,19,Male,Business Administration,2022,2.98,Middle
+STU0089,Aarav Young,20,Female,Business Administration,2022,3.04,Upper-Middle

@@ -1,35 +1,4 @@
 student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0004,Zara Anderson,22,Female,Electrical Engineering,2023,3.49,Lower-Middle
-STU0017,Isabella Chen,20,Male,Electrical Engineering,2023,3.78,Middle
-STU0023,Mateo Walker,,Male,Electrical Engineering,2023,2.9,Upper-Middle
-STU0098,Aisha Torres,22,Male,Electrical Engineering,2023,3.08,Middle
-STU0111,James Jackson,18,Female,Electrical Engineering,2023,2.53,
-STU0184,,23,Female,Electrical Engineering,2023,3.3,Lower-Middle
-STU0204,Aisha Scott,19,Female,Electrical Engineering,2023,2.95,Low
-STU0223,Aisha Jackson,21,Female,Electrical Engineering,2023,2.55,
-STU0227,Zara Anderson,21,Male,Electrical Engineering,2023,2.49,Low
-STU0246,Sebastian Lewis,26,Male,Electrical Engineering,2023,3.51,Middle
-STU0307,Olivia Walker,20,Male,Electrical Engineering,2023,2.6,High
-STU0331,Ethan Garcia,21,Female,Electrical Engineering,2023,2.45,Lower-Middle
-STU0337,Grace Jackson,21,Female,Electrical Engineering,2023,2.63,Middle
-STU0369,Zara Anderson,20,,Electrical Engineering,2023,3.55,Low
-STU0376,Leo Anderson,21,Female,Electrical Engineering,2023,2.91,Middle
-STU0410,Hannah Allen,23,Female,Electrical Engineering,2023,3.69,Middle
-STU0438,Maya Lewis,22,,Electrical Engineering,2023,2.48,Middle
-STU0446,Elijah Walker,20,Male,Electrical Engineering,2023,3.46,Middle
-STU0452,Daniel Martinez,19,,Electrical Engineering,2023,2.5,Upper-Middle
-STU0473,Benjamin Walker,23,Female,Electrical Engineering,2023,3.1,Middle
-STU0478,Elijah Thomas,20,Male,Electrical Engineering,2023,3.37,Low
-STU0493,Daniel Scott,21,Male,Electrical Engineering,2023,3.21,Lower-Middle
-STU0522,Aarav Davis,18,Male,Electrical Engineering,2023,2.7,Lower-Middle
-STU0557,Nadia Martinez,20,Female,Electrical Engineering,2023,2.99,Upper-Middle
-STU0596,,20,Male,Electrical Engineering,2023,3.53,Lower-Middle
-STU0630,Meera Torres,20,Male,Electrical Engineering,2023,3.14,Middle
-STU0700,Priya Torres,18,Female,Electrical Engineering,2023,3.17,Middle
-STU0805,Isabella Moore,18,Female,Electrical Engineering,2023,,Upper-Middle
-STU0806,Aisha Allen,21,Male,Electrical Engineering,2023,3.26,Middle
-STU0821,Nadia Brown,20,Male,Electrical Engineering,2023,3.47,High
-STU0856,Maya Jackson,20,Male,Electrical Engineering,2023,2.9,High
-STU0905,Benjamin Williams,22,Female,Electrical Engineering,2023,3.43,Low
-STU0910,Priya Young,18,Female,Electrical Engineering,2023,3.17,Low
-STU0933,Sebastian Moore,18,Female,Electrical Engineering,2023,,Lower-Middle
+STU0021,Isabella Chen,,Male,Electrical Engineering,2023,3.78,Middle
+STU0027,Mateo Walker,18,Male,Electrical Engineering,2023,2.9,Upper-Middle
+STU0066,Isabella Walker,19,Female,Electrical Engineering,2023,3.49,Low

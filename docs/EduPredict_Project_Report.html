@@ -68,7 +68,7 @@
   <ul>
     <li><strong>Low-Memory Execution:</strong> Core Python scripts use standard library only, keeping RAM usage minimal on 12 GB RAM / HDD systems.</li>
     <li><strong>MongoDB + Local Fallback:</strong> <code>web_app/server.py</code> connects to MongoDB when available and automatically falls back to <code>/data</code> + <code>/data/processed</code> with state persisted in <code>web_app/local_state.json</code>.</li>
-    <li><strong>Observed Pipeline Metrics:</strong> 1,000 students, 24 courses, 4,254 attendance rows, 1,000 LMS rows (~5% missing values imputed); Ridge GPA <code>RMSE=0.5437</code>, <code>R²=0.5107</code>; Logistic Dropout <code>Accuracy=1.0</code>, <code>F1=1.0</code>; 79 High-Risk students and 90 Anomalies flagged.</li>
+    <li><strong>Observed Pipeline Metrics (100 Students Demo Mode):</strong> 100 students, 24 courses, 431 attendance rows, 100 LMS rows (~5% missing values imputed); Ridge GPA <code>RMSE=0.4311</code>, <code>R²=0.2721</code>; Logistic Dropout <code>Accuracy=1.0</code>, <code>F1=1.0</code>; 8 High-Risk students and 9 Anomalies flagged.</li>
   </ul>
 
   <h2>4. Data Flow Diagrams (ASCII / Text View)</h2>

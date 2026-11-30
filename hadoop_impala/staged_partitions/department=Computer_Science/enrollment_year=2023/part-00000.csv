@@ -1,37 +1,4 @@
 student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0001,Elijah Jackson,26,Female,Computer Science,2023,2.36,Low
-STU0078,James Scott,20,Male,Computer Science,2023,2.92,Upper-Middle
-STU0104,Benjamin Torres,22,Male,Computer Science,2023,2.45,Middle
-STU0110,Aisha Martinez,26,Female,Computer Science,2023,2.97,Middle
-STU0147,Elijah Clark,18,Female,Computer Science,2023,2.96,Lower-Middle
-STU0148,Elena Hall,,Male,Computer Science,2023,3.16,High
-STU0149,Mateo Wright,22,Female,Computer Science,2023,3.47,Lower-Middle
-STU0225,Olivia Jackson,18,Female,Computer Science,2023,2.82,Middle
-STU0250,Sophia Taylor,19,Male,Computer Science,2023,3.24,Middle
-STU0304,Ethan Khan,19,Male,Computer Science,2023,3.76,
-STU0319,Hannah Young,20,Male,Computer Science,2023,3.12,Upper-Middle
-STU0325,Maya Lewis,21,Female,Computer Science,2023,2.9,Lower-Middle
-STU0343,Sophia Harris,22,Male,Computer Science,2023,,Middle
-STU0345,Ananya Anderson,21,Male,Computer Science,2023,1.39,High
-STU0428,Sophia Davis,,Female,Computer Science,2023,4.0,Middle
-STU0470,Noah Davis,20,Female,Computer Science,2023,3.39,Upper-Middle
-STU0480,Ethan Jackson,22,Male,Computer Science,2023,2.96,High
-STU0487,Isabella Clark,18,Female,Computer Science,2023,3.37,Middle
-STU0496,Leo Kim,19,Female,Computer Science,2023,2.98,Lower-Middle
-STU0536,Aarav Patel,21,Male,Computer Science,2023,3.47,Middle
-STU0595,Grace King,21,Female,Computer Science,2023,3.02,Low
-STU0635,,21,Female,Computer Science,2023,3.55,Lower-Middle
-STU0692,Elena Moore,19,Male,Computer Science,2023,3.42,Middle
-STU0715,Chloe Kim,21,Male,Computer Science,2023,1.66,Low
-STU0796,Owen Scott,20,Male,Computer Science,2023,3.52,Middle
-STU0811,Fatima Hall,19,Male,Computer Science,2023,3.34,Middle
-STU0818,,20,Female,Computer Science,2023,3.04,Middle
-STU0834,Oliver Young,19,Female,Computer Science,2023,2.31,Lower-Middle
-STU0893,Daniel Clark,18,Female,Computer Science,2023,3.08,Lower-Middle
-STU0908,,21,Female,Computer Science,2023,2.98,Lower-Middle
-STU0940,Elena Chen,18,Male,Computer Science,2023,3.41,Lower-Middle
-STU0951,Isabella Walker,19,Male,Computer Science,2023,3.21,Low
-STU0963,Nadia Thomas,20,Male,Computer Science,2023,2.82,Low
-STU0970,Elijah Wright,21,Male,Computer Science,2023,3.79,Lower-Middle
-STU0971,Sebastian Wilson,20,Female,Computer Science,2023,2.93,High
-STU0981,Meera Wright,20,Male,Computer Science,2023,1.07,Middle
+STU0001,Ethan Williams,21,Male,Computer Science,2023,3.02,Lower-Middle
+STU0042,Sebastian Taylor,19,Female,Computer Science,2023,3.23,Low
+STU0046,Leo Ali,20,,Computer Science,2023,3.11,Middle

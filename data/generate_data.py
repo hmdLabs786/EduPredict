@@ -2,13 +2,13 @@
 Synthetic dataset generator for EduPredict.
 
 Generates realistic CSV and JSON datasets in the `/data` directory for:
-  - students (1,000 records)
+  - students (100 records)
   - courses (24 records)
-  - attendance (~4,000 enrollment/attendance records)
-  - lms_activity (1,000 records)
+  - attendance (~400 enrollment/attendance records)
+  - lms_activity (100 records)
 
 Includes ~5% missing values across non-key attributes and ~8% clear
-at-risk / anomaly student profiles.
+at-risk / anomaly student profiles (~8 students).
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 SEED = 42
-NUM_STUDENTS = 1000
+NUM_STUDENTS = 100
 AT_RISK_RATE = 0.08
 MISSING_RATE = 0.05
 
@@ -55,30 +55,30 @@ LAST_NAMES = [
 ]
 
 COURSE_CATALOG: list[tuple[str, str, str, str, int]] = [
-    ("CS101", "Intro to Programming", "Computer Science", "Fall 2025", 180),
-    ("CS201", "Data Structures & Algorithms", "Computer Science", "Fall 2025", 150),
-    ("CS301", "Database Management Systems", "Computer Science", "Spring 2026", 140),
-    ("CS401", "Distributed Big Data Systems", "Computer Science", "Spring 2026", 120),
-    ("DS101", "Foundations of Data Science", "Data Science", "Fall 2025", 160),
-    ("DS202", "Statistical Inference", "Data Science", "Fall 2025", 130),
-    ("DS305", "Applied Machine Learning", "Data Science", "Spring 2026", 120),
-    ("DS410", "Predictive Analytics Capstone", "Data Science", "Spring 2026", 100),
-    ("BA101", "Principles of Management", "Business Administration", "Fall 2025", 180),
-    ("BA204", "Financial Accounting", "Business Administration", "Fall 2025", 150),
-    ("BA302", "Business Intelligence & Strategy", "Business Administration", "Spring 2026", 140),
-    ("BA405", "Operations & Supply Chain", "Business Administration", "Spring 2026", 120),
-    ("EE101", "Circuit Analysis", "Electrical Engineering", "Fall 2025", 150),
-    ("EE203", "Digital Logic Design", "Electrical Engineering", "Fall 2025", 130),
-    ("EE304", "Signals & Systems", "Electrical Engineering", "Spring 2026", 120),
-    ("EE402", "Embedded Systems", "Electrical Engineering", "Spring 2026", 100),
-    ("ME101", "Engineering Mechanics", "Mechanical Engineering", "Fall 2025", 150),
-    ("ME202", "Thermodynamics", "Mechanical Engineering", "Fall 2025", 130),
-    ("ME303", "Fluid Mechanics", "Mechanical Engineering", "Spring 2026", 120),
-    ("ME404", "Robotics & Control", "Mechanical Engineering", "Spring 2026", 100),
-    ("PSY101", "General Psychology", "Psychology", "Fall 2025", 180),
-    ("PSY205", "Cognitive Science", "Psychology", "Fall 2025", 140),
-    ("PSY301", "Research Methods in Psychology", "Psychology", "Spring 2026", 130),
-    ("PSY402", "Educational Psychology", "Psychology", "Spring 2026", 110),
+    ("CS101", "Intro to Programming", "Computer Science", "Fall 2025", 22),
+    ("CS201", "Data Structures & Algorithms", "Computer Science", "Fall 2025", 20),
+    ("CS301", "Database Management Systems", "Computer Science", "Spring 2026", 18),
+    ("CS401", "Distributed Big Data Systems", "Computer Science", "Spring 2026", 16),
+    ("DS101", "Foundations of Data Science", "Data Science", "Fall 2025", 22),
+    ("DS202", "Statistical Inference", "Data Science", "Fall 2025", 18),
+    ("DS305", "Applied Machine Learning", "Data Science", "Spring 2026", 16),
+    ("DS410", "Predictive Analytics Capstone", "Data Science", "Spring 2026", 14),
+    ("BA101", "Principles of Management", "Business Administration", "Fall 2025", 24),
+    ("BA204", "Financial Accounting", "Business Administration", "Fall 2025", 20),
+    ("BA302", "Business Intelligence & Strategy", "Business Administration", "Spring 2026", 18),
+    ("BA405", "Operations & Supply Chain", "Business Administration", "Spring 2026", 16),
+    ("EE101", "Circuit Analysis", "Electrical Engineering", "Fall 2025", 20),
+    ("EE203", "Digital Logic Design", "Electrical Engineering", "Fall 2025", 18),
+    ("EE304", "Signals & Systems", "Electrical Engineering", "Spring 2026", 16),
+    ("EE402", "Embedded Systems", "Electrical Engineering", "Spring 2026", 14),
+    ("ME101", "Engineering Mechanics", "Mechanical Engineering", "Fall 2025", 20),
+    ("ME202", "Thermodynamics", "Mechanical Engineering", "Fall 2025", 18),
+    ("ME303", "Fluid Mechanics", "Mechanical Engineering", "Spring 2026", 16),
+    ("ME404", "Robotics & Control", "Mechanical Engineering", "Spring 2026", 14),
+    ("PSY101", "General Psychology", "Psychology", "Fall 2025", 24),
+    ("PSY205", "Cognitive Science", "Psychology", "Fall 2025", 18),
+    ("PSY301", "Research Methods in Psychology", "Psychology", "Spring 2026", 16),
+    ("PSY402", "Educational Psychology", "Psychology", "Spring 2026", 15),
 ]
 
 
@@ -88,7 +88,7 @@ def clamp(value: float, low: float, high: float) -> float:
 
 
 def generate_students(rng: random.Random) -> tuple[list[dict[str, Any]], set[str]]:
-    """Generate 1,000 student records and return the set of at-risk student IDs."""
+    """Generate 100 student records and return the set of at-risk student IDs."""
     at_risk_count = round(NUM_STUDENTS * AT_RISK_RATE)
     at_risk_indices = set(rng.sample(range(NUM_STUDENTS), at_risk_count))
     at_risk_ids: set[str] = set()
@@ -191,7 +191,7 @@ def generate_courses_and_attendance(
     courses: list[dict[str, Any]] = []
     for cid, cname, dept, semester, base_cap in COURSE_CATALOG:
         enrolled = enrollment_counts[cid]
-        capacity = max(base_cap, enrolled + rng.randint(10, 35))
+        capacity = max(base_cap, enrolled + rng.randint(2, 6))
         courses.append(
             {
                 "course_id": cid,

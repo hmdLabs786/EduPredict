@@ -1,27 +1,2 @@
 student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0030,Aisha Patel,21,Female,Psychology,2022,2.84,Upper-Middle
-STU0061,Sophia Rodriguez,26,Male,Psychology,2022,3.24,
-STU0152,,19,Male,Psychology,2022,2.93,High
-STU0180,Lucas Kim,19,Male,Psychology,2022,3.46,Upper-Middle
-STU0203,Daniel Wilson,21,Male,Psychology,2022,3.52,Middle
-STU0235,Grace Allen,20,Male,Psychology,2022,3.6,High
-STU0266,Zara Kim,22,Male,Psychology,2022,3.04,Low
-STU0320,Layla Torres,19,Male,Psychology,2022,2.47,High
-STU0392,Owen Taylor,20,Male,Psychology,2022,,Middle
-STU0417,Daniel Khan,24,Female,Psychology,2022,2.69,Lower-Middle
-STU0436,James Lewis,22,,Psychology,2022,3.27,Upper-Middle
-STU0474,,20,Male,Psychology,2022,3.03,Middle
-STU0516,Leo Hall,21,Female,Psychology,2022,2.94,Lower-Middle
-STU0570,Maya Harris,24,Non-Binary,Psychology,2022,3.25,Lower-Middle
-STU0584,Mateo Khan,20,Female,Psychology,2022,3.28,High
-STU0643,Isabella Scott,23,Female,Psychology,2022,3.38,Upper-Middle
-STU0644,Isabella Wright,22,Male,Psychology,2022,1.8,Lower-Middle
-STU0656,Isabella King,18,Male,Psychology,2022,3.43,Lower-Middle
-STU0709,Caleb Johnson,18,Male,Psychology,2022,,Middle
-STU0874,Owen Davis,21,Male,Psychology,2022,2.58,Middle
-STU0906,Caleb Moore,21,Female,Psychology,2022,2.9,Middle
-STU0915,,19,Non-Binary,Psychology,2022,3.17,Low
-STU0953,Oliver Jackson,19,Female,Psychology,2022,3.3,Lower-Middle
-STU0954,,23,Male,Psychology,2022,2.86,Middle
-STU0965,Samuel Johnson,19,Male,Psychology,2022,3.41,Middle
-STU0994,Noah Anderson,24,Male,Psychology,2022,3.13,Low
+STU0067,Sophia Rodriguez,26,Male,Psychology,2022,3.24,Low

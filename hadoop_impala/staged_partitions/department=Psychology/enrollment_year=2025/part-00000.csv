@@ -1,35 +1,4 @@
 student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0033,Hannah Kim,18,Female,Psychology,2025,1.08,Lower-Middle
-STU0102,Layla Patel,21,Male,Psychology,2025,3.6,Low
-STU0122,Samuel Wright,20,Female,Psychology,2025,3.32,Lower-Middle
-STU0156,Maya Walker,20,Female,Psychology,2025,3.37,Middle
-STU0217,Aisha Johnson,21,Male,Psychology,2025,3.21,Upper-Middle
-STU0249,Fatima Wright,19,Male,Psychology,2025,3.72,
-STU0313,Caleb Wilson,26,Male,Psychology,2025,2.65,Middle
-STU0373,Priya Ali,18,Male,Psychology,2025,3.24,Upper-Middle
-STU0375,Lucas Davis,21,Male,Psychology,2025,2.97,High
-STU0433,Mateo Kim,,Female,Psychology,2025,1.97,Upper-Middle
-STU0441,Samuel Clark,21,Female,Psychology,2025,3.76,Low
-STU0453,Oliver Harris,18,Male,Psychology,2025,2.51,Middle
-STU0529,Daniel Taylor,19,Male,Psychology,2025,3.98,Middle
-STU0543,Daniel Clark,18,Male,Psychology,2025,3.29,Middle
-STU0550,,19,Male,Psychology,2025,1.57,Low
-STU0578,Ethan Torres,19,Male,Psychology,2025,3.02,Middle
-STU0612,Lucas Martinez,22,Male,Psychology,2025,3.58,High
-STU0621,Grace Kim,20,Female,Psychology,2025,3.29,Upper-Middle
-STU0625,Layla Williams,19,,Psychology,2025,3.08,Low
-STU0626,Caleb Lewis,18,Female,Psychology,2025,2.91,Middle
-STU0691,Caleb Walker,21,Non-Binary,Psychology,2025,3.54,
-STU0703,Aarav Torres,20,Male,Psychology,2025,3.24,Low
-STU0731,Owen Wright,19,Female,Psychology,2025,3.13,Lower-Middle
-STU0734,Sebastian Wilson,18,Male,Psychology,2025,3.47,Middle
-STU0737,Isabella Kim,19,Female,Psychology,2025,2.4,Upper-Middle
-STU0768,Sebastian Clark,18,Male,Psychology,2025,3.31,Middle
-STU0778,Priya Clark,18,Male,Psychology,2025,1.42,Low
-STU0781,Owen Lewis,21,Male,Psychology,2025,3.29,Lower-Middle
-STU0794,Caleb Wright,18,Male,Psychology,2025,3.43,Lower-Middle
-STU0804,Grace Anderson,,Female,Psychology,2025,,
-STU0885,Nadia Johnson,20,Female,Psychology,2025,3.29,Lower-Middle
-STU0886,,18,Female,Psychology,2025,3.06,Low
-STU0984,Mateo Moore,23,Female,Psychology,2025,3.75,Middle
-STU0997,Aarav Walker,19,Male,Psychology,2025,1.44,Low
+STU0036,James Wilson,21,Male,Psychology,2025,,Low
+STU0038,Caleb Allen,20,Male,Psychology,2025,2.53,Middle
+STU0096,Mateo Harris,20,Female,Psychology,2025,3.32,Upper-Middle

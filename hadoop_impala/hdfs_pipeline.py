@@ -93,7 +93,7 @@ def simulate_lms_stream(batches: int = 3, events_per_batch: int = 10, delay_sec:
             for _ in range(events_per_batch):
                 event = {
                     "event_time": datetime.now(timezone.utc).isoformat(),
-                    "student_id": f"STU{rng.randint(1, 1000):04d}",
+                    "student_id": f"STU{rng.randint(1, 100):04d}",
                     "action": rng.choice(actions),
                     "duration_sec": rng.randint(15, 1800),
                     "device": rng.choice(["web", "mobile", "tablet"]),

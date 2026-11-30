@@ -1,39 +1,4 @@
 student_id,name,age,gender,department,enrollment_year,gpa,socioeconomic_tier
-STU0014,Elena Wilson,23,Female,Psychology,2023,3.2,Lower-Middle
-STU0027,Sebastian Ali,24,Male,Psychology,2023,3.1,Middle
-STU0129,Benjamin Johnson,19,Male,Psychology,2023,3.24,Middle
-STU0146,Daniel Jackson,19,Male,Psychology,2023,4.0,Low
-STU0166,Mateo King,18,Male,Psychology,2023,3.8,
-STU0211,Aarav Singh,20,Female,Psychology,2023,3.02,Low
-STU0254,Meera Rodriguez,25,Female,Psychology,2023,2.81,Middle
-STU0260,Ananya Scott,23,Female,Psychology,2023,3.22,High
-STU0269,Hannah Jackson,18,Female,Psychology,2023,3.37,High
-STU0271,,20,Male,Psychology,2023,1.77,Upper-Middle
-STU0281,Olivia Walker,21,Female,Psychology,2023,3.0,High
-STU0303,Oliver King,21,,Psychology,2023,3.0,Upper-Middle
-STU0318,Fatima Miller,21,Female,Psychology,2023,2.96,Low
-STU0346,Liam Young,19,Male,Psychology,2023,3.28,Upper-Middle
-STU0363,Zara Davis,23,Male,Psychology,2023,3.75,Low
-STU0399,Grace Kim,20,Female,Psychology,2023,3.09,Upper-Middle
-STU0424,Benjamin Martinez,18,Male,Psychology,2023,3.51,Middle
-STU0448,Aarav Williams,22,Non-Binary,Psychology,2023,3.17,Middle
-STU0450,Owen Lewis,21,Male,Psychology,2023,2.81,Lower-Middle
-STU0463,Elijah Walker,19,Female,Psychology,2023,2.63,Lower-Middle
-STU0494,Layla Williams,20,Female,Psychology,2023,2.44,High
-STU0542,Daniel Scott,22,Male,Psychology,2023,3.27,Lower-Middle
-STU0605,Aarav Chen,20,Male,Psychology,2023,3.01,Lower-Middle
-STU0678,Nadia Kim,25,Female,Psychology,2023,1.05,High
-STU0702,Aarav Kim,21,Male,Psychology,2023,3.04,Lower-Middle
-STU0708,Fatima Torres,20,Female,Psychology,2023,3.14,Middle
-STU0738,Maya Harris,21,Male,Psychology,2023,2.92,Low
-STU0751,Nadia Khan,19,Female,Psychology,2023,2.89,Middle
-STU0774,Ananya Anderson,18,,Psychology,2023,3.07,Low
-STU0802,,19,Female,Psychology,2023,3.47,Middle
-STU0823,Mateo King,21,Female,Psychology,2023,3.94,Upper-Middle
-STU0855,Maya Kim,20,Non-Binary,Psychology,2023,3.02,
-STU0871,Sebastian Scott,18,Female,Psychology,2023,3.09,Lower-Middle
-STU0889,Chloe King,21,Female,Psychology,2023,3.24,Low
-STU0927,Hannah Clark,19,Female,Psychology,2023,3.06,Middle
-STU0957,Samuel Lewis,19,Male,Psychology,2023,3.68,Lower-Middle
-STU0960,Nadia Torres,20,Male,Psychology,2023,3.48,Middle
-STU0990,Grace Davis,18,Female,Psychology,2023,3.14,Middle
+STU0007,Hannah Chen,21,Male,Psychology,2023,2.8,High
+STU0049,Aisha Lee,21,Male,Psychology,2023,3.43,High
+STU0058,Owen King,19,Male,Psychology,2023,2.87,Upper-Middle

@@ -4,191 +4,191 @@
     "course_name": "Intro to Programming",
     "department": "Computer Science",
     "semester": "Fall 2025",
-    "enrolled_count": 188,
-    "capacity": 207
+    "enrolled_count": 13,
+    "capacity": 22
   },
   {
     "course_id": "CS201",
     "course_name": "Data Structures & Algorithms",
-    "department": "Computer Science",
+    "department": null,
     "semester": "Fall 2025",
-    "enrolled_count": 174,
-    "capacity": 209
+    "enrolled_count": 13,
+    "capacity": 20
   },
   {
     "course_id": "CS301",
     "course_name": "Database Management Systems",
     "department": "Computer Science",
     "semester": "Spring 2026",
-    "enrolled_count": 170,
-    "capacity": 204
+    "enrolled_count": 12,
+    "capacity": 18
   },
   {
     "course_id": "CS401",
     "course_name": "Distributed Big Data Systems",
     "department": "Computer Science",
     "semester": "Spring 2026",
-    "enrolled_count": 186,
-    "capacity": 216
+    "enrolled_count": 13,
+    "capacity": null
   },
   {
     "course_id": "DS101",
     "course_name": "Foundations of Data Science",
     "department": "Data Science",
-    "semester": "Fall 2025",
-    "enrolled_count": 181,
-    "capacity": 199
+    "semester": null,
+    "enrolled_count": 23,
+    "capacity": 28
   },
   {
     "course_id": "DS202",
     "course_name": "Statistical Inference",
     "department": "Data Science",
     "semester": "Fall 2025",
-    "enrolled_count": 189,
-    "capacity": 210
+    "enrolled_count": 24,
+    "capacity": 29
   },
   {
     "course_id": "DS305",
     "course_name": "Applied Machine Learning",
     "department": "Data Science",
     "semester": "Spring 2026",
-    "enrolled_count": 181,
-    "capacity": 204
+    "enrolled_count": 21,
+    "capacity": 23
   },
   {
     "course_id": "DS410",
     "course_name": "Predictive Analytics Capstone",
     "department": "Data Science",
-    "semester": null,
-    "enrolled_count": 181,
-    "capacity": 207
+    "semester": "Spring 2026",
+    "enrolled_count": 24,
+    "capacity": 30
   },
   {
     "course_id": "BA101",
     "course_name": "Principles of Management",
     "department": "Business Administration",
     "semester": "Fall 2025",
-    "enrolled_count": 179,
-    "capacity": 198
+    "enrolled_count": 18,
+    "capacity": 24
   },
   {
     "course_id": "BA204",
     "course_name": "Financial Accounting",
     "department": "Business Administration",
-    "semester": null,
-    "enrolled_count": 159,
-    "capacity": 177
+    "semester": "Fall 2025",
+    "enrolled_count": 22,
+    "capacity": 28
   },
   {
     "course_id": "BA302",
     "course_name": "Business Intelligence & Strategy",
     "department": "Business Administration",
     "semester": "Spring 2026",
-    "enrolled_count": 158,
-    "capacity": 181
+    "enrolled_count": 20,
+    "capacity": 26
   },
   {
     "course_id": "BA405",
     "course_name": "Operations & Supply Chain",
     "department": "Business Administration",
     "semester": "Spring 2026",
-    "enrolled_count": 157,
-    "capacity": null
+    "enrolled_count": null,
+    "capacity": 27
   },
   {
     "course_id": "EE101",
-    "course_name": null,
+    "course_name": "Circuit Analysis",
     "department": "Electrical Engineering",
-    "semester": "Fall 2025",
-    "enrolled_count": 176,
-    "capacity": 204
+    "semester": null,
+    "enrolled_count": 11,
+    "capacity": 20
   },
   {
     "course_id": "EE203",
     "course_name": "Digital Logic Design",
-    "department": "Electrical Engineering",
+    "department": null,
     "semester": "Fall 2025",
-    "enrolled_count": 187,
-    "capacity": 222
+    "enrolled_count": 20,
+    "capacity": 23
   },
   {
     "course_id": "EE304",
     "course_name": "Signals & Systems",
     "department": "Electrical Engineering",
     "semester": "Spring 2026",
-    "enrolled_count": 176,
-    "capacity": 195
+    "enrolled_count": 18,
+    "capacity": 21
   },
   {
     "course_id": "EE402",
     "course_name": "Embedded Systems",
     "department": "Electrical Engineering",
     "semester": "Spring 2026",
-    "enrolled_count": 171,
-    "capacity": 181
+    "enrolled_count": 14,
+    "capacity": 18
   },
   {
     "course_id": "ME101",
     "course_name": "Engineering Mechanics",
     "department": "Mechanical Engineering",
     "semester": "Fall 2025",
-    "enrolled_count": 186,
-    "capacity": 220
+    "enrolled_count": 19,
+    "capacity": 23
   },
   {
     "course_id": "ME202",
     "course_name": "Thermodynamics",
     "department": "Mechanical Engineering",
     "semester": "Fall 2025",
-    "enrolled_count": 177,
-    "capacity": 194
+    "enrolled_count": 17,
+    "capacity": 21
   },
   {
     "course_id": "ME303",
     "course_name": "Fluid Mechanics",
     "department": "Mechanical Engineering",
     "semester": "Spring 2026",
-    "enrolled_count": 168,
-    "capacity": 202
+    "enrolled_count": 22,
+    "capacity": null
   },
   {
     "course_id": "ME404",
     "course_name": "Robotics & Control",
     "department": "Mechanical Engineering",
     "semester": "Spring 2026",
-    "enrolled_count": null,
-    "capacity": 209
+    "enrolled_count": 19,
+    "capacity": null
   },
   {
     "course_id": "PSY101",
     "course_name": "General Psychology",
     "department": "Psychology",
     "semester": "Fall 2025",
-    "enrolled_count": 187,
-    "capacity": 220
+    "enrolled_count": 14,
+    "capacity": 24
   },
   {
     "course_id": "PSY205",
     "course_name": "Cognitive Science",
     "department": "Psychology",
     "semester": "Fall 2025",
-    "enrolled_count": 188,
-    "capacity": 211
+    "enrolled_count": 15,
+    "capacity": 18
   },
   {
     "course_id": "PSY301",
     "course_name": "Research Methods in Psychology",
     "department": "Psychology",
     "semester": "Spring 2026",
-    "enrolled_count": 172,
-    "capacity": 191
+    "enrolled_count": 16,
+    "capacity": 21
   },
   {
     "course_id": "PSY402",
     "course_name": "Educational Psychology",
-    "department": "Psychology",
+    "department": null,
     "semester": "Spring 2026",
-    "enrolled_count": 177,
-    "capacity": null
+    "enrolled_count": 19,
+    "capacity": 23
   }
 ]

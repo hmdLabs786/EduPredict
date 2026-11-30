@@ -14,6 +14,7 @@ import csv
 import json
 import mimetypes
 import os
+import subprocess
 import sys
 from datetime import datetime, timezone
 from http import HTTPStatus
@@ -53,7 +54,7 @@ DEMO_USERS: dict[str, dict[str, Any]] = {
     "student": {
         "user_id": "USR005",
         "email": "stu0001@edupredict.edu",
-        "full_name": "Elijah Jackson",
+        "full_name": "Ethan Williams",
         "role": "student",
         "student_id": "STU0001",
         "department": "Computer Science",
@@ -108,7 +109,7 @@ class DataStore:
         with STATE_FILE.open("w", encoding="utf-8") as f:
             json.dump(self.state, f, indent=2)
 
-    def reload(self) -> None:
+    def reload(self, reset_alerts: bool = False) -> None:
         self.students = self._read_csv(DATA_DIR / "students.csv")
         self.predictions = self._read_json(PROCESSED_DIR / "student_predictions.json", [])
         self.courses = self._read_json(PROCESSED_DIR / "course_demand_forecast.json", [])
@@ -122,7 +123,7 @@ class DataStore:
             "tickets": [
                 {
                     "ticket_id": "TKT0001",
-                    "student_id": default_alerts[0]["student_id"] if default_alerts else "STU0012",
+                    "student_id": default_alerts[0]["student_id"] if default_alerts else "STU0004",
                     "submitted_by": "Prof. Alan Brooks (teacher)",
                     "category": "attendance",
                     "priority": "high",
@@ -134,7 +135,7 @@ class DataStore:
                 {
                     "ticket_id": "TKT0002",
                     "student_id": "STU0001",
-                    "submitted_by": "Elijah Jackson (student)",
+                    "submitted_by": "Ethan Williams (student)",
                     "category": "academic",
                     "priority": "medium",
                     "status": "open",
@@ -150,7 +151,15 @@ class DataStore:
                 "anomaly_auto_alert": True,
             },
         }
-        if STATE_FILE.exists():
+        if reset_alerts:
+            existing_rules = self.state.get("alert_rules") if isinstance(self.state, dict) else default_state["alert_rules"]
+            self.state = {
+                "alerts": default_alerts,
+                "tickets": default_state["tickets"],
+                "alert_rules": existing_rules or default_state["alert_rules"],
+            }
+            self._save_state()
+        elif STATE_FILE.exists():
             self.state = self._read_json(STATE_FILE, default_state)
         else:
             self.state = default_state
@@ -433,6 +442,31 @@ class EduPredictHandler(BaseHTTPRequestHandler):
                     rules[k] = body[k]
             STORE._save_state()
             return self._send_json({"rules": rules})
+
+        if path == "/api/pipeline/refresh":
+            try:
+                # 1. Regenerate raw synthetic data
+                subprocess.run([sys.executable, str(DATA_DIR / "generate_data.py")], check=True)
+                # 2. Re-run ML analytics pipeline
+                subprocess.run([sys.executable, str(PROJECT_ROOT / "analytics_ml" / "edupredict_ml_helper.py")], check=True)
+                # 3. Re-run Tableau exports
+                subprocess.run([sys.executable, str(PROJECT_ROOT / "tableau" / "prepare_tableau_data.py")], check=True)
+                # 4. Re-run partition staging & stream simulation
+                subprocess.run([sys.executable, str(HADOOP_DIR / "hdfs_pipeline.py"), "--partition", "--stream", "--batches", "3"], check=True)
+                # 5. Reload datastore and state
+                STORE.reload(reset_alerts=True)
+
+                return self._send_json({
+                    "success": True,
+                    "message": "Pipeline refreshed successfully: 100 students generated, ML models re-evaluated, and datasets updated live.",
+                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "students_count": len(STORE.predictions),
+                    "high_risk_count": sum(1 for p in STORE.predictions if p.get("risk_tier") == "High"),
+                    "anomalies_count": sum(1 for p in STORE.predictions if p.get("is_anomaly") == 1),
+                    "model_metrics": STORE.model_metrics,
+                })
+            except Exception as ex:
+                return self._send_json({"error": f"Pipeline refresh failed: {str(ex)}"}, HTTPStatus.INTERNAL_SERVER_ERROR)
 
         return self._send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
 
