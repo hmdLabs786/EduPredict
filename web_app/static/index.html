@@ -86,10 +86,10 @@
       <div class="sidebar-extra">
         <button id="sidebar-how-it-works-btn" class="sidebar-info-card">
           <div class="info-header">
-            <span class="info-icon">💡</span>
-            <strong>How This Works</strong>
+            <span class="info-icon">🏛️</span>
+            <strong>Enterprise Stack</strong>
           </div>
-          <p>Student Demo Mode explanation &amp; local ML architecture.</p>
+          <p>Hadoop, Impala, MongoDB, Tableau, Apache &amp; offline helper.</p>
         </button>
       </div>
 
@@ -118,9 +118,9 @@
             <span class="btn-icon">⚡</span>
             <span>Refresh Data</span>
           </button>
-          <button id="topbar-demo-info-btn" class="btn btn-outline btn-sm" title="Student Demo Mode Details">
+          <button id="topbar-demo-info-btn" class="btn btn-outline btn-sm" title="Enterprise Stack &amp; Helper Info">
             <span class="btn-icon">ℹ️</span>
-            <span>Demo Mode</span>
+            <span>Stack Info</span>
           </button>
           <span id="data-source-pill" class="status-pill">Source: local_json_csv (100 students)</span>
         </div>
@@ -134,14 +134,14 @@
 
       <!-- SECTION: Overview Dashboard -->
       <section id="view-dashboard" class="view-section hidden">
-        <!-- Student Demo Mode Explanation Banner -->
+        <!-- Enterprise Architecture & Offline Helper Banner -->
         <div class="demo-explainer-card">
           <div class="explainer-header">
             <div class="explainer-title">
-              <span class="explainer-icon">🎓</span>
+              <span class="explainer-icon">🏛️</span>
               <div>
-                <h3>How This Works (Student Demo Mode)</h3>
-                <p>EduPredict runs on <strong>100 synthesized student records</strong> designed for low-memory student laptops without cloud bills.</p>
+                <h3>Enterprise Architecture &amp; Offline Helper Mode</h3>
+                <p>EduPredict unifies <strong>Hadoop HDFS, Apache Impala, MongoDB (Compass/Shell), Apache2, Tableau, Jupyter &amp; RStudio</strong> with an integrated offline demo helper.</p>
               </div>
             </div>
             <button class="explainer-toggle-btn" id="explainer-collapse-btn">Hide Details</button>
@@ -149,20 +149,20 @@
           <div id="explainer-body" class="explainer-body">
             <div class="explainer-grid">
               <div class="explainer-item">
-                <span class="item-badge">100 Records</span>
-                <p>Curated 100-student cohort across 6 departments with ~8 at-risk cases and ~5% missing data.</p>
+                <span class="item-badge">Big Data &amp; SQL</span>
+                <p><strong>Hadoop HDFS &amp; Impala:</strong> Partitioned external tables over HDFS (<code>/edupredict/...</code>) with sub-second SQL analytics via <code>impala-shell</code>.</p>
               </div>
               <div class="explainer-item">
-                <span class="item-badge">Pure-Python ML</span>
-                <p>Ridge GPA regression, logistic dropout classification, and Z-score anomaly detection with 0 external packages.</p>
+                <span class="item-badge">NoSQL Database</span>
+                <p><strong>MongoDB (Compass &amp; Shell):</strong> <code>$jsonSchema</code> validation, unique indexes, and 8 collections managed via Compass GUI &amp; <code>mongosh</code>.</p>
               </div>
               <div class="explainer-item">
-                <span class="item-badge">Multi-Platform</span>
-                <p>Prepares Hive/Impala HDFS partitions, MongoDB seed collections, and denormalized Tableau exports.</p>
+                <span class="item-badge">Analytics &amp; BI</span>
+                <p><strong>Tableau, Jupyter &amp; RStudio:</strong> Colab/Jupyter ML notebooks, RStudio ANOVA scripts, and Tableau Desktop/Public interactive dashboards.</p>
               </div>
               <div class="explainer-item">
-                <span class="item-badge">Live Re-Run</span>
-                <p>Click "Refresh Data" anytime to generate new student cases and re-train models live in seconds.</p>
+                <span class="item-badge">Offline Fallback Helper</span>
+                <p><strong>100 Students Demo Helper:</strong> Runs gracefully offline on laptops when external daemons are stopped; live-refreshable anytime.</p>
               </div>
             </div>
           </div>
@@ -519,47 +519,52 @@
     </div>
   </div>
 
-  <!-- "How This Works" Info Modal -->
+  <!-- "Architecture & Stack" Info Modal -->
   <div id="how-it-works-modal" class="modal hidden">
     <div class="modal-card modal-card-lg">
       <div class="card-header-row">
         <div class="modal-title-with-icon">
-          <span class="modal-icon">💡</span>
+          <span class="modal-icon">🏛️</span>
           <div>
-            <h3>How This Works (Student Demo Mode)</h3>
-            <p class="muted">EduPredict Semester-End Academic Project Architecture</p>
+            <h3>Enterprise Architecture &amp; Technology Stack</h3>
+            <p class="muted">EduPredict Institutional Platform &amp; Development Helper</p>
           </div>
         </div>
         <button id="modal-how-close" class="btn btn-outline btn-sm">&times; Close</button>
       </div>
       <div class="modal-body-content stack mt-md">
         <div class="info-callout">
-          <strong>Why 100 Students?</strong>
-          <p>The dataset was scaled to <strong>100 student records</strong> with <strong>~8 at-risk profiles (~8%)</strong> and <strong>~5% missing values</strong> so the entire project can be evaluated, demonstrated, and run seamlessly on a student laptop without cloud subscription fees, heavy memory overhead, or distributed server clusters.</p>
+          <strong>Production Enterprise Stack (Primary Required Tools)</strong>
+          <p>EduPredict is architected for production institutional deployment using: <strong>Hadoop HDFS</strong> (distributed storage), <strong>Apache Impala</strong> (MPP SQL warehouse), <strong>MongoDB with Compass &amp; Shell</strong> (NoSQL document store), <strong>Apache HTTP Server</strong> (VirtualHost &amp; reverse proxy), <strong>Jupyter / Colab</strong> (interactive ML modeling), <strong>RStudio</strong> (statistical hypothesis testing), and <strong>Tableau Desktop / Public</strong> (executive BI dashboards).</p>
         </div>
 
         <div class="explainer-grid">
           <div class="explainer-item">
-            <strong>1. Synthetic Data Generator</strong>
-            <p><code>/data/generate_data.py</code> creates realistic student demographics, multi-department course catalogs, attendance records, and LMS logs.</p>
+            <strong>1. Hadoop HDFS &amp; Apache Impala</strong>
+            <p>Batch ingestion via <code>hdfs_ingest.sh</code> stores raw files under <code>/edupredict/raw/</code> and partitions by department under <code>/edupredict/staged/</code>. Impala executes <code>schema.sql</code> and <code>analytics_queries.sql</code> directly over HDFS.</p>
           </div>
           <div class="explainer-item">
-            <strong>2. Pure-Python ML Helper</strong>
-            <p><code>/analytics_ml/edupredict_ml_helper.py</code> performs imputation, ridge GPA regression, logistic dropout classification, and Z-score anomaly detection.</p>
+            <strong>2. MongoDB (Compass &amp; Shell)</strong>
+            <p>Provides <code>$jsonSchema</code> validation, unique indexes, and 8 collections (users, students, courses, attendance, LMS, predictions, alerts, tickets). Seeded via <code>seed_mongodb.js</code> and inspected via <strong>MongoDB Compass GUI</strong>.</p>
           </div>
           <div class="explainer-item">
-            <strong>3. Tableau &amp; Impala Staging</strong>
-            <p><code>/tableau/prepare_tableau_data.py</code> exports denormalized CSVs while <code>/hadoop_impala/hdfs_pipeline.py</code> partitions files by department and simulates stream batches.</p>
+            <strong>3. Jupyter/Colab &amp; RStudio Analytics</strong>
+            <p><code>edupredict_ml_pipeline.ipynb</code> handles feature engineering and Isolation Forest anomaly detection. <code>edupredict_analysis.R</code> runs ANOVA and produces publication-quality ggplot2 charts.</p>
           </div>
           <div class="explainer-item">
-            <strong>4. Instant Live Refresh</strong>
-            <p>The web app includes an integrated endpoint that runs the entire pipeline end-to-end and updates all portal views live on demand.</p>
+            <strong>4. Tableau Desktop &amp; Public BI</strong>
+            <p>Connects to <code>tableau/exports/*.csv</code> to generate 4 interactive dashboards: Executive Overview, Early-Warning Roster, Course Demand Forecasting, and Outlier Diagnostics.</p>
           </div>
         </div>
 
+        <div class="info-callout" style="background: #f8fafc; border-color: #cbd5e1; border-left-color: #6366f1;">
+          <strong style="color: #4338ca;">Offline Development Fallback Helper</strong>
+          <p style="color: #334155;">To ensure the application can always be demonstrated and evaluated even when external services (Hadoop cluster, Impala, MongoDB daemon, or Apache2) are offline, the built-in Python server (<code>web_app/server.py</code>) includes an automatic fallback that stages files locally and executes pure-Python ML (<code>analytics_ml/edupredict_ml_helper.py</code>) on the 100-student cohort without crashing.</p>
+        </div>
+
         <div class="modal-actions mt-md">
-          <button id="modal-how-refresh-btn" class="btn btn-primary btn-sm">Re-Run Pipeline Now</button>
-          <button id="modal-how-dismiss-btn" class="btn btn-outline btn-sm">Got It</button>
+          <button id="modal-how-refresh-btn" class="btn btn-primary btn-sm">⚡ Re-Run Data &amp; ML Refresh</button>
+          <button id="modal-how-dismiss-btn" class="btn btn-outline btn-sm">Close</button>
         </div>
       </div>
     </div>

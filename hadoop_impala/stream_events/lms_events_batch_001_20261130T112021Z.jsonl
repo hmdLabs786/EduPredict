@@ -1,0 +1,10 @@
+{"event_time": "2026-11-30T11:20:21.045234+00:00", "student_id": "STU0082", "action": "login", "duration_sec": 66, "device": "tablet"}
+{"event_time": "2026-11-30T11:20:21.045284+00:00", "student_id": "STU0036", "action": "video_watch", "duration_sec": 472, "device": "web"}
+{"event_time": "2026-11-30T11:20:21.045311+00:00", "student_id": "STU0095", "action": "login", "duration_sec": 1400, "device": "tablet"}
+{"event_time": "2026-11-30T11:20:21.045330+00:00", "student_id": "STU0070", "action": "login", "duration_sec": 1224, "device": "mobile"}
+{"event_time": "2026-11-30T11:20:21.045347+00:00", "student_id": "STU0005", "action": "login", "duration_sec": 206, "device": "web"}
+{"event_time": "2026-11-30T11:20:21.045364+00:00", "student_id": "STU0030", "action": "forum_post", "duration_sec": 1247, "device": "web"}
+{"event_time": "2026-11-30T11:20:21.045379+00:00", "student_id": "STU0072", "action": "video_watch", "duration_sec": 1481, "device": "tablet"}
+{"event_time": "2026-11-30T11:20:21.045394+00:00", "student_id": "STU0090", "action": "forum_post", "duration_sec": 874, "device": "web"}
+{"event_time": "2026-11-30T11:20:21.045408+00:00", "student_id": "STU0058", "action": "forum_post", "duration_sec": 584, "device": "web"}
+{"event_time": "2026-11-30T11:20:21.045423+00:00", "student_id": "STU0098", "action": "video_watch", "duration_sec": 1444, "device": "mobile"}

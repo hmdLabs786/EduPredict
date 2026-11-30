@@ -140,7 +140,10 @@ async function setupShell() {
   el("user-avatar").textContent = (user.full_name || "U").charAt(0).toUpperCase();
 
   const health = await api("/api/health");
-  el("data-source-pill").textContent = `Source: ${health.data_source} (${health.students_count} students)`;
+  el("data-source-pill").textContent =
+    health.data_source === "mongodb"
+      ? `Source: MongoDB Live (${health.students_count} students)`
+      : `Source: Offline Helper (${health.students_count} students)`;
 
   const navItems = ROLE_NAV[user.role] || ROLE_NAV.student;
   if (user.student_id) {
@@ -667,7 +670,12 @@ async function loadCourseDemand() {
 async function loadPipeline() {
   const p = await api("/api/pipeline");
   el("pipeline-kpis").innerHTML = [
-    { label: "Data Source Mode", val: p.data_source, sub: "Local JSON/CSV Staging", cls: "accent-blue" },
+    {
+      label: "Data Source Mode",
+      val: p.data_source === "mongodb" ? "MongoDB (Live)" : "Local JSON (Helper)",
+      sub: p.data_source === "mongodb" ? "mongodb://localhost:27017" : "Offline Development Helper",
+      cls: "accent-blue",
+    },
     { label: "HDFS Partitions Staged", val: p.hdfs_partitions_staged, sub: "Hive Department Buckets", cls: "accent-purple" },
     { label: "Stream Batches", val: p.stream_batches, sub: "Simulated LMS Events", cls: "accent-cyan" },
     { label: "ML Models Status", val: p.processed_ready ? "Trained & Ready" : "Pending", sub: "Ridge + Logistic + Z-Score", cls: "accent-emerald" },

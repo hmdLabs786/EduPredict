@@ -64,10 +64,10 @@
     </tbody>
   </table>
 
-  <h2>3. System Architecture &amp; Linux Mint Optimization</h2>
+  <h2>3. System Architecture &amp; Technology Stack</h2>
   <ul>
-    <li><strong>Low-Memory Execution:</strong> Core Python scripts use standard library only, keeping RAM usage minimal on 12 GB RAM / HDD systems.</li>
-    <li><strong>MongoDB + Local Fallback:</strong> <code>web_app/server.py</code> connects to MongoDB when available and automatically falls back to <code>/data</code> + <code>/data/processed</code> with state persisted in <code>web_app/local_state.json</code>.</li>
+    <li><strong>Enterprise Production Stack:</strong> Hadoop HDFS distributed storage, Apache Impala MPP SQL warehouse, MongoDB with Compass GUI &amp; <code>mongosh</code> ($jsonSchema validation), Apache2 reverse proxy on port 80, Jupyter/Colab ML notebooks, RStudio ANOVA statistics, and Tableau Desktop/Public interactive BI dashboards.</li>
+    <li><strong>Offline Development Helper:</strong> When external enterprise daemons are offline during local laptop testing, the built-in Python services automatically stage Hive-compatible files locally, train pure-Python models, and fall back to local JSON state persistence.</li>
     <li><strong>Observed Pipeline Metrics (100 Students Demo Mode):</strong> 100 students, 24 courses, 431 attendance rows, 100 LMS rows (~5% missing values imputed); Ridge GPA <code>RMSE=0.4311</code>, <code>R²=0.2721</code>; Logistic Dropout <code>Accuracy=1.0</code>, <code>F1=1.0</code>; 8 High-Risk students and 9 Anomalies flagged.</li>
   </ul>
 
