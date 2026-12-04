@@ -1,0 +1,6 @@
+{
+  "live_mongodb_sync": true,
+  "ml_explanations": true,
+  "course_demand_forecasting": true,
+  "hdfs_stream_simulation": true
+}

@@ -780,7 +780,11 @@ async function loadAlertsAndTickets() {
    Admin Governance
    ========================================================================== */
 async function loadAdmin() {
-  const [rulesData, usersData] = await Promise.all([api("/api/admin/rules"), api("/api/admin/users")]);
+  const [rulesData, usersData, flagsData] = await Promise.all([
+    api("/api/admin/rules"),
+    api("/api/admin/users"),
+    api("/api/admin/flags"),
+  ]);
   el("rule-risk").value = rulesData.rules.high_risk_threshold;
   el("rule-att").value = rulesData.rules.min_attendance_pct;
   el("rule-logins").value = rulesData.rules.min_weekly_logins;
@@ -788,6 +792,44 @@ async function loadAdmin() {
   el("admin-users-list").innerHTML = usersData.users
     .map((u) => `<div class="item-card"><div><strong>${u.full_name}</strong><div class="muted">${u.email}</div></div><span class="badge badge-info">${u.role}</span></div>`)
     .join("");
+
+  const flagLabels = {
+    live_mongodb_sync: "Live MongoDB Sync (auto-detect & sync)",
+    ml_explanations: "ML Risk Explanations & Recommendations",
+    course_demand_forecasting: "Course Demand Forecasting",
+    hdfs_stream_simulation: "HDFS Stream Simulation",
+  };
+
+  el("admin-flags-list").innerHTML = Object.entries(flagsData.flags || {})
+    .map(
+      ([key, enabled]) => `
+      <div class="item-card">
+        <div>
+          <strong>${flagLabels[key] || key}</strong>
+          <div class="muted"><code>${key}</code></div>
+        </div>
+        <label class="checkbox-inline" style="cursor:pointer;">
+          <input type="checkbox" class="flag-toggle" data-flag="${key}" ${enabled ? "checked" : ""} />
+          <span class="badge ${enabled ? "badge-low" : "badge-medium"}">${enabled ? "Enabled" : "Disabled"}</span>
+        </label>
+      </div>`
+    )
+    .join("");
+
+  el("admin-flags-list").querySelectorAll(".flag-toggle").forEach((chk) => {
+    chk.addEventListener("change", async () => {
+      const flagKey = chk.dataset.flag;
+      const res = await api("/api/admin/flags", {
+        method: "POST",
+        body: JSON.stringify({ [flagKey]: chk.checked }),
+      });
+      if (res.data_source) {
+        const health = await api("/api/health");
+        el("data-source-pill").textContent = `Source: ${health.data_source} (${health.students_count} students)`;
+      }
+      loadAdmin();
+    });
+  });
 }
 
 /* ==========================================================================

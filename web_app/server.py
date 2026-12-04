@@ -30,6 +30,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 PROCESSED_DIR = DATA_DIR / "processed"
 HADOOP_DIR = PROJECT_ROOT / "hadoop_impala"
 STATE_FILE = WEB_APP_DIR / "local_state.json"
+FLAGS_FILE = WEB_APP_DIR / "feature_flags.json"
 
 HOST = os.environ.get("EDUPREDICT_HOST", "127.0.0.1")
 PORT = int(os.environ.get("EDUPREDICT_PORT", "8080"))
@@ -73,8 +74,10 @@ class DataStore:
     """Loads EduPredict datasets with optional MongoDB & local JSON persistence."""
 
     def __init__(self) -> None:
-        self.mongo_db = self._connect_mongo()
-        self.source_mode = "mongodb" if self.mongo_db is not None else "local_json_csv"
+        self.mongo_client: Any = None
+        self.mongo_db: Any = None
+        self.flags: dict[str, bool] = self._load_flags()
+        self.source_mode = "local_json_csv"
         self.students: list[dict[str, Any]] = []
         self.predictions: list[dict[str, Any]] = []
         self.courses: list[dict[str, Any]] = []
@@ -84,14 +87,51 @@ class DataStore:
         self.state: dict[str, Any] = {}
         self.reload()
 
+    def _load_flags(self) -> dict[str, bool]:
+        defaults = {
+            "live_mongodb_sync": True,
+            "ml_explanations": True,
+            "course_demand_forecasting": True,
+            "hdfs_stream_simulation": True,
+        }
+        loaded = self._read_json(FLAGS_FILE, {})
+        if isinstance(loaded, dict):
+            defaults.update({k: bool(v) for k, v in loaded.items()})
+        return defaults
+
+    def _save_flags(self) -> None:
+        with FLAGS_FILE.open("w", encoding="utf-8") as f:
+            json.dump(self.flags, f, indent=2)
+
     def _connect_mongo(self) -> Any:
         try:
             from pymongo import MongoClient
             client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=800)
             client.admin.command("ping")
+            self.mongo_client = client
             return client[MONGO_DB]
         except Exception:
+            self.mongo_client = None
             return None
+
+    def _check_mongo_live(self) -> bool:
+        """Actively ping MongoDB so start/stop changes are detected live."""
+        if not self.flags.get("live_mongodb_sync", True):
+            self.mongo_db = None
+            self.source_mode = "local_json_csv"
+            return False
+        if self.mongo_client is not None:
+            try:
+                self.mongo_client.admin.command("ping")
+                self.mongo_db = self.mongo_client[MONGO_DB]
+                self.source_mode = "mongodb"
+                return True
+            except Exception:
+                self.mongo_client = None
+                self.mongo_db = None
+        self.mongo_db = self._connect_mongo()
+        self.source_mode = "mongodb" if self.mongo_db is not None else "local_json_csv"
+        return self.mongo_db is not None
 
     def _read_csv(self, path: Path) -> list[dict[str, str]]:
         if not path.exists():
@@ -110,10 +150,8 @@ class DataStore:
             json.dump(self.state, f, indent=2)
 
     def reload(self, reset_alerts: bool = False) -> None:
-        # Re-check MongoDB connection if not previously connected
-        if self.mongo_db is None:
-            self.mongo_db = self._connect_mongo()
-        self.source_mode = "mongodb" if self.mongo_db is not None else "local_json_csv"
+        # Actively check live MongoDB connectivity on every reload
+        self._check_mongo_live()
 
         # Load baseline from local files
         self.students = self._read_csv(DATA_DIR / "students.csv")
@@ -287,6 +325,7 @@ class EduPredictHandler(BaseHTTPRequestHandler):
 
         # API routes
         if path == "/api/health":
+            STORE._check_mongo_live()
             return self._send_json({
                 "status": "ok",
                 "data_source": STORE.source_mode,
@@ -294,6 +333,7 @@ class EduPredictHandler(BaseHTTPRequestHandler):
                 "courses_count": len(STORE.courses),
                 "alerts_open": sum(1 for a in STORE.state["alerts"] if a["status"] == "open"),
                 "tickets_open": sum(1 for t in STORE.state["tickets"] if t["status"] != "closed"),
+                "feature_flags": STORE.flags,
             })
 
         if path == "/api/overview":
@@ -404,6 +444,9 @@ class EduPredictHandler(BaseHTTPRequestHandler):
         if path == "/api/admin/rules":
             return self._send_json({"rules": STORE.state["alert_rules"]})
 
+        if path == "/api/admin/flags":
+            return self._send_json({"flags": STORE.flags})
+
         if path == "/api/export/students":
             return self._send_file(PROCESSED_DIR / "student_predictions.csv", "student_predictions.csv")
 
@@ -478,6 +521,15 @@ class EduPredictHandler(BaseHTTPRequestHandler):
                     rules[k] = body[k]
             STORE._save_state()
             return self._send_json({"rules": rules})
+
+        if path == "/api/admin/flags":
+            for k, v in body.items():
+                if k in STORE.flags:
+                    STORE.flags[k] = bool(v)
+            STORE._save_flags()
+            if "live_mongodb_sync" in body:
+                STORE.reload()
+            return self._send_json({"flags": STORE.flags, "data_source": STORE.source_mode})
 
         if path == "/api/pipeline/refresh":
             try:
