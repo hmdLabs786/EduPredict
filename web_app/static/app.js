@@ -407,15 +407,19 @@ function renderCourseDemandChart(container, courses) {
     <div class="course-demand-list">
       ${topCourses
         .map((c) => {
-          const util = c.forecast_utilization_pct;
+          const cap = Number(c.capacity) || 1;
+          const enr = Number(c.enrolled_count) || 0;
+          const util = c.forecast_utilization_pct ?? c.utilization_pct ?? Number(((enr / cap) * 100).toFixed(1));
+          const fcDemand = c.forecasted_next_term_demand ?? enr;
+          const status = c.demand_status || (util >= 98 ? "Over-Subscribed" : util >= 80 ? "High Demand" : "Balanced");
           const fillCls = util >= 95 ? "fill-rose" : util >= 80 ? "fill-amber" : "fill-emerald";
           return `
-          <div class="course-demand-row" data-cid="${c.course_id}" data-name="${c.course_name}" data-enr="${c.enrolled_count}" data-cap="${c.capacity}" data-fc="${c.forecasted_next_term_demand}" data-util="${util}%" data-status="${c.demand_status}">
+          <div class="course-demand-row" data-cid="${c.course_id}" data-name="${c.course_name}" data-enr="${enr}" data-cap="${cap}" data-fc="${fcDemand}" data-util="${util}%" data-status="${status}">
             <div class="course-id-label">${c.course_id}</div>
             <div class="progress-track">
               <div class="progress-fill ${fillCls}" style="width:${Math.min(100, Math.max(5, util))}%"></div>
             </div>
-            <div><span class="badge ${badgeClass(c.demand_status)}">${util}%</span></div>
+            <div><span class="badge ${badgeClass(status)}">${util}%</span></div>
           </div>`;
         })
         .join("")}
@@ -648,19 +652,25 @@ async function loadStudentSelf() {
 async function loadCourseDemand() {
   const { courses } = await api("/api/courses");
   el("courses-tbody").innerHTML = courses
-    .map(
-      (c) => `
+    .map((c) => {
+      const cap = Number(c.capacity) || 1;
+      const enr = Number(c.enrolled_count) || 0;
+      const utilPct = c.utilization_pct ?? Number(((enr / cap) * 100).toFixed(1));
+      const fcDemand = c.forecasted_next_term_demand ?? enr;
+      const fcUtilPct = c.forecast_utilization_pct ?? utilPct;
+      const status = c.demand_status || (fcUtilPct >= 98 ? "Over-Subscribed" : fcUtilPct >= 80 ? "High Demand" : "Balanced");
+      return `
       <tr>
         <td><strong>${c.course_id}</strong></td>
         <td>${c.course_name}</td>
         <td>${c.department}</td>
         <td>${c.semester}</td>
-        <td>${c.enrolled_count} / ${c.capacity}</td>
-        <td>${c.utilization_pct}%</td>
-        <td><strong>${c.forecasted_next_term_demand}</strong> (${c.forecast_utilization_pct}%)</td>
-        <td><span class="badge ${badgeClass(c.demand_status)}">${c.demand_status}</span></td>
-      </tr>`
-    )
+        <td>${enr} / ${cap}</td>
+        <td>${utilPct}%</td>
+        <td><strong>${fcDemand}</strong> (${fcUtilPct}%)</td>
+        <td><span class="badge ${badgeClass(status)}">${status}</span></td>
+      </tr>`;
+    })
     .join("");
 }
 

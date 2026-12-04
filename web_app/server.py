@@ -110,12 +110,48 @@ class DataStore:
             json.dump(self.state, f, indent=2)
 
     def reload(self, reset_alerts: bool = False) -> None:
+        # Re-check MongoDB connection if not previously connected
+        if self.mongo_db is None:
+            self.mongo_db = self._connect_mongo()
+        self.source_mode = "mongodb" if self.mongo_db is not None else "local_json_csv"
+
+        # Load baseline from local files
         self.students = self._read_csv(DATA_DIR / "students.csv")
         self.predictions = self._read_json(PROCESSED_DIR / "student_predictions.json", [])
         self.courses = self._read_json(PROCESSED_DIR / "course_demand_forecast.json", [])
         self.attendance = self._read_csv(DATA_DIR / "attendance.csv")
         self.lms = {r["student_id"]: r for r in self._read_csv(DATA_DIR / "lms_activity.csv")}
         self.model_metrics = self._read_json(PROCESSED_DIR / "model_metrics.json", {})
+
+        # If MongoDB is connected and seeded, override datasets directly from collections
+        if self.mongo_db is not None:
+            try:
+                db_preds = list(self.mongo_db.predictions.find({}, {"_id": 0}))
+                if db_preds:
+                    self.predictions = db_preds
+                db_students = list(self.mongo_db.students.find({}, {"_id": 0}))
+                if db_students:
+                    self.students = db_students
+                db_courses = list(self.mongo_db.courses.find({}, {"_id": 0}))
+                if db_courses:
+                    forecast_by_id = {c["course_id"]: c for c in self.courses if "course_id" in c}
+                    merged_courses = []
+                    for c in db_courses:
+                        fc = forecast_by_id.get(c.get("course_id"), {})
+                        merged = {**fc, **c}
+                        for key in ("utilization_pct", "forecasted_next_term_demand", "forecast_utilization_pct", "demand_status", "avg_course_attendance"):
+                            if merged.get(key) is None and key in fc:
+                                merged[key] = fc[key]
+                        merged_courses.append(merged)
+                    self.courses = merged_courses
+                db_attendance = list(self.mongo_db.attendance.find({}, {"_id": 0}))
+                if db_attendance:
+                    self.attendance = db_attendance
+                db_lms = list(self.mongo_db.lms_activity.find({}, {"_id": 0}))
+                if db_lms:
+                    self.lms = {r["student_id"]: r for r in db_lms}
+            except Exception:
+                pass
 
         default_alerts = self._build_initial_alerts()
         default_state = {
@@ -453,7 +489,20 @@ class EduPredictHandler(BaseHTTPRequestHandler):
                 subprocess.run([sys.executable, str(PROJECT_ROOT / "tableau" / "prepare_tableau_data.py")], check=True)
                 # 4. Re-run partition staging & stream simulation
                 subprocess.run([sys.executable, str(HADOOP_DIR / "hdfs_pipeline.py"), "--partition", "--stream", "--batches", "3"], check=True)
-                # 5. Reload datastore and state
+                # 5. Sync updated datasets to MongoDB if active
+                if STORE.mongo_db is not None:
+                    for col_name, file_path in [
+                        ("students", DATA_DIR / "students.json"),
+                        ("courses", DATA_DIR / "courses.json"),
+                        ("attendance", DATA_DIR / "attendance.json"),
+                        ("lms_activity", DATA_DIR / "lms_activity.json"),
+                        ("predictions", PROCESSED_DIR / "student_predictions.json"),
+                    ]:
+                        docs = STORE._read_json(file_path, [])
+                        if docs:
+                            STORE.mongo_db[col_name].delete_many({})
+                            STORE.mongo_db[col_name].insert_many(docs)
+                # 6. Reload datastore and state
                 STORE.reload(reset_alerts=True)
 
                 return self._send_json({
