@@ -1,0 +1,7 @@
+{
+  "mongodb_live": true,
+  "hdfs_storage": true,
+  "impala_queries": true,
+  "ml_explanations": true,
+  "course_forecasting": true
+}

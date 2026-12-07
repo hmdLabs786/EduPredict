@@ -1,4 +1,5 @@
 # EduPredict — © 2026 Muhammad Shees — All Rights Reserved
+import json
 import os
 import time
 import secrets
@@ -127,6 +128,17 @@ def about():
             "copyright": "© 2026 Muhammad Shees — All Rights Reserved",
         }
     ), 200
+
+
+@app.route("/api/flags", methods=["GET"])
+def feature_flags():
+    flags_path = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "config",
+        "feature_flags.json",
+    )
+    with open(flags_path, "r", encoding="utf-8") as f:
+        return jsonify(json.load(f)), 200
 
 
 # ---------------------------------------------------------------
