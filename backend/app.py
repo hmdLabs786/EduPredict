@@ -52,7 +52,8 @@ app.config.update(
     SESSION_IDLE_TIMEOUT_SECONDS=_session_idle_timeout,
     MAX_CONTENT_LENGTH=5 * 1024 * 1024,    # 5 MB cap on any request body — blocks oversized upload abuse
 )
-CORS(app, supports_credentials=True, origins=FRONTEND_ORIGINS)  # explicit allow-list — never a wildcard "*"
+_cors_origins = list(dict.fromkeys([*FRONTEND_ORIGINS, "http://localhost", "http://127.0.0.1"]))
+CORS(app, supports_credentials=True, origins=_cors_origins)  # explicit allow-list — never a wildcard "*"
 
 # Only honor X-Forwarded-For / X-Forwarded-Proto when we actually sit
 # behind a known reverse proxy. Otherwise a client could spoof those
