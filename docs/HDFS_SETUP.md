@@ -4,7 +4,7 @@ Sets up a single-node Hadoop cluster for an optional offline demonstration
 of HDFS storage and local-mode Spark processing without needing a
 multi-machine cluster. This pipeline is separate from the live EduPredict
 application and model training: its Parquet output is not consumed by
-`ml/train_model.py`, which reads `data/students_sample.csv`. Tested on
+`ml/train_model.py`, which reads `data/students_100.csv`. Tested on
 Linux / WSL2.
 
 ## 1. Install Java + Hadoop
@@ -61,7 +61,7 @@ Check it's alive in the browser: http://localhost:9870
 
 ```bash
 hdfs dfs -mkdir -p /edupredict/raw
-hdfs dfs -put data/students_sample.csv /edupredict/raw/
+hdfs dfs -put data/students_100.csv /edupredict/raw/
 hdfs dfs -ls /edupredict/raw
 ```
 
@@ -72,7 +72,7 @@ pip install pyspark
 spark-submit spark/pyspark_pipeline.py
 ```
 
-This reads `/edupredict/raw/students_sample.csv` from HDFS, cleans +
+This reads `/edupredict/raw/students_100.csv` from HDFS, cleans +
 feature-engineers it, and writes the result to
 `/edupredict/processed/students_clean` back in HDFS.
 

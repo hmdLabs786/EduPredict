@@ -8,7 +8,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.preprocessing import LabelEncoder
 from sklearn.metrics import mean_absolute_error, r2_score
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSV_PATH = os.path.join(BASE_DIR, "data", "students_sample.csv")
+CSV_PATH = os.path.join(BASE_DIR, "data", "students_100.csv")
 MODEL_OUT_PATH = os.path.join(BASE_DIR, "backend", "cgpa_model.pkl")
 METRICS_OUT_PATH = os.path.join(BASE_DIR, "backend", "cgpa_model_metrics.json")
 NUMERIC_COLS = [

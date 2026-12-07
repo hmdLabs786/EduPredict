@@ -111,7 +111,7 @@ npm run dev                # http://localhost:5173
 This is a standalone data-processing demonstration, not a prerequisite or
 part of the live app's data path. It reads the sample CSV from HDFS and
 writes cleaned Parquet output. `ml/train_model.py` does not consume that
-Parquet output: it always trains from `data/students_sample.csv`. The live
+Parquet output: it always trains from `data/students_100.csv`. The live
 backend loads the resulting model and encoder pickle files from `backend/`
 to score predictions.
 
@@ -120,7 +120,7 @@ See `docs/HDFS_SETUP.md` for the full pseudo-distributed setup. Summary:
 hdfs namenode -format
 start-dfs.sh
 hdfs dfs -mkdir -p /edupredict/raw
-hdfs dfs -put data/students_sample.csv /edupredict/raw/
+hdfs dfs -put data/students_100.csv /edupredict/raw/
 python3 spark/pyspark_pipeline.py
 ```
 
@@ -155,7 +155,7 @@ python3 generate_university_prediction_data.py && python3 train_university_model
 python3 train_cgpa_model.py
 ```
 Each script writes its `.pkl` / `_metrics.json` output into `backend/`.
-The dropout training script reads `data/students_sample.csv`; the optional
+The dropout training script reads `data/students_100.csv`; the optional
 Spark pipeline's Parquet output is not used for training. The live backend
 scores requests with the saved pickle model and encoders, without running
 Spark or Hadoop.

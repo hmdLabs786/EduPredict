@@ -1,9 +1,9 @@
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql.types import DoubleType
-HDFS_INPUT_PATH = "hdfs://localhost:9000/edupredict/raw/students_sample.csv"
+HDFS_INPUT_PATH = "hdfs://localhost:9000/edupredict/raw/students_100/students_100.csv"
 HDFS_OUTPUT_PATH = "hdfs://localhost:9000/edupredict/processed/students_clean"
-LOCAL_INPUT_PATH = "data/students_sample.csv"
+LOCAL_INPUT_PATH = "data/students_100.csv"
 LOCAL_OUTPUT_PATH = "data/students_clean_parquet"
 
 

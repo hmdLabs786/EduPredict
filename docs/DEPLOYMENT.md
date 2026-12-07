@@ -110,7 +110,7 @@ pre-seeded demo credentials; create the first admin account with the
 Hadoop/HDFS/PySpark is an optional offline data-processing demonstration,
 not part of the live application or model-training data path. The Spark
 pipeline reads the sample CSV from HDFS and writes cleaned Parquet, but
-`ml/train_model.py` reads `data/students_sample.csv` and does not consume
+`ml/train_model.py` reads `data/students_100.csv` and does not consume
 that Parquet output. The live backend scores predictions using the saved
 pickle model and encoders; the deployed app does not run Spark or Hadoop.
 

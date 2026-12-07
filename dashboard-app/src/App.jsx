@@ -28,11 +28,16 @@ export default function App() {
     return "landing";
   });
   const [initialMode, setInitialMode] = React.useState("login");
+  const [flags, setFlags] = React.useState(null);
   const reduceMotion = useReducedMotion();
 
   React.useEffect(() => {
     setAuthenticated(Boolean(user));
   }, [user]);
+
+  React.useEffect(() => {
+    apiGet("/flags").then(setFlags).catch(() => {});
+  }, []);
 
   React.useEffect(() => {
     let active = true;

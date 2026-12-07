@@ -11,7 +11,7 @@ from sklearn.metrics import (
 )
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARQUET_PATH = os.path.join(BASE_DIR, "data", "students_clean_parquet")
-CSV_FALLBACK_PATH = os.path.join(BASE_DIR, "data", "students_sample.csv")
+CSV_FALLBACK_PATH = os.path.join(BASE_DIR, "data", "students_100.csv")
 MODEL_OUT_PATH = os.path.join(BASE_DIR, "backend", "dropout_model.pkl")
 ENCODERS_OUT_PATH = os.path.join(BASE_DIR, "backend", "label_encoders.pkl")
 METRICS_OUT_PATH = os.path.join(BASE_DIR, "backend", "model_metrics.json")
