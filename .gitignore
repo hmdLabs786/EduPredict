@@ -11,3 +11,5 @@ brag-output/
 
 .playwright-mcp/
 qa/
+
+.venv/
