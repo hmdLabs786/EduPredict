@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { apiGet, apiPost, setAuthenticated } from "@/lib/api";
 import { ThemeProvider } from "@/lib/theme";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { LandingPage } from "@/features/landing/LandingPage";
+import { LandingPage } from "@/features/auth/LandingPage";
 import { AuthScreen } from "@/features/auth/LoginScreen";
 import { DashboardApp } from "@/features/dashboard/DashboardApp";
 
