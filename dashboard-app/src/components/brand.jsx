@@ -13,22 +13,10 @@ export function LogoMark({ className }) {
       aria-hidden="true"
       className={cn("size-8 shrink-0", className)}
     >
-      <defs>
-        <linearGradient id="brand-indigo" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#6366F1" />
-          <stop offset="100%" stopColor="#06B6D4" />
-        </linearGradient>
-        <linearGradient id="brand-emerald" x1="16" y1="48" x2="52" y2="16" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#10B981" />
-          <stop offset="100%" stopColor="#6366F1" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="16" fill="#090D16" />
-      <path d="M32 10L52 21.5V42.5L32 54L12 42.5V21.5L32 10Z" stroke="url(#brand-indigo)" strokeWidth="2.5" fill="#0F172A" />
-      <path d="M32 10V32M32 32L52 21.5M32 32L12 21.5M32 32V54" stroke="#334155" strokeWidth="1.5" />
-      <path d="M21 38L28 31L35 35L44 23" stroke="url(#brand-emerald)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="44" cy="23" r="3.2" fill="#10B981" />
-      <circle cx="32" cy="10" r="2.6" fill="#6366F1" />
+      <rect width="64" height="64" rx="16" fill="#1E293B" />
+      <path d="M14 22C20 19 26 20 32 24C38 20 44 19 50 22V46C44 43 38 44 32 48C26 44 20 43 14 46V22Z" fill="#FFFFFF" fillOpacity="0.1" stroke="#F8F7F4" strokeWidth="2.4" strokeLinejoin="round" />
+      <path d="M32 24V48" stroke="#F8F7F4" strokeWidth="2" strokeLinecap="round" />
+      <path d="M32 10L34.4 15.6L40 18L34.4 20.4L32 26L29.6 20.4L24 18L29.6 15.6L32 10Z" fill="#D97706" />
     </svg>
   );
 }

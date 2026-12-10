@@ -12,20 +12,22 @@
 :root {
   --radius: 0.625rem;
 
-  --background: #090D16;
-  --foreground: #F8FAFC;
-  --card: #0F172A;
-  --card-foreground: #F8FAFC;
-  --popover: #0F172A;
-  --popover-foreground: #F8FAFC;
-  --primary: #6366F1;
+  --background: #F8F7F4;
+  --foreground: #1E293B;
+  --card: #FFFFFF;
+  --card-foreground: #1E293B;
+  --popover: #FFFFFF;
+  --popover-foreground: #1E293B;
+  --primary: #2563EB;
   --primary-foreground: #FFFFFF;
-  --secondary: #1E293B;
-  --secondary-foreground: #F8FAFC;
-  --muted: #1E293B;
-  --muted-foreground: #94A3B8;
-  --accent: oklch(0.27 0.008 110);
-  --accent-foreground: oklch(0.95 0.006 100);
+  --secondary: #F1EFEA;
+  --secondary-foreground: #1E293B;
+  --muted: #F1EFEA;
+  --muted-foreground: #64748B;
+  --accent: #D97706;
+  --accent-foreground: #FFFFFF;
+  --border: #E5E2DC;
+  --input: #E5E2DC;
   --destructive: oklch(0.69 0.17 25);
   --destructive-foreground: oklch(0.16 0.01 25);
   --border: oklch(0.275 0.006 110);

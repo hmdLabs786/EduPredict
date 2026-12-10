@@ -36,29 +36,29 @@ import { roleLabel } from "@/lib/format";
 
 export const ROLE_NAV = {
   admin: [
-    { id: "overview", label: "Overview", icon: LayoutDashboard },
-    { id: "students", label: "Student register", icon: Users },
-    { id: "feedback", label: "Feedback queue", icon: MessageSquare },
-    { id: "trend", label: "Risk trend", icon: LineChart },
-    { id: "messages", label: "Messages", icon: MessageSquare },
-    { id: "governance", label: "Governance", icon: Shield },
+    { id: "overview", label: "Home Dashboard", icon: LayoutDashboard },
+    { id: "students", label: "All Students", icon: Users },
+    { id: "feedback", label: "Help Requests", icon: MessageSquare },
+    { id: "trend", label: "Progress & Risk Trends", icon: LineChart },
+    { id: "messages", label: "Messages & Notes", icon: MessageSquare },
+    { id: "governance", label: "User Approvals & Logs", icon: Shield },
   ],
   teacher: [
-    { id: "roster", label: "Class roster", icon: ClipboardList },
-    { id: "predictors", label: "Predictors", icon: Sparkles },
-    { id: "messages", label: "Messages", icon: MessageSquare },
+    { id: "roster", label: "All Students", icon: ClipboardList },
+    { id: "predictors", label: "What-If Calculators", icon: Sparkles },
+    { id: "messages", label: "Messages & Notes", icon: MessageSquare },
   ],
   student: [
-    { id: "overview", label: "My standing", icon: GraduationCap },
+    { id: "overview", label: "Home Dashboard", icon: GraduationCap },
     { id: "goal", label: "Goals & badges", icon: Compass },
-    { id: "predictors", label: "Pathway tools", icon: LineChart },
-    { id: "messages", label: "Messages", icon: MessageSquare },
+    { id: "predictors", label: "What-If Calculators", icon: LineChart },
+    { id: "messages", label: "Messages & Notes", icon: MessageSquare },
   ],
   analyst: [
-    { id: "overview", label: "Overview", icon: LayoutDashboard },
+    { id: "overview", label: "Home Dashboard", icon: LayoutDashboard },
     { id: "model", label: "Model lab", icon: BookOpen },
     { id: "cohorts", label: "Cohorts", icon: Users },
-    { id: "trend", label: "Risk trend", icon: LineChart },
+    { id: "trend", label: "Progress & Risk Trends", icon: LineChart },
   ],
 };
 
