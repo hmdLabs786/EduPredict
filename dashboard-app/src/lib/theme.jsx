@@ -1,17 +1,17 @@
 import * as React from "react";
 
 const STORAGE_KEY = "ep-theme";
-const ThemeContext = React.createContext({ theme: "dark", toggleTheme: () => {} });
+const ThemeContext = React.createContext({ theme: "light", toggleTheme: () => {} });
 
 function readInitialTheme() {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "light";
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === "light" || stored === "dark") return stored;
   } catch {
     /* storage blocked — fall through to the default */
   }
-  return "dark";
+  return "light";
 }
 
 function applyThemeClass(theme) {

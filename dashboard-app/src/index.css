@@ -56,43 +56,43 @@
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
 }
 
-html.light {
-  --background: oklch(0.972 0.004 100);
-  --foreground: oklch(0.195 0.008 110);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.195 0.008 110);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.195 0.008 110);
-  --primary: #4F46E5;
+html.dark, .dark {
+  --background: #0B1120;
+  --foreground: #F8FAFC;
+  --card: #111827;
+  --card-foreground: #F8FAFC;
+  --popover: #111827;
+  --popover-foreground: #F8FAFC;
+  --primary: #3B82F6;
   --primary-foreground: #FFFFFF;
-  --secondary: oklch(0.94 0.005 100);
-  --secondary-foreground: oklch(0.22 0.008 110);
-  --muted: oklch(0.945 0.004 100);
-  --muted-foreground: oklch(0.47 0.008 100);
-  --accent: oklch(0.93 0.006 100);
-  --accent-foreground: oklch(0.2 0.008 110);
-  --destructive: oklch(0.55 0.19 27);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.89 0.004 100);
-  --input: oklch(0.87 0.005 100);
-  --ring: oklch(0.45 0.1 120);
+  --secondary: #1E293B;
+  --secondary-foreground: #F8FAFC;
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+  --accent: #F59E0B;
+  --accent-foreground: #0B1120;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #1F2937;
+  --input: #1F2937;
+  --ring: #3B82F6;
 
-  --risk: oklch(0.52 0.19 27);
-  --risk-soft: oklch(0.955 0.03 27);
-  --safe: oklch(0.46 0.1 165);
-  --safe-soft: oklch(0.955 0.025 165);
-  --warn: oklch(0.6 0.12 80);
+  --risk: #F87171;
+  --risk-soft: rgba(239, 68, 68, 0.14);
+  --safe: #34D399;
+  --safe-soft: rgba(16, 185, 129, 0.14);
+  --warn: #FBBF24;
 
-  --chart-1: oklch(0.42 0.1 122);
-  --chart-2: oklch(0.5 0.11 165);
-  --chart-3: oklch(0.52 0.19 27);
-  --chart-4: oklch(0.5 0.1 240);
-  --chart-5: oklch(0.62 0.12 80);
-  --chart-grid: oklch(0.9 0.004 100);
+  --chart-1: #3B82F6;
+  --chart-2: #10B981;
+  --chart-3: #F87171;
+  --chart-4: #818CF8;
+  --chart-5: #FBBF24;
+  --chart-grid: #1F2937;
 
-  --sidebar: oklch(0.995 0 0);
-  --sidebar-foreground: oklch(0.24 0.008 110);
-  --sidebar-border: oklch(0.9 0.004 100);
+  --sidebar: #0F172A;
+  --sidebar-foreground: #F8FAFC;
+  --sidebar-border: #1E293B;
 }
 
 @theme inline {
