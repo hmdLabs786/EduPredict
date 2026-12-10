@@ -4,12 +4,14 @@ import {
   CartesianGrid,
   Line,
   LineChart,
+  BarChart,
+  Bar,
   XAxis,
   YAxis,
 } from "recharts";
 import { toast } from "sonner";
 import { apiGet, apiPost } from "@/lib/api";
-import { getRiskTrend, listFeedback, resolveFeedback } from "@/lib/resources";
+import { getRiskTrend, listFeedback, listStudents, resolveFeedback } from "@/lib/resources";
 import { useAsync } from "@/lib/use-async";
 import { formatDateTime } from "@/lib/format";
 import { PageHeader, SectionHeader } from "@/components/page-header";

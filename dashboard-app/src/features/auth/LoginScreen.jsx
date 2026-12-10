@@ -564,43 +564,39 @@ function AuthCard({ icon: Icon, title, subtitle, children }) {
 function AuthLayout({ children, onBack }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
-      {/* Brand rail — hidden below lg so the form owns small screens. */}
-      <aside className="relative hidden overflow-hidden bg-sidebar lg:flex lg:flex-col lg:justify-between lg:p-12">
-        <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.55]" />
-        <div
-          className="pointer-events-none absolute -top-32 -left-24 size-[28rem] rounded-full opacity-[0.16] blur-[90px]"
-          style={{ background: "var(--primary)" }}
-        />
-
+      <aside
+        className="relative hidden flex-col justify-between p-10 text-white lg:flex"
+        style={{ background: "linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #2563EB 100%)" }}
+      >
         <div className="relative flex items-center gap-2.5">
           <LogoMark />
-          <span className="text-[1rem] font-semibold tracking-tight">
-            Edu<span className="text-primary">Predict</span>
+          <span className="text-[1rem] font-semibold tracking-tight text-white">
+            Edu<span className="text-amber-400">Predict</span>
           </span>
         </div>
 
         <div className="relative max-w-md">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/70 px-3 py-1 text-[0.6875rem] tracking-[0.12em] text-muted-foreground uppercase">
-            <span className="size-1.5 rounded-full bg-primary" />
-            Academic analytics portal
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[0.6875rem] tracking-[0.12em] text-blue-100 uppercase">
+            <span className="size-1.5 rounded-full bg-amber-400" />
+            Academic Intelligence Platform
           </div>
-          <h2 className="font-serif text-[2.75rem] leading-[1.05] tracking-tight text-balance">
-            Spot at-risk students before it's too late.
+          <h2 className="font-display text-[2.5rem] leading-[1.1] tracking-tight text-white text-balance">
+            Welcome to EduPredict Academic Intelligence
           </h2>
-          <p className="mt-4 text-[0.875rem] leading-relaxed text-muted-foreground">
-            Hadoop-scale processing meets dropout-risk models, pathway predictors, and live
-            cohort analytics — one workspace per role.
+          <p className="mt-4 text-[0.9rem] leading-relaxed text-blue-100/90">
+            Helping every student stay on track before exam day — with plain-English risk alerts,
+            what-if calculators, and role-specific workspaces.
           </p>
         </div>
 
         <ul className="relative space-y-2.5">
           {[
-            "Dropout risk scored from attendance, scores and LMS engagement",
-            "Field, university and CGPA-trend predictors for every student",
-            "Live alerts the moment a cohort crosses the line",
+            "Dropout risk scored from attendance, test scores, and LMS engagement",
+            "What-if calculators for GPA, subject stream, and college readiness",
+            "Clean 100-student school directory with instant search and CSV export",
           ].map((line) => (
-            <li key={line} className="flex items-start gap-2.5 text-[0.8125rem] text-muted-foreground">
-              <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-primary" />
+            <li key={line} className="flex items-start gap-2.5 text-[0.8125rem] text-blue-100">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-amber-400" />
               {line}
             </li>
           ))}

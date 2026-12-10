@@ -40,16 +40,16 @@
   --safe-soft: oklch(0.3 0.045 165);
   --warn: oklch(0.83 0.14 85);
 
-  --chart-1: oklch(0.905 0.166 118);
-  --chart-2: oklch(0.8 0.12 165);
-  --chart-3: oklch(0.71 0.17 25);
-  --chart-4: oklch(0.72 0.09 240);
-  --chart-5: oklch(0.83 0.14 85);
-  --chart-grid: oklch(0.3 0.006 110);
+  --chart-1: #2563EB;
+  --chart-2: #10B981;
+  --chart-3: #EF4444;
+  --chart-4: #6366F1;
+  --chart-5: #D97706;
+  --chart-grid: #E2E8F0;
 
-  --sidebar: oklch(0.135 0.004 110);
-  --sidebar-foreground: oklch(0.9 0.006 100);
-  --sidebar-border: oklch(0.255 0.006 110);
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0F172A;
+  --sidebar-border: #E5E2DC;
 
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
