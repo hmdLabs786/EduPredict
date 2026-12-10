@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AdminGovernance, AdminOverview, AdminRegister } from "@/features/dashboard/views/AdminView";
 import { TeacherPredictors, TeacherRoster } from "@/features/dashboard/views/TeacherView";
 import { SettingsPage } from "@/features/dashboard/views/SettingsPage";
+import { FeedbackSupportPage } from "@/features/dashboard/views/FeedbackSupportPage";
 import { StudentGoals, StudentOverview, StudentPredictors } from "@/features/dashboard/views/StudentView";
 import { AnalystCohorts, AnalystModel, AnalystOverview } from "@/features/dashboard/views/AnalystView";
 import { AdminFeedbackQueue, AnalyticsTrend, InAppMessages } from "@/features/dashboard/views/EngagementView";
@@ -26,9 +27,14 @@ export function DashboardApp({ user, onLogout }) {
   const liveAlert = useLiveAlerts(["admin", "teacher", "analyst"].includes(user.role));
 
   React.useEffect(() => {
-    const openSettings = () => setSettingsOpen(true);
+    const openSettings = () => setSection("settings");
+    const onOpenFeedback = () => setSection("support");
     window.addEventListener("ep:open-settings", openSettings);
-    return () => window.removeEventListener("ep:open-settings", openSettings);
+    window.addEventListener("ep:open-feedback", onOpenFeedback);
+    return () => {
+      window.removeEventListener("ep:open-settings", openSettings);
+      window.removeEventListener("ep:open-feedback", onOpenFeedback);
+    };
   }, []);
 
   React.useEffect(() => {
@@ -57,7 +63,6 @@ export function DashboardApp({ user, onLogout }) {
       </AppShell>
 
       <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
-      <FeedbackDock />
       <Toaster />
     </>
   );
@@ -65,6 +70,7 @@ export function DashboardApp({ user, onLogout }) {
 
 function SectionView({ role, section, user, onNavigate }) {
   if (section === "settings") return <SettingsPage user={user} />;
+  if (section === "support") return <FeedbackSupportPage user={user} />;
   if (role === "admin") {
     if (section === "students") return <AdminRegister />;
     if (section === "feedback") return <AdminFeedbackQueue />;

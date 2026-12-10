@@ -355,9 +355,14 @@ export function AdminRegister() {
                   <span className="text-[0.75rem] text-muted-foreground">
                     Showing {visible.length} of {formatNumber(rows.length)}
                   </span>
-                  <Button variant="outline" size="sm" onClick={() => setVisibleCount((n) => n + 25)}>
-                    Show more
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    <Button variant="outline" size="sm" onClick={() => setVisibleCount((n) => n + 25)}>
+                      Show more
+                    </Button>
+                    <Button variant="ghost" size="sm" onClick={() => setVisibleCount(rows.length)}>
+                      Show all ({formatNumber(rows.length)})
+                    </Button>
+                  </div>
                 </div>
               ) : null}
             </>
