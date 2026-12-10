@@ -125,8 +125,8 @@ def about():
     return jsonify(
         {
             "project": "EduPredict",
-            "author": "Muhammad Shees",
-            "copyright": "© 2026 Muhammad Shees — All Rights Reserved",
+            "author": "Built by Muhammad Habban Madani",
+            "copyright": "Built by Muhammad Habban Madani — © 2026 — All Rights Reserved",
         }
     ), 200
 

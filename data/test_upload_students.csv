@@ -1,0 +1,4 @@
+student_id,age,gender,attendance_rate,avg_test_score,assignments_submitted_pct,family_income_level,parental_education,study_hours_per_week,extracurricular,previous_semester_gpa,lms_login_frequency_per_week,dropout_risk
+STU1000,19,Male,82.5,68.0,85.0,Medium,Secondary,12.0,No,3.05,6,0
+STU1100,20,Female,91.0,88.5,92.0,High,Graduate,16.5,Yes,3.62,9,0
+STU1101,21,Male,54.0,45.0,50.0,Low,None,4.0,No,1.75,1,1

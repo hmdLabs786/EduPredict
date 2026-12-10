@@ -68,7 +68,7 @@ def get_students():
         filter_query = {"$and": conditions} if len(conditions) > 1 else conditions[0]
         students = db.list_students(filter_query=filter_query, limit=None)
     else:
-        students = db.list_students(limit=10)
+        students = db.list_students(limit=None)
     return jsonify({"students": students, "count": len(students)}), 200
 
 

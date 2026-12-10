@@ -6,6 +6,7 @@ import { LiveAlertBanner, useLiveAlerts } from "@/components/live-alert";
 import { Toaster } from "@/components/ui/sonner";
 import { AdminGovernance, AdminOverview, AdminRegister } from "@/features/dashboard/views/AdminView";
 import { TeacherPredictors, TeacherRoster } from "@/features/dashboard/views/TeacherView";
+import { SettingsPage } from "@/features/dashboard/views/SettingsPage";
 import { StudentGoals, StudentOverview, StudentPredictors } from "@/features/dashboard/views/StudentView";
 import { AnalystCohorts, AnalystModel, AnalystOverview } from "@/features/dashboard/views/AnalystView";
 import { AdminFeedbackQueue, AnalyticsTrend, InAppMessages } from "@/features/dashboard/views/EngagementView";
@@ -43,7 +44,7 @@ export function DashboardApp({ user, onLogout }) {
         section={section}
         onSectionChange={setSection}
         onLogout={onLogout}
-        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenSettings={() => setSection("settings")}
         alertSlot={
           showAlert ? (
             <LiveAlertBanner alert={liveAlert} onDismiss={() => setDismissedAlert(liveAlert)} />
@@ -63,6 +64,7 @@ export function DashboardApp({ user, onLogout }) {
 }
 
 function SectionView({ role, section, user, onNavigate }) {
+  if (section === "settings") return <SettingsPage user={user} />;
   if (role === "admin") {
     if (section === "students") return <AdminRegister />;
     if (section === "feedback") return <AdminFeedbackQueue />;

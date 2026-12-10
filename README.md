@@ -219,6 +219,6 @@ See `docs/SECURITY.md` for authentication, data-access, and secrets-handling not
 
 ## License
 
-Copyright © 2026 Muhammad Shees. All rights reserved. See [LICENSE](LICENSE)
+Built by Muhammad Habban Madani · © 2026. All rights reserved. See [LICENSE](LICENSE)
 for details — this is not an open-source project; copying, reuse, or
 submission of this work without written permission is prohibited.
