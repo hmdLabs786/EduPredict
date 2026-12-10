@@ -12,18 +12,18 @@
 :root {
   --radius: 0.625rem;
 
-  --background: oklch(0.152 0.004 110);
-  --foreground: oklch(0.945 0.006 100);
-  --card: oklch(0.185 0.005 110);
-  --card-foreground: oklch(0.945 0.006 100);
-  --popover: oklch(0.198 0.005 110);
-  --popover-foreground: oklch(0.945 0.006 100);
-  --primary: oklch(0.905 0.166 118);
-  --primary-foreground: oklch(0.175 0.02 120);
-  --secondary: oklch(0.245 0.006 110);
-  --secondary-foreground: oklch(0.93 0.006 100);
-  --muted: oklch(0.235 0.006 110);
-  --muted-foreground: oklch(0.66 0.01 100);
+  --background: #090D16;
+  --foreground: #F8FAFC;
+  --card: #0F172A;
+  --card-foreground: #F8FAFC;
+  --popover: #0F172A;
+  --popover-foreground: #F8FAFC;
+  --primary: #6366F1;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1E293B;
+  --secondary-foreground: #F8FAFC;
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
   --accent: oklch(0.27 0.008 110);
   --accent-foreground: oklch(0.95 0.006 100);
   --destructive: oklch(0.69 0.17 25);
@@ -61,8 +61,8 @@ html.light {
   --card-foreground: oklch(0.195 0.008 110);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.195 0.008 110);
-  --primary: oklch(0.28 0.07 122);
-  --primary-foreground: oklch(0.98 0.015 110);
+  --primary: #4F46E5;
+  --primary-foreground: #FFFFFF;
   --secondary: oklch(0.94 0.005 100);
   --secondary-foreground: oklch(0.22 0.008 110);
   --muted: oklch(0.945 0.004 100);
