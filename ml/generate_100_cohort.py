@@ -6,21 +6,48 @@ import random
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 N = 100
 
+MALE_FIRST_NAMES = [
+    "Ayaan", "Bilal", "Hamza", "Zain", "Usman", "Omar", "Saad", "Fawad",
+    "Hassan", "Rayyan", "Taha", "Daniyal", "Arham", "Salman", "Huzaifa",
+]
+FEMALE_FIRST_NAMES = [
+    "Zainab", "Ayesha", "Fatima", "Hira", "Sana", "Maha", "Amina", "Iqra",
+    "Maryam", "Noor", "Eman", "Khadija", "Laiba", "Maham", "Zoya",
+]
+LAST_NAMES = [
+    "Ahmed", "Khan", "Siddiqui", "Malik", "Raza", "Hussain", "Qureshi",
+    "Farooq", "Chaudhry", "Sheikh", "Butt", "Tariq", "Javed", "Nawaz",
+]
+FATHER_FIRST_NAMES = [
+    "Tariq", "Imran", "Kamran", "Shahid", "Asif", "Nadeem", "Khalid",
+    "Sajid", "Faisal", "Waqar", "Rizwan", "Arshad", "Zubair", "Naveed",
+]
+CLASSES = ["Grade 8", "Grade 9", "Grade 10"]
+
 
 def _clip(val, low, high):
     return max(low, min(high, val))
 
 
 def generate_cohort(n=N, seed=42):
-    """Generate a deterministic, clean 100-student cohort matching students_sample.csv."""
+    """Generate a deterministic, clean 100-student school cohort with directory + ML fields."""
     rng = random.Random(seed)
     rows = []
     risk_scores = []
 
     for i in range(n):
         student_id = f"STU{1000 + i}"
-        age = rng.randint(17, 25)
         gender = rng.choice(["Male", "Female"])
+        first = rng.choice(MALE_FIRST_NAMES if gender == "Male" else FEMALE_FIRST_NAMES)
+        last = rng.choice(LAST_NAMES)
+        father_first = rng.choice(FATHER_FIRST_NAMES)
+        full_name = f"{first} {last}"
+        father_name = f"{father_first} {last}"
+        email = f"{first.lower()}.{last.lower()}{1000 + i}@edupredict.edu"
+        phone = f"+92-30{rng.randint(0, 9)}-{rng.randint(1000000, 9999999)}"
+        age = rng.randint(13, 17)
+        class_name = rng.choice(CLASSES)
+
         attendance_rate = round(_clip(rng.gauss(78, 15), 20, 100), 2)
         avg_test_score = round(_clip(rng.gauss(65, 18), 0, 100), 2)
         assignments_submitted_pct = round(_clip(rng.gauss(75, 20), 0, 100), 2)
@@ -48,8 +75,13 @@ def generate_cohort(n=N, seed=42):
         risk_scores.append(risk_score)
         rows.append({
             "student_id": student_id,
+            "full_name": full_name,
+            "father_name": father_name,
+            "email": email,
+            "phone": phone,
             "age": age,
             "gender": gender,
+            "class_name": class_name,
             "attendance_rate": attendance_rate,
             "avg_test_score": avg_test_score,
             "assignments_submitted_pct": assignments_submitted_pct,

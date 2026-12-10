@@ -1,101 +1,101 @@
-student_id,age,gender,attendance_rate,avg_test_score,assignments_submitted_pct,family_income_level,parental_education,study_hours_per_week,extracurricular,previous_semester_gpa,lms_login_frequency_per_week,dropout_risk
-STU1000,18,Male,77.4,51.53,80.95,Medium,Secondary,11.79,No,2.95,5,0
-STU1001,25,Male,98.24,59.07,44.61,Medium,Secondary,8.22,No,4.0,6,0
-STU1002,21,Male,83.51,94.84,90.66,Medium,Secondary,12.93,Yes,3.45,5,0
-STU1003,18,Female,100,76.96,50.62,High,Graduate,9.57,Yes,2.36,4,0
-STU1004,20,Male,65.97,78.53,81.01,Medium,Graduate,7.43,No,2.48,3,0
-STU1005,20,Male,64.09,51.12,78.73,High,Graduate,10.84,No,3.3,10,0
-STU1006,22,Female,76.85,77.31,100,Low,Graduate,6.41,Yes,3.36,3,0
-STU1007,25,Female,89.24,64.64,53.85,Medium,Secondary,12.73,No,2.59,5,0
-STU1008,19,Male,82.11,46.8,93.07,High,Secondary,11.91,No,2.68,4,0
-STU1009,25,Female,55.69,66.91,56.89,Low,Secondary,18.0,No,2.63,10,0
-STU1010,25,Male,86.68,53.99,57.39,Low,Graduate,4.75,No,2.78,1,0
-STU1011,17,Male,78.05,98.37,57.3,High,Secondary,19.58,No,3.18,7,0
-STU1012,18,Male,89.79,79.76,60.07,High,Secondary,8.79,Yes,1.34,3,0
-STU1013,22,Female,90.36,80.93,62.07,Low,None,16.3,No,2.73,9,0
-STU1014,17,Male,81.46,66.87,63.37,Low,Secondary,15.26,No,2.32,0,0
-STU1015,24,Female,72.84,67.97,83.41,Medium,Secondary,2.09,No,2.87,6,0
-STU1016,23,Female,80.26,56.77,83.9,Low,Secondary,15.79,No,2.82,4,0
-STU1017,18,Male,50.41,52.05,54.62,Low,None,10.08,No,2.01,0,1
-STU1018,17,Male,46.42,100,71.66,Medium,Secondary,18.71,No,3.62,4,0
-STU1019,21,Male,69.47,88.23,69.86,Medium,Graduate,16.2,No,2.97,6,0
-STU1020,25,Male,81.36,59.55,100,Medium,Postgraduate,14.12,No,2.4,4,0
-STU1021,25,Female,88.82,76.16,69.61,Medium,Secondary,4.08,Yes,3.33,2,0
-STU1022,18,Male,25.87,81.78,82.8,Low,Secondary,9.95,No,3.81,0,0
-STU1023,25,Female,84.43,24.4,36.87,Medium,None,11.73,No,1.98,6,1
-STU1024,18,Male,77.58,54.55,72.27,Low,Graduate,13.37,No,1.99,4,0
-STU1025,23,Female,75.36,80.6,79.93,Low,Postgraduate,12.85,No,3.33,3,0
-STU1026,19,Male,88.05,44.49,81.24,Low,Graduate,12.09,No,3.7,0,0
-STU1027,18,Female,89.01,72.03,34.22,Medium,Graduate,16.51,No,4.0,10,0
-STU1028,23,Male,92.64,100,79.16,Medium,Graduate,4.96,Yes,3.27,8,0
-STU1029,24,Male,80.84,77.56,100,Low,Graduate,12.45,No,2.19,3,0
-STU1030,18,Female,67.37,82.29,58.49,Low,None,1.3,No,2.53,8,0
-STU1031,23,Female,77.57,62.9,57.8,Medium,Secondary,5.08,Yes,3.29,4,0
-STU1032,25,Male,74.24,70.17,65.81,Low,Graduate,6.16,No,2.39,7,0
-STU1033,21,Male,86.29,74.51,100,Medium,Graduate,12.98,No,3.52,6,0
-STU1034,20,Female,82.57,41.03,65.53,Medium,Secondary,14.85,No,3.86,3,0
-STU1035,22,Male,67.7,77.51,44.68,Medium,Secondary,10.35,Yes,2.77,0,0
-STU1036,18,Female,59.84,77.99,85.56,Medium,Secondary,17.25,No,3.93,5,0
-STU1037,23,Male,70.93,85.35,100,Medium,None,10.05,No,4.0,6,0
-STU1038,25,Female,100,53.29,50.78,Medium,Graduate,4.82,No,3.65,2,0
-STU1039,20,Female,79.84,67.17,50.84,Medium,Secondary,13.63,Yes,2.91,3,0
-STU1040,19,Male,80.71,92.51,73.03,Medium,Secondary,8.25,No,2.82,8,0
-STU1041,17,Female,66.82,22.4,81.89,Low,Secondary,17.38,No,1.64,4,0
-STU1042,20,Female,81.06,83.9,92.8,Medium,Secondary,10.82,Yes,2.19,5,0
-STU1043,23,Male,75.56,81.46,85.65,High,Secondary,9.72,No,3.31,1,0
-STU1044,21,Female,77.91,72.44,99.72,High,Secondary,10.76,No,2.83,0,0
-STU1045,20,Male,41.34,55.39,64.8,Medium,None,15.29,Yes,2.31,2,1
-STU1046,18,Male,85.0,63.11,92.07,Medium,Postgraduate,10.69,Yes,2.53,3,0
-STU1047,18,Female,58.38,79.37,53.11,Low,Postgraduate,10.94,No,1.88,2,1
-STU1048,22,Male,94.33,37.88,100,Medium,Graduate,17.83,No,1.4,6,0
-STU1049,25,Female,75.44,32.17,83.18,Medium,Secondary,10.33,Yes,4.0,0,0
-STU1050,23,Female,100,71.3,80.74,Medium,Secondary,13.14,No,2.41,2,0
-STU1051,18,Male,80.33,61.1,52.25,Medium,Graduate,6.47,No,1.86,6,0
-STU1052,20,Female,70.59,50.19,57.67,High,Graduate,8.49,Yes,1.94,5,0
-STU1053,22,Male,100,63.02,25.95,Medium,Secondary,9.71,No,1.96,5,0
-STU1054,18,Male,73.93,81.32,64.88,Low,None,17.43,Yes,2.1,11,0
-STU1055,18,Male,58.89,46.89,64.9,Medium,Secondary,21.28,No,3.2,6,0
-STU1056,18,Male,93.86,91.8,83.01,Low,Graduate,9.34,No,1.69,2,0
-STU1057,24,Female,63.51,99.88,28.26,Low,Graduate,3.66,No,1.77,5,0
-STU1058,18,Male,79.21,87.76,86.36,Medium,Secondary,14.27,Yes,2.45,7,0
-STU1059,20,Female,73.55,70.94,47.77,Medium,Postgraduate,4.41,No,3.05,9,0
-STU1060,18,Male,84.48,78.33,74.83,Low,None,3.51,No,2.01,0,0
-STU1061,18,Male,77.95,87.52,54.15,Medium,None,10.99,No,3.79,4,0
-STU1062,21,Male,78.77,53.87,53.54,Low,Postgraduate,9.36,No,3.43,0,0
-STU1063,22,Male,80.88,75.09,61.05,Medium,Secondary,18.63,No,2.1,2,0
-STU1064,22,Male,93.0,61.59,15.7,Medium,Secondary,8.64,No,2.89,7,0
-STU1065,17,Male,57.0,63.98,85.54,Low,Graduate,8.8,No,2.62,6,0
-STU1066,21,Male,71.72,62.43,100,Medium,None,9.46,No,1.33,5,0
-STU1067,24,Female,77.33,65.9,100,Medium,Postgraduate,0,No,2.51,4,0
-STU1068,23,Female,94.36,56.4,81.99,Low,Graduate,6.32,No,2.15,5,0
-STU1069,25,Female,74.69,49.76,79.88,Low,Graduate,6.72,No,2.35,9,0
-STU1070,23,Female,100,62.68,68.37,High,None,7.66,No,2.42,6,0
-STU1071,24,Male,72.31,61.81,54.76,Medium,Secondary,0,Yes,3.0,3,0
-STU1072,22,Female,98.19,57.82,92.59,Medium,Graduate,6.24,Yes,2.34,2,0
-STU1073,18,Male,84.46,39.02,85.67,High,None,11.19,Yes,1.96,7,1
-STU1074,19,Male,87.33,87.0,52.57,Medium,Graduate,15.1,Yes,2.03,2,0
-STU1075,24,Female,50.17,60.36,64.46,Medium,Secondary,3.92,No,2.0,4,1
-STU1076,20,Female,82.31,58.19,61.14,Low,Graduate,13.2,Yes,2.99,2,1
-STU1077,17,Female,79.53,84.33,37.52,Medium,Secondary,11.13,Yes,2.07,4,1
-STU1078,19,Male,95.76,50.2,67.2,Medium,Graduate,15.03,Yes,2.23,9,0
-STU1079,25,Female,85.13,25.92,66.48,High,Secondary,12.59,No,1.78,4,0
-STU1080,18,Female,86.04,62.71,100,Medium,Postgraduate,7.93,No,2.86,2,0
-STU1081,25,Male,75.57,39.17,83.38,Medium,Graduate,15.22,Yes,0.89,5,0
-STU1082,25,Female,87.14,58.54,100,High,Secondary,13.6,No,3.84,10,0
-STU1083,18,Male,94.46,72.38,67.97,Medium,Graduate,9.48,No,0.67,4,0
-STU1084,23,Male,88.41,43.47,90.03,Medium,Secondary,8.49,No,2.67,7,0
-STU1085,22,Male,76.28,55.63,82.75,Low,Graduate,2.92,No,2.93,4,0
-STU1086,22,Male,100,62.78,85.45,Medium,Graduate,19.04,No,2.75,10,0
-STU1087,21,Male,58.4,87.37,73.05,Medium,None,11.78,Yes,2.28,5,0
-STU1088,17,Male,77.25,74.33,66.36,Low,Secondary,11.17,Yes,1.87,3,0
-STU1089,25,Female,98.4,20.19,88.44,Low,Secondary,3.8,No,3.31,5,0
-STU1090,18,Female,73.7,60.83,70.57,Medium,Secondary,16.99,No,1.74,4,0
-STU1091,18,Male,73.78,30.91,92.81,Medium,Graduate,3.5,Yes,3.37,4,1
-STU1092,19,Female,100,78.91,82.51,Medium,Graduate,11.25,No,1.72,3,0
-STU1093,22,Female,84.72,84.44,51.44,High,Graduate,6.09,Yes,3.44,3,0
-STU1094,18,Female,86.1,50.77,77.07,High,Graduate,3.49,No,3.06,1,0
-STU1095,21,Male,75.3,76.87,100,Low,Secondary,20.09,No,2.66,3,0
-STU1096,17,Male,77.74,52.47,59.01,Medium,Graduate,12.2,No,2.29,4,0
-STU1097,17,Male,80.85,61.33,100,Medium,Secondary,8.78,Yes,3.93,2,0
-STU1098,24,Female,92.44,70.08,72.98,Low,Secondary,9.64,Yes,2.58,7,0
-STU1099,19,Male,79.21,44.51,96.32,Medium,Graduate,10.67,No,2.31,5,0
+student_id,full_name,father_name,email,phone,age,gender,class_name,attendance_rate,avg_test_score,assignments_submitted_pct,family_income_level,parental_education,study_hours_per_week,extracurricular,previous_semester_gpa,lms_login_frequency_per_week,dropout_risk
+STU1000,Ayaan Tariq,Asif Tariq,ayaan.tariq1000@edupredict.edu,+92-303-4744854,14,Male,Grade 10,97.71,82.76,49.35,Low,None,8.12,Yes,1.78,2,0
+STU1001,Hira Farooq,Waqar Farooq,hira.farooq1001@edupredict.edu,+92-304-1109031,14,Female,Grade 10,55.21,52.16,82.54,Low,Graduate,13.91,Yes,3.07,3,0
+STU1002,Daniyal Farooq,Faisal Farooq,daniyal.farooq1002@edupredict.edu,+92-301-7350753,13,Male,Grade 10,72.34,89.41,89.25,Low,None,6.88,No,2.94,0,0
+STU1003,Sana Farooq,Rizwan Farooq,sana.farooq1003@edupredict.edu,+92-305-3728882,15,Female,Grade 9,54.25,68.57,90.26,High,Graduate,7.63,No,2.29,6,0
+STU1004,Taha Hussain,Naveed Hussain,taha.hussain1004@edupredict.edu,+92-300-4842788,13,Male,Grade 9,73.49,68.88,97.12,Medium,Secondary,6.64,No,3.46,2,0
+STU1005,Khadija Sheikh,Khalid Sheikh,khadija.sheikh1005@edupredict.edu,+92-309-7700828,15,Female,Grade 8,84.43,74.82,74.82,Medium,Graduate,11.85,Yes,2.25,3,0
+STU1006,Amina Sheikh,Sajid Sheikh,amina.sheikh1006@edupredict.edu,+92-308-5218028,17,Female,Grade 8,74.86,56.96,99.98,Medium,Secondary,4.48,Yes,2.64,5,0
+STU1007,Hassan Khan,Naveed Khan,hassan.khan1007@edupredict.edu,+92-304-9517169,17,Male,Grade 8,54.44,82.5,100,Medium,Graduate,9.83,Yes,2.59,11,0
+STU1008,Hira Ahmed,Shahid Ahmed,hira.ahmed1008@edupredict.edu,+92-309-2321324,13,Female,Grade 10,72.34,65.6,77.27,Low,Secondary,1.5,No,2.45,11,0
+STU1009,Daniyal Raza,Khalid Raza,daniyal.raza1009@edupredict.edu,+92-305-8350099,17,Male,Grade 9,82.81,74.31,84.83,Low,Graduate,10.44,Yes,3.16,3,0
+STU1010,Salman Hussain,Imran Hussain,salman.hussain1010@edupredict.edu,+92-308-4993055,15,Male,Grade 10,59.41,67.05,68.1,Medium,Secondary,0,No,2.3,5,0
+STU1011,Iqra Nawaz,Arshad Nawaz,iqra.nawaz1011@edupredict.edu,+92-300-2651177,13,Female,Grade 9,66.2,60.59,39.42,Low,Secondary,7.32,Yes,2.5,0,0
+STU1012,Fawad Javed,Naveed Javed,fawad.javed1012@edupredict.edu,+92-308-2642635,13,Male,Grade 10,100,64.85,100,High,Secondary,7.79,No,2.78,7,0
+STU1013,Sana Javed,Zubair Javed,sana.javed1013@edupredict.edu,+92-307-5785687,16,Female,Grade 10,83.27,100,57.61,Medium,Graduate,12.36,No,3.15,1,0
+STU1014,Zainab Ahmed,Waqar Ahmed,zainab.ahmed1014@edupredict.edu,+92-307-9436429,17,Female,Grade 8,94.73,72.5,79.48,Low,Graduate,8.49,No,3.57,3,0
+STU1015,Saad Butt,Waqar Butt,saad.butt1015@edupredict.edu,+92-309-9770838,15,Male,Grade 9,75.97,73.1,100,Low,Secondary,8.0,Yes,2.0,5,0
+STU1016,Noor Sheikh,Imran Sheikh,noor.sheikh1016@edupredict.edu,+92-301-4576135,17,Female,Grade 9,87.36,77.33,88.59,Low,Secondary,11.57,No,1.86,13,0
+STU1017,Zoya Butt,Imran Butt,zoya.butt1017@edupredict.edu,+92-302-5437001,13,Female,Grade 8,60.77,64.5,63.39,Low,Secondary,5.8,No,3.62,2,0
+STU1018,Bilal Butt,Khalid Butt,bilal.butt1018@edupredict.edu,+92-304-1739653,13,Male,Grade 9,80.83,39.6,72.53,Medium,Secondary,18.2,Yes,4.0,7,0
+STU1019,Noor Chaudhry,Kamran Chaudhry,noor.chaudhry1019@edupredict.edu,+92-306-3138181,13,Female,Grade 9,67.31,37.38,100,High,None,5.26,No,3.54,2,0
+STU1020,Noor Tariq,Kamran Tariq,noor.tariq1020@edupredict.edu,+92-303-3726327,14,Female,Grade 9,100,69.56,52.18,High,Graduate,20.05,No,2.45,10,0
+STU1021,Hira Malik,Naveed Malik,hira.malik1021@edupredict.edu,+92-307-6866294,15,Female,Grade 8,97.11,69.48,100,Medium,Secondary,17.81,Yes,3.18,0,0
+STU1022,Zainab Khan,Asif Khan,zainab.khan1022@edupredict.edu,+92-302-5453786,13,Female,Grade 8,66.65,55.55,79.86,High,None,4.79,No,2.69,5,0
+STU1023,Omar Qureshi,Imran Qureshi,omar.qureshi1023@edupredict.edu,+92-305-6266630,13,Male,Grade 10,85.11,82.33,61.02,Medium,Secondary,7.93,Yes,1.64,3,0
+STU1024,Rayyan Sheikh,Asif Sheikh,rayyan.sheikh1024@edupredict.edu,+92-306-1006810,15,Male,Grade 9,84.52,95.61,61.18,Medium,Graduate,7.26,No,3.15,0,0
+STU1025,Maryam Butt,Rizwan Butt,maryam.butt1025@edupredict.edu,+92-309-6623525,13,Female,Grade 8,56.09,59.01,62.38,Low,None,10.18,No,3.51,7,0
+STU1026,Daniyal Tariq,Khalid Tariq,daniyal.tariq1026@edupredict.edu,+92-307-7705062,14,Male,Grade 8,77.12,63.42,75.21,Low,Secondary,1.43,Yes,3.53,4,0
+STU1027,Fawad Siddiqui,Zubair Siddiqui,fawad.siddiqui1027@edupredict.edu,+92-307-9910914,17,Male,Grade 10,81.52,52.61,100,Medium,Graduate,14.11,No,2.07,3,0
+STU1028,Iqra Raza,Zubair Raza,iqra.raza1028@edupredict.edu,+92-303-5652512,17,Female,Grade 9,69.59,54.69,89.5,Low,Secondary,11.92,No,2.97,6,0
+STU1029,Saad Qureshi,Nadeem Qureshi,saad.qureshi1029@edupredict.edu,+92-308-8816912,16,Male,Grade 8,55.96,70.03,95.12,High,Graduate,6.69,No,1.11,4,0
+STU1030,Sana Javed,Khalid Javed,sana.javed1030@edupredict.edu,+92-306-4700025,16,Female,Grade 8,75.52,85.54,52.23,Medium,Graduate,14.78,No,4.0,0,0
+STU1031,Bilal Butt,Khalid Butt,bilal.butt1031@edupredict.edu,+92-302-8746014,14,Male,Grade 8,71.05,63.98,92.77,Medium,Secondary,12.94,No,2.16,0,0
+STU1032,Zainab Tariq,Faisal Tariq,zainab.tariq1032@edupredict.edu,+92-300-6871360,14,Female,Grade 10,100,83.89,79.86,Low,Graduate,10.31,No,2.67,8,0
+STU1033,Khadija Raza,Zubair Raza,khadija.raza1033@edupredict.edu,+92-305-3815034,17,Female,Grade 10,100,92.91,67.81,Medium,Secondary,7.54,No,3.58,0,0
+STU1034,Amina Tariq,Shahid Tariq,amina.tariq1034@edupredict.edu,+92-301-5074336,13,Female,Grade 10,82.12,30.27,66.8,High,Graduate,8.5,Yes,1.91,6,0
+STU1035,Maham Farooq,Imran Farooq,maham.farooq1035@edupredict.edu,+92-306-7076506,16,Female,Grade 10,77.49,71.41,85.21,Medium,Graduate,1.62,No,1.4,0,0
+STU1036,Maha Nawaz,Shahid Nawaz,maha.nawaz1036@edupredict.edu,+92-301-5679639,16,Female,Grade 8,78.06,41.62,66.09,Medium,Secondary,6.06,No,2.22,6,0
+STU1037,Maryam Ahmed,Faisal Ahmed,maryam.ahmed1037@edupredict.edu,+92-303-2436347,14,Female,Grade 10,97.85,45.94,89.12,Low,Secondary,8.71,Yes,1.75,4,0
+STU1038,Usman Butt,Waqar Butt,usman.butt1038@edupredict.edu,+92-305-8939993,17,Male,Grade 10,49.88,100,57.3,Medium,Secondary,8.55,Yes,2.47,2,0
+STU1039,Zain Malik,Arshad Malik,zain.malik1039@edupredict.edu,+92-307-5638893,17,Male,Grade 10,41.21,23.54,42.93,High,Secondary,7.28,No,3.12,5,1
+STU1040,Hassan Raza,Arshad Raza,hassan.raza1040@edupredict.edu,+92-302-9235577,13,Male,Grade 8,62.91,55.91,63.11,Low,Postgraduate,11.17,No,2.95,2,1
+STU1041,Hamza Siddiqui,Zubair Siddiqui,hamza.siddiqui1041@edupredict.edu,+92-309-6097514,13,Male,Grade 8,87.49,87.52,98.04,Medium,Graduate,10.93,No,3.56,0,0
+STU1042,Sana Sheikh,Waqar Sheikh,sana.sheikh1042@edupredict.edu,+92-300-2664863,14,Female,Grade 10,83.34,90.67,81.81,Low,None,12.58,No,2.05,3,0
+STU1043,Ayesha Butt,Shahid Butt,ayesha.butt1043@edupredict.edu,+92-304-4318855,16,Female,Grade 8,100,40.01,67.02,High,Graduate,12.71,Yes,2.81,4,0
+STU1044,Iqra Khan,Sajid Khan,iqra.khan1044@edupredict.edu,+92-304-7752972,15,Female,Grade 10,62.41,60.2,40.74,Medium,Graduate,3.94,Yes,2.76,9,1
+STU1045,Arham Butt,Naveed Butt,arham.butt1045@edupredict.edu,+92-304-1674975,14,Male,Grade 9,62.67,45.69,72.43,Low,Postgraduate,1.56,No,3.18,1,0
+STU1046,Eman Khan,Naveed Khan,eman.khan1046@edupredict.edu,+92-302-6533187,16,Female,Grade 10,55.9,65.76,47.59,Low,None,14.95,Yes,3.63,8,1
+STU1047,Taha Nawaz,Faisal Nawaz,taha.nawaz1047@edupredict.edu,+92-307-7933143,13,Male,Grade 8,56.98,40.04,71.77,Medium,Secondary,13.74,Yes,2.8,3,1
+STU1048,Ayesha Ahmed,Rizwan Ahmed,ayesha.ahmed1048@edupredict.edu,+92-309-5014745,14,Female,Grade 9,59.95,57.83,100,High,Secondary,18.62,Yes,3.06,1,0
+STU1049,Amina Nawaz,Sajid Nawaz,amina.nawaz1049@edupredict.edu,+92-307-5089126,16,Female,Grade 10,60.5,72.2,85.26,Medium,Graduate,11.24,No,2.83,6,0
+STU1050,Maham Ahmed,Asif Ahmed,maham.ahmed1050@edupredict.edu,+92-304-9214801,14,Female,Grade 9,64.6,61.02,51.28,Medium,Secondary,7.99,Yes,2.26,1,0
+STU1051,Omar Tariq,Sajid Tariq,omar.tariq1051@edupredict.edu,+92-306-7477326,14,Male,Grade 9,100,74.12,72.72,High,Secondary,17.8,Yes,3.51,5,0
+STU1052,Saad Nawaz,Rizwan Nawaz,saad.nawaz1052@edupredict.edu,+92-302-2255409,16,Male,Grade 9,65.83,88.48,52.0,High,Graduate,2.1,Yes,2.08,9,0
+STU1053,Rayyan Khan,Shahid Khan,rayyan.khan1053@edupredict.edu,+92-304-4816586,13,Male,Grade 9,47.62,95.15,70.41,Medium,None,12.12,Yes,3.18,4,0
+STU1054,Maha Qureshi,Kamran Qureshi,maha.qureshi1054@edupredict.edu,+92-303-9911492,16,Female,Grade 10,74.07,54.68,87.44,Medium,Graduate,16.11,No,2.1,3,0
+STU1055,Huzaifa Javed,Sajid Javed,huzaifa.javed1055@edupredict.edu,+92-304-3650391,13,Male,Grade 9,65.32,100,55.0,Low,Postgraduate,7.98,Yes,1.78,10,0
+STU1056,Zain Qureshi,Waqar Qureshi,zain.qureshi1056@edupredict.edu,+92-305-5963914,15,Male,Grade 8,99.77,61.36,71.04,Medium,Graduate,16.38,Yes,1.86,2,0
+STU1057,Rayyan Javed,Nadeem Javed,rayyan.javed1057@edupredict.edu,+92-303-4189885,17,Male,Grade 9,71.02,52.39,46.28,Medium,Graduate,2.51,No,1.35,3,1
+STU1058,Khadija Siddiqui,Imran Siddiqui,khadija.siddiqui1058@edupredict.edu,+92-304-6481437,16,Female,Grade 8,86.02,95.13,88.62,Medium,Secondary,6.66,Yes,4.0,1,0
+STU1059,Laiba Khan,Sajid Khan,laiba.khan1059@edupredict.edu,+92-301-3361510,14,Female,Grade 10,75.45,56.88,19.81,High,Graduate,4.12,Yes,3.66,1,0
+STU1060,Noor Qureshi,Naveed Qureshi,noor.qureshi1060@edupredict.edu,+92-305-2817745,14,Female,Grade 9,100,70.85,33.83,Low,None,5.82,No,3.17,3,0
+STU1061,Usman Farooq,Imran Farooq,usman.farooq1061@edupredict.edu,+92-301-4939290,17,Male,Grade 8,82.48,51.74,87.4,High,Graduate,3.56,No,2.33,8,0
+STU1062,Noor Qureshi,Asif Qureshi,noor.qureshi1062@edupredict.edu,+92-300-7216461,14,Female,Grade 9,67.65,69.5,38.4,Medium,Postgraduate,20.69,No,3.2,5,1
+STU1063,Ayesha Butt,Shahid Butt,ayesha.butt1063@edupredict.edu,+92-309-1358318,13,Female,Grade 9,70.74,65.38,85.37,Medium,None,10.32,Yes,2.06,6,0
+STU1064,Arham Sheikh,Tariq Sheikh,arham.sheikh1064@edupredict.edu,+92-304-3427461,14,Male,Grade 10,77.96,76.15,72.58,Low,Graduate,9.03,Yes,2.38,6,0
+STU1065,Daniyal Khan,Sajid Khan,daniyal.khan1065@edupredict.edu,+92-307-7074006,17,Male,Grade 10,85.98,81.5,89.98,High,None,12.08,No,1.03,0,0
+STU1066,Fawad Nawaz,Khalid Nawaz,fawad.nawaz1066@edupredict.edu,+92-306-2811298,16,Male,Grade 10,82.94,61.22,98.93,Low,Secondary,13.33,No,1.92,4,0
+STU1067,Maryam Sheikh,Khalid Sheikh,maryam.sheikh1067@edupredict.edu,+92-301-2919549,17,Female,Grade 10,77.38,77.67,59.13,High,Secondary,12.36,No,1.89,4,0
+STU1068,Maha Siddiqui,Rizwan Siddiqui,maha.siddiqui1068@edupredict.edu,+92-307-2126310,13,Female,Grade 8,83.63,69.48,72.43,Medium,Graduate,0.88,No,2.4,6,0
+STU1069,Maham Tariq,Tariq Tariq,maham.tariq1069@edupredict.edu,+92-304-6242022,15,Female,Grade 8,95.66,54.01,68.49,Medium,Secondary,17.51,Yes,3.57,5,0
+STU1070,Maham Chaudhry,Zubair Chaudhry,maham.chaudhry1070@edupredict.edu,+92-309-1440466,17,Female,Grade 10,83.67,52.53,88.19,Low,Secondary,17.06,Yes,3.31,2,0
+STU1071,Bilal Tariq,Faisal Tariq,bilal.tariq1071@edupredict.edu,+92-303-7311494,16,Male,Grade 9,82.84,55.65,91.18,Medium,Graduate,8.08,Yes,2.46,7,0
+STU1072,Usman Farooq,Rizwan Farooq,usman.farooq1072@edupredict.edu,+92-306-9148051,17,Male,Grade 9,69.03,71.44,56.65,Low,Graduate,9.64,No,1.92,4,0
+STU1073,Ayaan Malik,Asif Malik,ayaan.malik1073@edupredict.edu,+92-303-3302417,15,Male,Grade 9,100,63.94,77.2,Medium,Secondary,4.31,No,3.45,7,0
+STU1074,Saad Nawaz,Arshad Nawaz,saad.nawaz1074@edupredict.edu,+92-300-8318550,13,Male,Grade 9,100,47.97,51.8,Medium,Secondary,7.01,Yes,3.3,5,0
+STU1075,Ayesha Qureshi,Naveed Qureshi,ayesha.qureshi1075@edupredict.edu,+92-301-5082173,16,Female,Grade 10,58.26,59.09,79.74,High,Graduate,11.54,Yes,3.97,2,0
+STU1076,Huzaifa Javed,Nadeem Javed,huzaifa.javed1076@edupredict.edu,+92-305-3477824,14,Male,Grade 8,84.02,74.49,47.96,Medium,Secondary,4.93,No,1.26,5,0
+STU1077,Maham Butt,Nadeem Butt,maham.butt1077@edupredict.edu,+92-302-8377995,13,Female,Grade 9,61.66,50.71,81.03,Low,None,5.69,No,2.57,10,0
+STU1078,Taha Nawaz,Naveed Nawaz,taha.nawaz1078@edupredict.edu,+92-301-9507186,16,Male,Grade 9,45.39,43.38,74.6,High,Graduate,8.56,Yes,1.85,2,1
+STU1079,Khadija Khan,Faisal Khan,khadija.khan1079@edupredict.edu,+92-302-1656695,14,Female,Grade 10,73.69,47.1,83.2,Medium,Secondary,7.16,No,3.07,2,0
+STU1080,Ayesha Hussain,Imran Hussain,ayesha.hussain1080@edupredict.edu,+92-308-7485471,15,Female,Grade 9,74.4,39.04,100,Low,Graduate,4.36,Yes,1.37,11,0
+STU1081,Usman Chaudhry,Khalid Chaudhry,usman.chaudhry1081@edupredict.edu,+92-305-3144023,17,Male,Grade 8,63.81,53.52,58.33,Medium,Secondary,11.47,No,3.1,2,0
+STU1082,Hamza Khan,Asif Khan,hamza.khan1082@edupredict.edu,+92-301-9517619,17,Male,Grade 10,81.1,61.67,57.32,Low,Secondary,17.29,Yes,3.27,0,0
+STU1083,Zainab Qureshi,Nadeem Qureshi,zainab.qureshi1083@edupredict.edu,+92-303-8452417,17,Female,Grade 9,69.59,65.47,40.0,Low,Secondary,18.55,No,2.3,6,1
+STU1084,Iqra Javed,Asif Javed,iqra.javed1084@edupredict.edu,+92-306-9437374,17,Female,Grade 9,100,58.02,78.46,Low,Graduate,7.41,No,2.25,4,0
+STU1085,Ayesha Javed,Kamran Javed,ayesha.javed1085@edupredict.edu,+92-304-8538325,17,Female,Grade 8,53.88,68.85,67.34,High,Graduate,18.64,No,1.38,2,0
+STU1086,Ayesha Hussain,Shahid Hussain,ayesha.hussain1086@edupredict.edu,+92-300-6346644,13,Female,Grade 10,62.39,39.22,85.67,High,Graduate,13.13,Yes,2.36,1,0
+STU1087,Hira Nawaz,Kamran Nawaz,hira.nawaz1087@edupredict.edu,+92-308-9854536,16,Female,Grade 8,78.2,67.17,60.47,Low,Secondary,5.51,Yes,1.74,6,0
+STU1088,Taha Chaudhry,Waqar Chaudhry,taha.chaudhry1088@edupredict.edu,+92-303-3408819,15,Male,Grade 9,91.99,65.17,63.37,Medium,Secondary,8.62,Yes,3.56,3,0
+STU1089,Saad Nawaz,Sajid Nawaz,saad.nawaz1089@edupredict.edu,+92-300-7490791,15,Male,Grade 9,60.61,64.71,56.2,Low,Secondary,8.71,No,2.29,5,0
+STU1090,Maryam Hussain,Naveed Hussain,maryam.hussain1090@edupredict.edu,+92-302-8795078,16,Female,Grade 10,81.33,73.82,64.85,Low,Secondary,0,No,3.12,3,0
+STU1091,Sana Ahmed,Zubair Ahmed,sana.ahmed1091@edupredict.edu,+92-303-5800144,15,Female,Grade 8,92.05,75.75,61.59,Low,Secondary,16.34,No,1.76,0,0
+STU1092,Khadija Farooq,Nadeem Farooq,khadija.farooq1092@edupredict.edu,+92-308-5474830,13,Female,Grade 10,63.84,73.73,87.61,Low,None,9.9,Yes,2.35,8,0
+STU1093,Maha Farooq,Tariq Farooq,maha.farooq1093@edupredict.edu,+92-305-8297090,15,Female,Grade 10,69.13,100,68.91,Low,Graduate,4.13,No,3.69,6,0
+STU1094,Zainab Siddiqui,Imran Siddiqui,zainab.siddiqui1094@edupredict.edu,+92-303-7145971,15,Female,Grade 9,81.66,63.56,87.47,Medium,Secondary,14.49,Yes,3.1,7,0
+STU1095,Ayaan Tariq,Kamran Tariq,ayaan.tariq1095@edupredict.edu,+92-307-9686324,16,Male,Grade 10,89.15,87.96,98.29,Medium,Secondary,4.13,No,1.8,5,0
+STU1096,Fawad Siddiqui,Arshad Siddiqui,fawad.siddiqui1096@edupredict.edu,+92-307-2472884,15,Male,Grade 10,74.84,70.4,34.33,High,Graduate,7.24,No,1.68,0,0
+STU1097,Arham Siddiqui,Shahid Siddiqui,arham.siddiqui1097@edupredict.edu,+92-307-1440972,15,Male,Grade 10,77.58,46.84,65.15,High,None,11.38,Yes,2.4,4,0
+STU1098,Laiba Qureshi,Naveed Qureshi,laiba.qureshi1098@edupredict.edu,+92-309-2237331,14,Female,Grade 9,67.73,49.65,67.18,High,Graduate,5.84,No,3.46,12,0
+STU1099,Salman Khan,Faisal Khan,salman.khan1099@edupredict.edu,+92-302-6102363,14,Male,Grade 8,91.55,52.53,100,Low,Postgraduate,17.64,Yes,1.65,2,0

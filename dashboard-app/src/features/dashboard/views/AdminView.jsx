@@ -248,41 +248,131 @@ function Header() {
 
 export function AdminRegister() {
   const [search, setSearch] = React.useState("");
-  const [debounced, setDebounced] = React.useState("");
-  const [visibleCount, setVisibleCount] = React.useState(25);
+  const [sortBy, setSortBy] = React.useState("recent");
+  const [classFilter, setClassFilter] = React.useState("all");
+  const [ageFilter, setAgeFilter] = React.useState("all");
+  const [riskFilter, setRiskFilter] = React.useState("all");
+  const [pageSize, setPageSize] = React.useState(15);
+  const [page, setPage] = React.useState(1);
+
+  const students = useAsync(() => listStudents(""), []);
+  const allRows = students.data || [];
+
+  const filteredRows = React.useMemo(() => {
+    const q = search.trim().toLowerCase();
+    let result = allRows.filter((s) => {
+      if (classFilter !== "all" && s.class_name !== classFilter) return false;
+      if (ageFilter !== "all" && String(s.age) !== ageFilter) return false;
+      if (riskFilter === "high" && s.dropout_risk !== 1) return false;
+      if (riskFilter === "low" && s.dropout_risk !== 0) return false;
+      if (!q) return true;
+      return (
+        (s.student_id || "").toLowerCase().includes(q) ||
+        (s.full_name || "").toLowerCase().includes(q) ||
+        (s.father_name || "").toLowerCase().includes(q) ||
+        (s.email || "").toLowerCase().includes(q) ||
+        (s.phone || "").toLowerCase().includes(q)
+      );
+    });
+
+    if (sortBy === "gpa_desc") {
+      result = [...result].sort((a, b) => (b.previous_semester_gpa ?? 0) - (a.previous_semester_gpa ?? 0));
+    } else if (sortBy === "gpa_asc") {
+      result = [...result].sort((a, b) => (a.previous_semester_gpa ?? 0) - (b.previous_semester_gpa ?? 0));
+    } else if (sortBy === "att_asc") {
+      result = [...result].sort((a, b) => (a.attendance_rate ?? 0) - (b.attendance_rate ?? 0));
+    }
+    return result;
+  }, [allRows, search, sortBy, classFilter, ageFilter, riskFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const startIdx = (safePage - 1) * pageSize;
+  const visible = filteredRows.slice(startIdx, startIdx + pageSize);
 
   React.useEffect(() => {
-    const timer = window.setTimeout(() => setDebounced(search.trim()), 300);
-    return () => window.clearTimeout(timer);
-  }, [search]);
-
-  const students = useAsync(() => listStudents(debounced), [debounced]);
-
-  const rows = students.data || [];
-  const visible = rows.slice(0, visibleCount);
+    setPage(1);
+  }, [search, sortBy, classFilter, ageFilter, riskFilter, pageSize]);
 
   return (
     <div className="space-y-5">
       <PageHeader
         eyebrow="Administration"
         title="Student register"
-        description="Search, export or ingest the records that feed every model in the platform."
-        actions={<ExportButton data={rows} filename="students.csv" />}
+        description="Search, filter, export, or ingest the 100-student school directory."
+        actions={<ExportButton data={filteredRows} filename="students.csv" />}
       />
 
       <CsvUpload onUploaded={students.refresh} />
 
       <Card className="overflow-hidden">
-        <CardHeader className="gap-3 pb-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2">
-            <SectionHeader title="Records" />
-            {students.data ? (
-              <Badge variant="outline" className="font-mono tnum">
-                {formatNumber(rows.length)}
-              </Badge>
-            ) : null}
+        <CardHeader className="gap-3 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <SectionHeader title="Directory" />
+              {students.data ? (
+                <Badge variant="outline" className="font-mono tnum">
+                  {formatNumber(filteredRows.length)}
+                </Badge>
+              ) : null}
+            </div>
+            <SearchField
+              value={search}
+              onChange={setSearch}
+              placeholder="Search ID, name, father, email, phone…"
+            />
           </div>
-          <SearchField value={search} onChange={setSearch} placeholder="Search ID or name…" />
+
+          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+            <select
+              aria-label="Sort by"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="h-8 rounded-md border border-input bg-background px-2.5 text-xs"
+            >
+              <option value="recent">Sort: Recent</option>
+              <option value="gpa_desc">Sort: Highest GPA</option>
+              <option value="gpa_asc">Sort: Lowest GPA</option>
+              <option value="att_asc">Sort: Lowest Attendance</option>
+            </select>
+
+            <select
+              aria-label="Filter by class"
+              value={classFilter}
+              onChange={(e) => setClassFilter(e.target.value)}
+              className="h-8 rounded-md border border-input bg-background px-2.5 text-xs"
+            >
+              <option value="all">All Classes</option>
+              <option value="Grade 8">Grade 8</option>
+              <option value="Grade 9">Grade 9</option>
+              <option value="Grade 10">Grade 10</option>
+            </select>
+
+            <select
+              aria-label="Filter by age"
+              value={ageFilter}
+              onChange={(e) => setAgeFilter(e.target.value)}
+              className="h-8 rounded-md border border-input bg-background px-2.5 text-xs"
+            >
+              <option value="all">All Ages</option>
+              <option value="13">Age 13</option>
+              <option value="14">Age 14</option>
+              <option value="15">Age 15</option>
+              <option value="16">Age 16</option>
+              <option value="17">Age 17</option>
+            </select>
+
+            <select
+              aria-label="Filter by risk status"
+              value={riskFilter}
+              onChange={(e) => setRiskFilter(e.target.value)}
+              className="h-8 rounded-md border border-input bg-background px-2.5 text-xs"
+            >
+              <option value="all">All Statuses</option>
+              <option value="high">Needs Attention</option>
+              <option value="low">On Track</option>
+            </select>
+          </div>
         </CardHeader>
         <CardContent className="p-0">
           {students.status === "error" ? (
@@ -295,76 +385,107 @@ export function AdminRegister() {
                 <Skeleton key={i} className="h-9 w-full" />
               ))}
             </div>
-          ) : rows.length === 0 ? (
+          ) : filteredRows.length === 0 ? (
             <EmptyState
-              title={debounced ? "No matching students" : "No students registered yet"}
+              title={search ? "No matching students" : "No students registered yet"}
               description={
-                debounced
-                  ? `Nothing matched “${debounced}”. Try a different ID or name.`
+                search
+                  ? `Nothing matched “${search}”. Try a different ID, name, or filter.`
                   : "Upload a CSV or JSON file above to seed the register."
               }
             />
           ) : (
             <>
-              <Table>
-                <TableHeader>
-                  <TableRow className="hover:bg-transparent">
-                    <TableHead>Student</TableHead>
-                    <TableHead>Attendance</TableHead>
-                    <TableHead>Avg score</TableHead>
-                    <TableHead className="hidden sm:table-cell">Assignments</TableHead>
-                    <TableHead className="hidden md:table-cell">GPA</TableHead>
-                    <TableHead>Status</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {visible.map((student) => (
-                    <TableRow key={student.student_id}>
-                      <TableCell>
-                        <div className="font-mono text-[0.8125rem]">{student.student_id}</div>
-                        <div className="max-w-[12rem] truncate text-[0.6875rem] text-muted-foreground">
-                          {student.full_name || "—"}
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <MetricCell value={student.attendance_rate} suffix="%" threshold={75} max={100} />
-                      </TableCell>
-                      <TableCell>
-                        <MetricCell value={student.avg_test_score} threshold={70} max={100} />
-                      </TableCell>
-                      <TableCell className="hidden sm:table-cell font-mono tnum text-muted-foreground">
-                        {student.assignments_submitted_pct != null
-                          ? `${formatNumber(student.assignments_submitted_pct, 0)}%`
-                          : "—"}
-                      </TableCell>
-                      <TableCell className="hidden md:table-cell font-mono tnum text-muted-foreground">
-                        {student.previous_semester_gpa != null
-                          ? formatNumber(student.previous_semester_gpa, 2)
-                          : "—"}
-                      </TableCell>
-                      <TableCell>
-                        <RiskBadge risk={student.dropout_risk} />
-                      </TableCell>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="hover:bg-transparent">
+                      <TableHead>Student ID &amp; Name</TableHead>
+                      <TableHead>Father&apos;s Name</TableHead>
+                      <TableHead>Email &amp; Phone</TableHead>
+                      <TableHead>Class &amp; Age</TableHead>
+                      <TableHead>Gender</TableHead>
+                      <TableHead>Attendance</TableHead>
+                      <TableHead>GPA</TableHead>
+                      <TableHead>Status</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {visible.map((student) => (
+                      <TableRow key={student.student_id}>
+                        <TableCell>
+                          <div className="font-medium">{student.full_name || "—"}</div>
+                          <div className="font-mono text-xs text-muted-foreground">{student.student_id}</div>
+                        </TableCell>
+                        <TableCell className="text-muted-foreground">
+                          {student.father_name || "—"}
+                        </TableCell>
+                        <TableCell>
+                          <div className="text-xs">{student.email || "—"}</div>
+                          <div className="font-mono text-[11px] text-muted-foreground">{student.phone || "—"}</div>
+                        </TableCell>
+                        <TableCell>
+                          <div className="text-xs font-medium">{student.class_name || "—"}</div>
+                          <div className="text-[11px] text-muted-foreground">Age {student.age ?? "—"}</div>
+                        </TableCell>
+                        <TableCell className="text-xs text-muted-foreground">{student.gender || "—"}</TableCell>
+                        <TableCell className="font-mono tnum">
+                          {student.attendance_rate != null ? `${formatNumber(student.attendance_rate, 1)}%` : "—"}
+                        </TableCell>
+                        <TableCell className="font-mono tnum">
+                          {student.previous_semester_gpa != null ? formatNumber(student.previous_semester_gpa, 2) : "—"}
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant={student.dropout_risk === 1 ? "destructive" : "outline"}>
+                            {student.dropout_risk === 1 ? "Needs Attention" : "On Track"}
+                          </Badge>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
 
-              {rows.length > visible.length ? (
-                <div className="flex items-center justify-between border-t border-border/60 px-5 py-3">
-                  <span className="text-[0.75rem] text-muted-foreground">
-                    Showing {visible.length} of {formatNumber(rows.length)}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 px-5 py-3 text-xs">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <span>
+                    Showing {startIdx + 1}–{Math.min(startIdx + pageSize, filteredRows.length)} of{" "}
+                    {formatNumber(filteredRows.length)}
                   </span>
-                  <div className="flex items-center gap-2">
-                    <Button variant="outline" size="sm" onClick={() => setVisibleCount((n) => n + 25)}>
-                      Show more
-                    </Button>
-                    <Button variant="ghost" size="sm" onClick={() => setVisibleCount(rows.length)}>
-                      Show all ({formatNumber(rows.length)})
-                    </Button>
-                  </div>
+                  <select
+                    aria-label="Entries per page"
+                    value={pageSize}
+                    onChange={(e) => setPageSize(Number(e.target.value))}
+                    className="h-7 rounded border border-input bg-background px-2 text-xs"
+                  >
+                    <option value={15}>Show: 15</option>
+                    <option value={25}>Show: 25</option>
+                    <option value={50}>Show: 50</option>
+                  </select>
                 </div>
-              ) : null}
+
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={safePage <= 1}
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  >
+                    &lt; Previous
+                  </Button>
+                  <span className="font-mono text-muted-foreground">
+                    {safePage} / {totalPages}
+                  </span>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={safePage >= totalPages}
+                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  >
+                    Next &gt;
+                  </Button>
+                </div>
+              </div>
             </>
           )}
         </CardContent>
