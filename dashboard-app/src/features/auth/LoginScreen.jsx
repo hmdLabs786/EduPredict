@@ -31,14 +31,6 @@ import {
 import { useTheme } from "../../lib/theme";
 import { API_BASE } from "../../lib/api";
 
-/* ------------------------------------------------------------------
-   EduPredict — Sign In & Create Account (LoginScreen)
-   Same liquid-glass design system as LandingPage.jsx:
-   .ep-theme-dark / .ep-theme-light tokens, hexagonal Crest,
-   Fraunces + Plus Jakarta Sans, ambient aurora orbs.
-   Self-contained: scoped styles, standard hooks, lucide-react only.
-   ------------------------------------------------------------------ */
-
 const ROLE_OPTIONS = [
   {
     value: "teacher",
@@ -82,7 +74,6 @@ const EMPTY_REGISTER = {
   class_name: "Grade 9",
 };
 
-/* rAF-throttled cursor spotlight: pointer events store coordinates; one read + write per frame. */
 const spotlightState = new WeakMap();
 
 function trackPointer(e) {
@@ -104,7 +95,6 @@ function trackPointer(e) {
 }
 const spot = { onMouseMove: trackPointer };
 
-/* JSON POST with cookies. Never throws on a non-JSON body. */
 async function postJSON(url, body) {
   const res = await fetch(url, {
     method: "POST",
@@ -121,7 +111,6 @@ async function postJSON(url, body) {
   return { res, data };
 }
 
-/* Pull a human-readable message out of whatever shape the server returns. */
 function extractMessage(data) {
   if (!data || typeof data !== "object") return "";
   const raw = data.error || data.message;
@@ -137,8 +126,6 @@ function passwordRules(pw) {
     { ok: /\d/.test(pw), label: "1 digit" },
   ];
 }
-
-/* ---------------------------- Logo ---------------------------- */
 
 function Crest({ className }) {
   return (
@@ -165,8 +152,6 @@ function Crest({ className }) {
     </svg>
   );
 }
-
-/* ---------------------------- Small building blocks ---------------------------- */
 
 function Banner({ tone, children }) {
   const Icon = tone === "error" ? AlertTriangle : tone === "success" ? CheckCircle2 : Info;
@@ -224,8 +209,6 @@ function PasswordField({ id, label, labelExtra, value, onChange, autoComplete, s
     </Field>
   );
 }
-
-/* ---------------------------- Forgot password helper ---------------------------- */
 
 function ForgotModal({ onClose }) {
   const dialogRef = useRef(null);
@@ -320,8 +303,6 @@ function ForgotModal({ onClose }) {
   );
 }
 
-/* ---------------------------- Root component ---------------------------- */
-
 export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: themeProp, onToggleTheme }) {
   const { theme: ctxTheme, toggleTheme: ctxToggleTheme } = useTheme();
   const [mode, setMode] = useState(initialMode === "register" ? "register" : "login");
@@ -348,7 +329,6 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
     };
   }, []);
 
-  /* Fetch institutions for live searchable selector during registration. */
   useEffect(() => {
     if (mode !== "register") return;
     let active = true;
@@ -373,14 +353,12 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
     };
   }, [mode, instQuery]);
 
-  /* Follow the parent if it switches between login / register. */
   useEffect(() => {
     setMode(initialMode === "register" ? "register" : "login");
     setNotice(null);
     setShowPw(false);
   }, [initialMode]);
 
-  /* Move focus to the 2FA field when it appears. */
   useEffect(() => {
     if (show2fa && mode === "login" && totpRef.current) totpRef.current.focus();
   }, [show2fa, mode]);
@@ -402,7 +380,6 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
   const setLoginField = (key) => (e) => setLogin((s) => ({ ...s, [key]: e.target.value }));
   const setRegField = (key) => (e) => setReg((s) => ({ ...s, [key]: e.target.value }));
 
-  /* ---- POST /api/auth/login ---- */
   const handleLogin = async (e) => {
     e.preventDefault();
     if (loading) return;
@@ -463,7 +440,6 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
     }
   };
 
-  /* ---- POST /api/auth/register ---- */
   const handleRegister = async (e) => {
     e.preventDefault();
     if (loading) return;
@@ -1570,7 +1546,6 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
                       </p>
                     </fieldset>
 
-                    {/* Institution Selector (live search) */}
                     <div className="lg-field">
                       <div className="lg-label-row">
                         <label className="lg-label" htmlFor="lg-reg-inst-search">

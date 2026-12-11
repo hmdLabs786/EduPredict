@@ -11,10 +11,6 @@ function formatFileSize(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-/**
- * CSV/JSON ingestion. Kept as a compact drop zone rather than a full
- * card, because it's a utility action, not the page's headline.
- */
 export function CsvUpload({ onUploaded, className }) {
   const [file, setFile] = React.useState(null);
   const [uploading, setUploading] = React.useState(false);

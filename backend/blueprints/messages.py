@@ -5,10 +5,6 @@ from extensions import login_required
 
 messages_bp = Blueprint("messages", __name__, url_prefix="/api")
 
-
-# ---------------------------------------------------------------
-# Direct Conversations
-# ---------------------------------------------------------------
 @messages_bp.route("/messages/conversations", methods=["GET"])
 @login_required(roles=["admin", "teacher", "student", "analyst"])
 def get_conversations():
@@ -20,7 +16,6 @@ def get_conversations():
         conversations = db.list_conversations_for(user["username"])
     return jsonify({"conversations": conversations}), 200
 
-
 @messages_bp.route("/messages/<other_user>", methods=["GET"])
 @login_required(roles=["admin", "teacher", "student", "analyst"])
 def get_conversation(other_user):
@@ -28,7 +23,6 @@ def get_conversation(other_user):
     user_a = request.args.get("user_a") if user["role"] == "admin" else None
     target_a = user_a or user["username"]
     return jsonify({"messages": db.list_conversation(target_a, other_user)}), 200
-
 
 @messages_bp.route("/messages", methods=["POST"])
 @login_required(roles=["admin", "teacher", "student", "analyst"])
@@ -60,7 +54,6 @@ def post_message():
     msg_id = db.send_message(user["username"], recipient, user["role"], text[:2000])
     return jsonify({"message": "Sent", "message_id": msg_id}), 201
 
-
 @messages_bp.route("/messages/<message_id>", methods=["DELETE"])
 @login_required(roles=["admin", "teacher", "student", "analyst"])
 def delete_message_route(message_id):
@@ -91,10 +84,6 @@ def delete_message_route(message_id):
     db.delete_message(message_id)
     return jsonify({"message": "Message deleted"}), 200
 
-
-# ---------------------------------------------------------------
-# Class & Custom Groups (WhatsApp-style)
-# ---------------------------------------------------------------
 def _send_to_group(user, group_id, text):
     group = db.get_group(group_id)
     if not group:
@@ -110,7 +99,6 @@ def _send_to_group(user, group_id, text):
     msg_id = db.send_group_message(group_id, username, role, text[:2000])
     return jsonify({"message": "Sent", "message_id": msg_id}), 201
 
-
 @messages_bp.route("/groups", methods=["GET"])
 @login_required(roles=["admin", "teacher", "student", "analyst"])
 def list_groups():
@@ -118,7 +106,6 @@ def list_groups():
     inst_id = (request.args.get("institution_id") or "").strip() or None
     groups = db.list_groups_for(user["username"], user["role"], institution_id=inst_id)
     return jsonify({"groups": groups, "count": len(groups)}), 200
-
 
 @messages_bp.route("/groups", methods=["POST"])
 @login_required(roles=["admin", "teacher"])
@@ -145,7 +132,6 @@ def create_group_route():
     )
     return jsonify({"message": "Group created", "group": group}), 201
 
-
 @messages_bp.route("/groups/<group_id>/messages", methods=["GET"])
 @login_required(roles=["admin", "teacher", "student", "analyst"])
 def get_group_messages(group_id):
@@ -158,7 +144,6 @@ def get_group_messages(group_id):
     messages = db.list_group_messages(group_id)
     return jsonify({"messages": messages, "group": group}), 200
 
-
 @messages_bp.route("/groups/<group_id>/messages", methods=["POST"])
 @login_required(roles=["admin", "teacher", "student", "analyst"])
 def post_group_message(group_id):
@@ -168,7 +153,6 @@ def post_group_message(group_id):
     if not text:
         return jsonify({"error": "text is required"}), 400
     return _send_to_group(user, group_id, text)
-
 
 @messages_bp.route("/groups/<group_id>/members", methods=["PATCH"])
 @login_required(roles=["admin", "teacher"])
@@ -191,7 +175,6 @@ def update_group_members_route(group_id):
     updated = db.update_group_members(group_id, add=add, remove=remove, members=members)
     return jsonify({"message": "Group members updated", "group": updated}), 200
 
-
 @messages_bp.route("/groups/<group_id>/block", methods=["PATCH"])
 @login_required(roles=["admin"])
 def block_group_route(group_id):
@@ -206,7 +189,6 @@ def block_group_route(group_id):
         "message": "Group blocked" if blocked else "Group unblocked",
         "blocked": bool(blocked),
     }), 200
-
 
 @messages_bp.route("/groups/<group_id>", methods=["DELETE"])
 @login_required(roles=["admin"])

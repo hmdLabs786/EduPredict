@@ -5,8 +5,6 @@ from extensions import login_required
 
 engagement_bp = Blueprint("engagement", __name__, url_prefix="/api")
 
-
-# Students set their own progress goals (attendance/GPA/score target).
 @engagement_bp.route("/goals/<student_id>", methods=["GET"])
 @login_required(roles=["admin", "teacher", "analyst", "student"])
 def get_student_goal(student_id):
@@ -16,21 +14,18 @@ def get_student_goal(student_id):
     goal = db.get_goal(student_id)
     return jsonify({"goal": goal}), 200
 
-
 @engagement_bp.route("/goals", methods=["POST"])
 @login_required(roles=["student"])
 def set_student_goal():
     user = session["user"]
     data = request.get_json(force=True)
-    goal_type = data.get("goal_type")  # "attendance" | "gpa" | "test_score"
+    goal_type = data.get("goal_type")
     target_value = data.get("target_value")
     if goal_type not in ("attendance", "gpa", "test_score") or target_value is None:
         return jsonify({"error": "goal_type must be attendance/gpa/test_score, target_value required"}), 400
     db.set_goal(user["username"], goal_type, float(target_value))
     return jsonify({"message": "Goal saved"}), 200
 
-
-# Badges are computed on the fly from the student's record.
 @engagement_bp.route("/badges/<student_id>", methods=["GET"])
 @login_required(roles=["admin", "teacher", "analyst", "student"])
 def get_student_badges(student_id):
@@ -40,14 +35,11 @@ def get_student_badges(student_id):
     record = db.get_student(student_id)
     return jsonify({"badges": badges.compute_badges(record)}), 200
 
-
-# Which alert channels a user wants.
 @engagement_bp.route("/notifications/preferences", methods=["GET"])
 @login_required()
 def get_prefs():
     prefs = db.get_notification_prefs(session["user"]["username"])
     return jsonify({"preferences": prefs}), 200
-
 
 @engagement_bp.route("/notifications/preferences", methods=["POST", "PUT"])
 @login_required()

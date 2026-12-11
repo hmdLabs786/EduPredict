@@ -230,7 +230,7 @@ export function AnalyticsTrend({ institutionId }) {
 
       {!students.loading && students.status !== "error" && (
         <div className="grid gap-5 lg:grid-cols-2">
-          {/* 1. Monthly Risk & Attendance Trend */}
+
           <ChartCard
             title="Monthly Risk &amp; Attendance Trend"
             description="Tracks average attendance % alongside students flagged as needing attention."
@@ -247,7 +247,6 @@ export function AnalyticsTrend({ institutionId }) {
             </ChartFrame>
           </ChartCard>
 
-          {/* 2. Risk Breakdown by Class */}
           <ChartCard
             title="Risk Breakdown by Class"
             description="Compares On Track vs. Needs Attention students across Grade 8, Grade 9, and Grade 10."
@@ -264,7 +263,6 @@ export function AnalyticsTrend({ institutionId }) {
             </ChartFrame>
           </ChartCard>
 
-          {/* 3. GPA vs. Attendance Health Bands */}
           <ChartCard
             title="GPA vs. Attendance Health Bands"
             description="Shows how average GPA rises as student attendance improves."
@@ -280,7 +278,6 @@ export function AnalyticsTrend({ institutionId }) {
             </ChartFrame>
           </ChartCard>
 
-          {/* 4. Top Students Needing Attention Right Now */}
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Top Students Needing Attention Right Now</CardTitle>

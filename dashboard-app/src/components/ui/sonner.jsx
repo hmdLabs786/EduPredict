@@ -1,10 +1,6 @@
 import { Toaster as SonnerToaster } from "sonner";
 import { useTheme } from "@/lib/theme";
 
-/**
- * Toast host wired to the theme provider. Sonner renders its own portal,
- * so this can sit anywhere in the tree.
- */
 export function Toaster(props) {
   const { theme } = useTheme();
   return (

@@ -12,8 +12,6 @@ from extensions import login_required
 predictions_bp = Blueprint("predictions", __name__, url_prefix="/api")
 _BACKEND_DIR = os.path.dirname(os.path.abspath(__file__ + "/.."))
 
-
-# Runs the dropout-risk model and logs a high-risk alert if flagged.
 @predictions_bp.route("/predict", methods=["POST"])
 @login_required(roles=["admin", "teacher", "analyst"])
 def predict():
@@ -36,8 +34,6 @@ def predict():
             f"(probability {probability:.0%})",
             severity="high",
         )
-        # Email notification (only sent if SMTP is configured and the
-        # recipient has opted in — see emailer.py / notification prefs).
         for recipient_email in db.list_alert_recipient_emails():
             emailer.send_high_risk_alert_email(recipient_email, data["student_id"], probability)
     return jsonify({
@@ -45,7 +41,6 @@ def predict():
         "risk_label": label,
         "risk_probability": probability,
     }), 200
-
 
 @predictions_bp.route("/model/metrics", methods=["GET"])
 @login_required(roles=["admin", "analyst"])
@@ -56,7 +51,6 @@ def model_metrics():
             return jsonify(json.load(f)), 200
     except FileNotFoundError:
         return jsonify({"error": "Metrics not found. Run ml/train_model.py first."}), 404
-
 
 @predictions_bp.route("/predict/field", methods=["POST"])
 @login_required()
@@ -79,7 +73,6 @@ def predict_field():
     )
     return jsonify(result), 200
 
-
 @predictions_bp.route("/model/field-metrics", methods=["GET"])
 @login_required(roles=["admin", "analyst"])
 def field_model_metrics():
@@ -89,7 +82,6 @@ def field_model_metrics():
             return jsonify(json.load(f)), 200
     except FileNotFoundError:
         return jsonify({"error": "Metrics not found. Run ml/train_field_model.py first."}), 404
-
 
 @predictions_bp.route("/predict/university", methods=["POST"])
 @login_required()
@@ -112,7 +104,6 @@ def predict_university():
     )
     return jsonify(result), 200
 
-
 @predictions_bp.route("/model/university-metrics", methods=["GET"])
 @login_required(roles=["admin", "analyst"])
 def university_model_metrics():
@@ -122,7 +113,6 @@ def university_model_metrics():
             return jsonify(json.load(f)), 200
     except FileNotFoundError:
         return jsonify({"error": "Metrics not found. Run ml/train_university_model.py first."}), 404
-
 
 @predictions_bp.route("/predict/cgpa", methods=["POST"])
 @login_required()

@@ -53,10 +53,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-/* ------------------------------------------------------------------ */
-/* Analyst overview                                                    */
-/* ------------------------------------------------------------------ */
-
 export function AnalystOverview({ onNavigate }) {
   const summary = useAsync(getSummary);
   const correlations = useAsync(getCorrelations);
@@ -249,10 +245,6 @@ function RiskMix({ safeCount, highRiskCount }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Model lab                                                           */
-/* ------------------------------------------------------------------ */
-
 export function AnalystModel() {
   const metrics = useAsync(getModelMetrics);
   const students = useAsync(() => listStudents());
@@ -420,10 +412,6 @@ function CohortTable({ students }) {
     </Table>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Cohort comparison                                                   */
-/* ------------------------------------------------------------------ */
 
 export function AnalystCohorts() {
   const [groupA, setGroupA] = React.useState("high");

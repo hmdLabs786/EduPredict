@@ -164,7 +164,6 @@ export function AdminInstitutions() {
         </CardContent>
       </Card>
 
-      {/* Add Institution Modal */}
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         <DialogContent>
           <DialogHeader>
@@ -258,7 +257,6 @@ export function AdminInstitutions() {
         </DialogContent>
       </Dialog>
 
-      {/* Institution Detail Modal */}
       <Dialog open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
         <DialogContent>
           <DialogHeader>

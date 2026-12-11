@@ -25,8 +25,6 @@ import {
 import { useTheme } from "../lib/theme";
 import "../styles/workspace-glass.css";
 
-/* ---------------------------- Navigation ---------------------------- */
-
 export const ROLE_LABEL = {
   admin: "School Admin",
   teacher: "Class Teacher",
@@ -68,8 +66,6 @@ export const ROLE_NAV = {
   ],
 };
 
-/* ---------------------------- Helpers ---------------------------- */
-
 function itemId(item) {
   return item.id ?? item.key ?? item.path ?? item.to ?? item.label;
 }
@@ -99,8 +95,6 @@ function initialsOf(name) {
   return (first + last).toUpperCase();
 }
 
-/* ---------------------------- Crest ---------------------------- */
-
 function Crest({ className }) {
   return (
     <svg
@@ -127,8 +121,6 @@ function Crest({ className }) {
   );
 }
 
-/* ---------------------------- Shell ---------------------------- */
-
 export function AppShell({
   user,
   section,
@@ -151,7 +143,6 @@ export function AppShell({
 }) {
   const [navOpen, setNavOpen] = useState(false);
 
-  /* ---- theme (useTheme), tolerant of the common return shapes ---- */
   const themeCtx = useTheme() || {};
   const rawTheme = themeCtx.resolvedTheme || themeCtx.theme || "dark";
   const prefersDark =
@@ -168,7 +159,6 @@ export function AppShell({
     else if (typeof themeCtx.setTheme === "function") themeCtx.setTheme(isDark ? "light" : "dark");
   };
 
-  /* Radix portals (selects, menus, dialogs) and toasts mount on <body>: tag it so the glass applies there too. */
   useEffect(() => {
     const body = document.body;
     body.classList.remove("ep-theme-dark", "ep-theme-light");
@@ -178,7 +168,6 @@ export function AppShell({
     };
   }, [themeClass]);
 
-  /* Escape closes the mobile drawer. */
   useEffect(() => {
     if (!navOpen) return undefined;
     const onKey = (e) => {
@@ -188,7 +177,6 @@ export function AppShell({
     return () => document.removeEventListener("keydown", onKey);
   }, [navOpen]);
 
-  /* ---- user + navigation ---- */
   const role = user?.role;
   const roleLabel = ROLE_LABEL[role] || (role ? String(role) : "Workspace");
   const displayName = user?.full_name || user?.name || user?.username || "Account";
@@ -232,7 +220,6 @@ export function AppShell({
 
       {navOpen && <button type="button" className="ep-ws-scrim lg:hidden" aria-label="Close navigation" onClick={() => setNavOpen(false)} />}
 
-      {/* ---------- floating glass sidebar rail ---------- */}
       <aside className="ep-glass ep-ws-sidebar" data-open={navOpen ? "true" : "false"} aria-label="Workspace navigation">
         <div className="ep-ws-brand">
           <Crest className="ep-ws-crest" />
@@ -319,7 +306,6 @@ export function AppShell({
         </div>
       </aside>
 
-      {/* ---------- main column ---------- */}
       <div className="ep-ws-main">
         <header className="ep-glass ep-ws-topbar">
           <button

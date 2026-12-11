@@ -3,10 +3,6 @@ import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
 
-/**
- * KPI tile. Deliberately restrained: one number, one label, one piece of
- * context. Color is used only for semantics (risk/safe), never decoration.
- */
 export function StatCard({ label, value, hint, tone = "neutral", icon: Icon, trend }) {
   const toneClass =
     tone === "risk"

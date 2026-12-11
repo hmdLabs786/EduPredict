@@ -1,10 +1,3 @@
-/*
- * Single HTTP surface for the app. Every request carries the session
- * cookie (credentials: "include"); a 401 while a user is already signed
- * in means the session died mid-use, so we broadcast "ep:session-expired"
- * for the shell to handle. A 401 on the login form must NOT trigger that,
- * which is why we track _isAuthenticated explicitly.
- */
 
 export const API_BASE =
   import.meta.env.VITE_API_BASE || "http://localhost:5000/api";

@@ -79,7 +79,7 @@ export function LandingPage({ onLogin, onSignup }) {
       </header>
 
       <main>
-        {/* Hero */}
+
         <section className="relative overflow-hidden">
           <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.4]" />
           <div
@@ -147,7 +147,6 @@ export function LandingPage({ onLogin, onSignup }) {
           </div>
         </section>
 
-        {/* Stats strip */}
         <section className="border-y border-border/60 bg-card/30">
           <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-border/60 px-5 sm:px-8 lg:grid-cols-4">
             {STATS.map((stat) => (
@@ -161,7 +160,6 @@ export function LandingPage({ onLogin, onSignup }) {
           </div>
         </section>
 
-        {/* Features */}
         <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
           <div className="max-w-xl">
             <div className="text-[0.6875rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">
@@ -199,7 +197,6 @@ export function LandingPage({ onLogin, onSignup }) {
           </motion.div>
         </section>
 
-        {/* Roles */}
         <section className="border-t border-border/60">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
             <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
@@ -236,7 +233,6 @@ export function LandingPage({ onLogin, onSignup }) {
           </div>
         </section>
 
-        {/* CTA */}
         <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
           <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-card px-6 py-10 sm:px-10">
             <div

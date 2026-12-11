@@ -95,11 +95,6 @@ export function ErrorScreen({ code, detail, onRetry, onHome }) {
   );
 }
 
-/**
- * Catches render-time crashes anywhere below it and shows a recoverable
- * screen instead of a blank page. Async and event-handler errors still
- * need their own handling, which every API call in this app has.
- */
 export class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -111,7 +106,7 @@ export class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, info) {
-    // eslint-disable-next-line no-console
+
     console.error("EduPredict crashed:", error, info?.componentStack);
   }
 

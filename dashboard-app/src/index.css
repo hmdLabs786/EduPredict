@@ -2,13 +2,6 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ------------------------------------------------------------------
-   EduPredict — design tokens
-   Dark-first "signal" console: warm ink canvas, one lime accent that
-   marks action and live data, coral/mint reserved for risk semantics.
-   Light mode is a first-class companion, not an afterthought.
-   ------------------------------------------------------------------ */
-
 :root {
   --radius: 0.625rem;
 
@@ -168,9 +161,9 @@ html.dark, .dark {
   ::selection {
     background: color-mix(in oklch, var(--primary) 35%, transparent);
   }
-  /* Chromium / Safari / WebKit: 8px translucent pill thumb */
+
   @supports selector(::-webkit-scrollbar) {
-    /* Chromium 121+ ignores ::-webkit-scrollbar when scrollbar-width / -color are set, so reset them. */
+
     html, body, * {
       scrollbar-width: auto;
       scrollbar-color: auto;
@@ -197,7 +190,6 @@ html.dark, .dark {
     }
   }
 
-  /* Firefox: thin + translucent thumb */
   @supports not selector(::-webkit-scrollbar) {
     html, body, * {
       scrollbar-width: thin;
@@ -210,7 +202,6 @@ html.dark, .dark {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle hairline grid used behind the landing hero and auth rail. */
 @utility bg-grid {
   background-image:
     linear-gradient(to right, color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px),

@@ -1,4 +1,4 @@
-// EduPredict — Built by Muhammad Habban Madani — © 2026 — All Rights Reserved
+
 import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
@@ -9,13 +9,6 @@ import { LandingPage } from "@/features/auth/LandingPage";
 import { LoginScreen } from "@/features/auth/LoginScreen";
 import { DashboardApp } from "@/features/dashboard/DashboardApp";
 
-/*
- * Top-level state machine:
- *   landing → auth (login | register | forgot | reset) → dashboard
- * A 401 from an authenticated request drops the user back to auth with a
- * "session ended" notice; a 401 from the login form does not (api.js
- * distinguishes the two via setAuthenticated).
- */
 function AppShell() {
   const [user, setUser] = React.useState(null);
   const [isSessionLoading, setIsSessionLoading] = React.useState(true);

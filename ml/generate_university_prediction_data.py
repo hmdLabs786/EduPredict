@@ -15,20 +15,13 @@ FIELD_TO_PROGRAM_BIAS = {
     "Arts/Humanities": "Social Sciences",
 }
 
-
 def pick_program(field, inter_pct, entry_test_score):
-    # Field is always the dominant signal (a Pre-Medical student overwhelmingly
-    # tends toward Medicine, etc). Percentage/entry-test smoothly scale how
-    # *confident* that bias is, instead of the old cliff at 75% that made
-    # ~85% of rows (everyone below 75%) get a program picked with no
-    # relation to the input features at all.
     preferred = FIELD_TO_PROGRAM_BIAS[field]
     combined = 0.5 * inter_pct + 0.5 * entry_test_score
     p_preferred = np.clip(0.45 + 0.35 * (combined - 40) / 60, 0.35, 0.85)
     remaining = (1 - p_preferred) / (len(PROGRAMS) - 1)
     probs = [p_preferred if p == preferred else remaining for p in PROGRAMS]
     return np.random.choice(PROGRAMS, p=probs)
-
 
 def pick_uni_tier(inter_pct, entry_test_score):
     combined = 0.5 * inter_pct + 0.5 * entry_test_score
@@ -38,7 +31,6 @@ def pick_uni_tier(inter_pct, entry_test_score):
         return np.random.choice(UNI_TIERS, p=[0.25, 0.55, 0.20])
     else:
         return np.random.choice(UNI_TIERS, p=[0.05, 0.30, 0.65])
-
 
 def generate_dataset(n=N):
     intermediate_percentage = np.clip(np.random.normal(66, 15, n), 33, 100).round(2)

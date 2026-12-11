@@ -1,5 +1,3 @@
-// EduPredict — Seed 100-student cohort into MongoDB (`edupredict.students`)
-// Usage: mongosh mongodb://localhost:27017 mongo/seed_100_cohort.js
 
 const fs = require("fs");
 const path = require("path");
@@ -40,7 +38,6 @@ const docs = lines.slice(1).map((line, lineIdx) => {
 
 const edupredictDb = db.getSiblingDB("edupredict");
 
-// Seed default institutions
 const institutions = edupredictDb.getCollection("institutions");
 institutions.createIndex({ institution_id: 1 }, { unique: true });
 
@@ -76,7 +73,6 @@ defaultInstitutions.forEach((inst) => {
 });
 print(`Seeded ${institutions.countDocuments({})} institutions into edupredict.institutions`);
 
-// Seed 100-student cohort mapped to INST-101
 const students = edupredictDb.getCollection("students");
 students.createIndex({ student_id: 1 }, { unique: true });
 
@@ -84,7 +80,6 @@ students.deleteMany({});
 const insertRes = students.insertMany(docs);
 print(`Inserted ${Object.keys(insertRes.insertedIds).length} documents into edupredict.students`);
 
-// Verification queries
 const totalCount = students.countDocuments({});
 const highRiskCount = students.countDocuments({ dropout_risk: 1 });
 print(`Total documents: ${totalCount}`);

@@ -45,16 +45,13 @@ export function WhatsAppMessages({ user, institutionId }) {
   const [text, setText] = React.useState("");
   const [sending, setSending] = React.useState(false);
 
-  // New group modal
   const [createOpen, setCreateOpen] = React.useState(false);
   const [newGroupName, setNewGroupName] = React.useState("");
   const [newGroupMembers, setNewGroupMembers] = React.useState("");
 
-  // Manage members modal
   const [membersOpen, setMembersOpen] = React.useState(false);
   const [memberInput, setMemberInput] = React.useState("");
 
-  // New direct chat modal
   const [directOpen, setDirectOpen] = React.useState(false);
   const [directRecipient, setDirectRecipient] = React.useState("");
 
@@ -256,7 +253,7 @@ export function WhatsAppMessages({ user, institutionId }) {
       />
 
       <div className="grid gap-4 lg:grid-cols-12">
-        {/* Left Pane: Groups & Direct Chats */}
+
         <Card className="ep-glass lg:col-span-4">
           <CardHeader className="space-y-3 pb-3">
             <Tabs value={tab} onValueChange={setTab}>
@@ -331,7 +328,6 @@ export function WhatsAppMessages({ user, institutionId }) {
           </CardContent>
         </Card>
 
-        {/* Right Pane: Active Conversation */}
         <Card className="ep-glass flex min-h-[520px] flex-col lg:col-span-8">
           {!activeGroup && !activePeer ? (
             <div className="flex flex-1 items-center justify-center p-8">
@@ -463,7 +459,6 @@ export function WhatsAppMessages({ user, institutionId }) {
         </Card>
       </div>
 
-      {/* Create Group Modal */}
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent>
           <DialogHeader>
@@ -500,7 +495,6 @@ export function WhatsAppMessages({ user, institutionId }) {
         </DialogContent>
       </Dialog>
 
-      {/* Manage Members Modal */}
       <Dialog open={membersOpen} onOpenChange={setMembersOpen}>
         <DialogContent>
           <DialogHeader>
@@ -530,7 +524,6 @@ export function WhatsAppMessages({ user, institutionId }) {
         </DialogContent>
       </Dialog>
 
-      {/* New Direct Chat Modal */}
       <Dialog open={directOpen} onOpenChange={setDirectOpen}>
         <DialogContent>
           <DialogHeader>

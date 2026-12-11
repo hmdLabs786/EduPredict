@@ -71,10 +71,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-/* ------------------------------------------------------------------ */
-/* Overview                                                            */
-/* ------------------------------------------------------------------ */
-
 export function AdminOverview({ onNavigate, institutionId }) {
   const q = institutionId ? `?institution_id=${encodeURIComponent(institutionId)}` : "";
   const summary = useAsync(() => apiGet(`/dashboard/summary${q}`), [institutionId]);
@@ -275,10 +271,6 @@ function Header() {
     />
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Student register                                                    */
-/* ------------------------------------------------------------------ */
 
 export function AdminRegister({ institutionId }) {
   const [search, setSearch] = React.useState("");
@@ -569,7 +561,6 @@ export function AdminRegister({ institutionId }) {
         </CardContent>
       </Card>
 
-      {/* Student Full Detail Modal */}
       <Dialog open={!!selectedStudent} onOpenChange={(open) => !open && setSelectedStudent(null)}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
@@ -687,10 +678,6 @@ function MetricCell({ value, suffix = "", threshold, max = 100 }) {
     </div>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Governance: approvals, audit log, system health                     */
-/* ------------------------------------------------------------------ */
 
 export function AdminGovernance() {
   return (

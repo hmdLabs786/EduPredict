@@ -40,12 +40,12 @@ export function useLiveAlerts(enabled) {
         try {
           setAlert(JSON.parse(event.data));
         } catch {
-          /* ignore malformed frames */
+
         }
       };
       source.onerror = () => source.close();
     } catch {
-      /* EventSource unsupported — alerts simply don't stream */
+
     }
     return () => source && source.close();
   }, [enabled]);

@@ -4,12 +4,6 @@ import {
   apiPost,
 } from "@/lib/api";
 
-/**
- * Thin resource layer over the API so views never hand-assemble URLs
- * or reach into response envelopes. Every helper returns the payload
- * the view wants, not the raw response.
- */
-
 export async function getSummary() {
   return apiGet("/dashboard/summary");
 }

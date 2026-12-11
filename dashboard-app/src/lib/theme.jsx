@@ -9,7 +9,7 @@ function readInitialTheme() {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === "light" || stored === "dark") return stored;
   } catch {
-    /* storage blocked — fall through to the default */
+
   }
   return "light";
 }
@@ -30,7 +30,7 @@ export function ThemeProvider({ children }) {
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {
-      /* non-fatal */
+
     }
   }, [theme]);
 

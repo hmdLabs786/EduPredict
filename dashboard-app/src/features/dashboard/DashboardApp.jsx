@@ -17,11 +17,6 @@ import { AnalystCohorts, AnalystModel, AnalystOverview } from "@/features/dashbo
 import { AdminFeedbackQueue, AnalyticsTrend } from "@/features/dashboard/views/EngagementView";
 import { ErrorScreen } from "@/features/errors/ErrorScreen";
 
-/**
- * Authenticated workspace. Section is plain state (not a router) because
- * the app has no URL structure for deep links, and keeping it local
- * means switching roles can never leave a stale section mounted.
- */
 export function DashboardApp({ user, onLogout }) {
   const nav = ROLE_NAV[user.role] || [];
   const [section, setSection] = React.useState(nav[0]?.id || "overview");

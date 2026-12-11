@@ -1,15 +1,9 @@
 import * as React from "react";
 import { useCallback } from "react";
 
-/**
- * Minimal async-resource hook: one status machine (loading | ready |
- * error) plus a stable refresh function, so every panel in a view can
- * load independently instead of taking the whole page down together.
- */
 export function useAsync(loader, deps = []) {
   const [state, setState] = React.useState({ status: "loading", data: null, error: null });
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const run = React.useCallback(loader, deps);
 
   const load = useCallback(() => {

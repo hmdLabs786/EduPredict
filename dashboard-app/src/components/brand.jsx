@@ -1,10 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/**
- * Brand mark: a lime tile carrying three ascending bars — the "signal"
- * rising out of the noise. SVG so it stays crisp at any size and reads
- * from the theme tokens rather than hard-coded paint.
- */
 export function LogoMark({ className }) {
   return (
     <svg

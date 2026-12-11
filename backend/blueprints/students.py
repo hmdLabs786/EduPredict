@@ -9,8 +9,6 @@ from extensions import login_required
 
 students_bp = Blueprint("students", __name__, url_prefix="/api")
 
-
-# List/search the student roster.
 @students_bp.route("/students", methods=["GET"])
 @login_required(roles=["admin", "teacher", "analyst"])
 def get_students():
@@ -22,14 +20,12 @@ def get_students():
         return jsonify({"error": "Your account is not assigned to a school or class"}), 403
 
     if search_query:
-        # Escape before using as a Mongo $regex to avoid injection/ReDoS.
-        safe_pattern = re.escape(search_query[:100])  # also cap length
+        safe_pattern = re.escape(search_query[:100])
         conditions.append({"$or": [
             {"student_id": {"$regex": safe_pattern, "$options": "i"}},
             {"full_name": {"$regex": safe_pattern, "$options": "i"}},
         ]})
 
-    # Advanced filters — attendance/GPA range and risk level, all optional.
     def _num(name):
         val = request.args.get(name)
         try:
@@ -40,7 +36,7 @@ def get_students():
 
     attendance_min, attendance_max = _num("attendance_min"), _num("attendance_max")
     gpa_min, gpa_max = _num("gpa_min"), _num("gpa_max")
-    risk = request.args.get("risk")  # "high" | "safe"
+    risk = request.args.get("risk")
 
     if attendance_min is not None or attendance_max is not None:
         rng = {}
@@ -76,7 +72,6 @@ def get_students():
         students = db.list_students(limit=None)
     return jsonify({"students": students, "count": len(students)}), 200
 
-
 @students_bp.route("/cohort/compare", methods=["GET"])
 @login_required(roles=["admin", "analyst"])
 def compare_cohorts():
@@ -98,7 +93,6 @@ def compare_cohorts():
     )
     return jsonify(comparison), 200
 
-
 @students_bp.route("/students/<student_id>", methods=["GET"])
 @login_required(roles=["admin", "teacher", "analyst", "student"])
 def get_student(student_id):
@@ -114,7 +108,6 @@ def get_student(student_id):
     if not student:
         return jsonify({"error": "Not found"}), 404
     return jsonify(student), 200
-
 
 @students_bp.route("/students/<student_id>", methods=["DELETE"])
 @login_required(roles=["admin", "teacher"])
@@ -136,7 +129,6 @@ def delete_student(student_id):
         "related_documents_deleted": deleted,
     }), 200
 
-
 @students_bp.route("/students/<student_id>/remove-class", methods=["PATCH"])
 @login_required(roles=["admin", "teacher"])
 def remove_student_from_class_route(student_id):
@@ -153,7 +145,6 @@ def remove_student_from_class_route(student_id):
     if not removed:
         return jsonify({"error": "Not found"}), 404
     return jsonify({"message": "Student removed from class"}), 200
-
 
 @students_bp.route("/students", methods=["POST"])
 @login_required(roles=["admin", "teacher"])
@@ -174,7 +165,6 @@ def upsert_student():
     except ValueError as error:
         return jsonify({"error": str(error)}), 400
     return jsonify({"message": "Saved"}), 200
-
 
 @students_bp.route("/data/ingest", methods=["POST"])
 @login_required(roles=["admin", "teacher"])
@@ -248,7 +238,6 @@ def ingest_csv():
             return None
         return rows
 
-    # JSON body (no file) — e.g. { "students": [ {...}, {...} ] }
     if request.is_json:
         payload = request.get_json(force=True)
         rows = rows_from_payload(payload)

@@ -1,12 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-/**
- * Wireframe icosahedron with an inner core and a sparse point field.
- * Reads its colors from CSS custom properties so it follows the theme,
- * degrades to nothing when WebGL is unavailable, honors reduced motion,
- * and disposes every GPU resource on unmount.
- */
 export default function Hero3D({ className, style }) {
   const containerRef = useRef(null);
 
@@ -86,9 +80,6 @@ export default function Hero3D({ className, style }) {
       points = new THREE.Points(pointsGeo, pointsMat);
       scene.add(points);
 
-      // The colors above are read once at mount, but the theme class is
-      // applied by the provider after children mount and can be toggled
-      // at any time — re-resolve the tokens whenever it changes.
       const applyColors = () => {
         const lightTheme = isLightTheme();
         icoMat.color.set(orbColor());
@@ -136,7 +127,7 @@ export default function Hero3D({ className, style }) {
       });
       resizeObserver.observe(container);
     } catch {
-      // WebGL unavailable — the surrounding layout stands on its own.
+
     }
 
     return () => {
@@ -161,14 +152,6 @@ export default function Hero3D({ className, style }) {
   return <div ref={containerRef} className={className} style={{ width: "100%", height: "100%", ...style }} />;
 }
 
-/**
- * Resolve a CSS custom property to something THREE.Color can parse.
- * The design tokens are oklch(), which THREE.Color does not understand
- * (it silently keeps white), and string round-trips are unreliable:
- * getComputedStyle and canvas fillStyle can both hand the oklch() text
- * straight back in Chromium. Painting one pixel and reading its image
- * data always yields the true sRGB bytes, which THREE.Color parses.
- */
 function cssColor(name, fallback) {
   if (typeof window === "undefined") return fallback;
   const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();

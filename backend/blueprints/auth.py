@@ -10,7 +10,6 @@ from password_policy import validate_password
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 
-
 @auth_bp.route("/register", methods=["POST"])
 @rate_limit(max_attempts=8, window_seconds=60)
 def register():
@@ -24,8 +23,6 @@ def register():
     institution_id = (data.get("institution_id") or data.get("school_id") or "").strip()
     class_name = (data.get("class_name") or data.get("class_id") or "").strip()
 
-    # Admin accounts can only be created via register_admin() below,
-    # never through this public endpoint.
     if role not in ("teacher", "student", "analyst"):
         return jsonify({"error": "Invalid role"}), 400
     if role == "student" and not username and student_id:
@@ -108,12 +105,9 @@ def register():
         }), 201
     return jsonify({"message": "User created", "user_id": user_id}), 201
 
-
 @auth_bp.route("/register-admin", methods=["POST"])
 @rate_limit(max_attempts=5, window_seconds=60)
 def register_admin():
-    # Gated behind ADMIN_SETUP_KEY so only whoever holds that value
-    # can create an admin account.
     setup_key = os.environ.get("ADMIN_SETUP_KEY")
     if not setup_key:
         return jsonify({"error": "Admin registration is disabled (no ADMIN_SETUP_KEY configured on the server)."}), 403
@@ -145,7 +139,6 @@ def register_admin():
     db.log_action(username, "admin", "register-admin", target=username, details="Created via gated admin setup key")
     return jsonify({"message": "Admin user created", "user_id": user_id}), 201
 
-
 @auth_bp.route("/login", methods=["POST"])
 @rate_limit(max_attempts=10, window_seconds=60)
 def login():
@@ -160,14 +153,12 @@ def login():
         return jsonify({"error": "Your account is awaiting admin approval. Please check back soon."}), 403
 
     if user.get("totp_enabled"):
-        # Hold the login until the 2FA code is verified.
         session["pending_2fa_username"] = username
         return jsonify({"needs_2fa": True}), 200
 
     session["user"] = user
     db.log_action(user["username"], user["role"], "login")
     return jsonify({"message": "Login successful", "user": user}), 200
-
 
 @auth_bp.route("/login/verify-2fa", methods=["POST"])
 @rate_limit(max_attempts=10, window_seconds=60)
@@ -193,12 +184,10 @@ def verify_2fa_login():
     db.log_action(username, user["role"], "login (2FA)")
     return jsonify({"message": "Login successful", "user": session_user}), 200
 
-
 @auth_bp.route("/logout", methods=["POST"])
 def logout():
     session.pop("user", None)
     return jsonify({"message": "Logged out"}), 200
-
 
 @auth_bp.route("/me", methods=["GET"])
 def me():
@@ -207,9 +196,7 @@ def me():
         return jsonify({"error": "Not authenticated"}), 401
     return jsonify({"user": user}), 200
 
-
 _RESET_ACK = "If an account exists for that username, a reset link has been sent."
-
 
 @auth_bp.route("/forgot-password", methods=["POST"])
 @rate_limit(max_attempts=5, window_seconds=60)
@@ -217,10 +204,6 @@ def forgot_password():
     data = request.get_json(force=True)
     username = data.get("username", "")
 
-    # Same response whether or not the user exists, and never include
-    # the token in the JSON — it stays in Mongo and is emailed when SMTP
-    # is configured. Returning the token in the browser was an account-
-    # takeover path whenever email was unset (typical on free hosting).
     if db.users_col.find_one({"username": username}):
         token = db.create_reset_token(username)
         if token:
@@ -233,7 +216,6 @@ def forgot_password():
                 )
 
     return jsonify({"message": _RESET_ACK}), 200
-
 
 @auth_bp.route("/reset-password", methods=["POST"])
 @rate_limit(max_attempts=8, window_seconds=60)
@@ -248,7 +230,6 @@ def reset_password():
     if not ok:
         return jsonify({"error": "This reset link is invalid or has expired."}), 400
     return jsonify({"message": "Password updated — you can now sign in."}), 200
-
 
 @auth_bp.route("/change-password", methods=["POST"])
 @rate_limit(max_attempts=8, window_seconds=60)
@@ -267,7 +248,6 @@ def change_password():
     if not db.set_user_password(username, new_password):
         return jsonify({"error": "Account not found."}), 404
     return jsonify({"message": "Password updated."}), 200
-
 
 @auth_bp.route("/2fa/setup", methods=["POST"])
 @login_required()
@@ -288,7 +268,6 @@ def setup_2fa():
     uri = twofa.get_provisioning_uri(secret, username)
     return jsonify({"secret": secret, "provisioning_uri": uri}), 200
 
-
 @auth_bp.route("/2fa/confirm", methods=["POST"])
 @login_required()
 def confirm_2fa():
@@ -301,7 +280,6 @@ def confirm_2fa():
     session["user"]["totp_enabled"] = True
     db.log_action(username, session["user"]["role"], "enable-2fa")
     return jsonify({"message": "Two-factor authentication enabled."}), 200
-
 
 @auth_bp.route("/2fa/disable", methods=["POST"])
 @login_required()

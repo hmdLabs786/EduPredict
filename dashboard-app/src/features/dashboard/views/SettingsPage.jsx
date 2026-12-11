@@ -63,7 +63,7 @@ export function SettingsPage({ user }) {
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
-        {/* 1. Profile & Role Scope */}
+
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
@@ -100,7 +100,6 @@ export function SettingsPage({ user }) {
           </CardContent>
         </Card>
 
-        {/* 2. Notification Preferences */}
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
@@ -132,7 +131,6 @@ export function SettingsPage({ user }) {
         </Card>
       </div>
 
-      {/* 3. Account Security */}
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">

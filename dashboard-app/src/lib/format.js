@@ -38,10 +38,6 @@ export function initials(name = "") {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-/**
- * "assignments_submitted_pct" → "Assignments submitted %" for chart axes
- * and tables. Keeps acronyms like GPA/LMS upper-cased.
- */
 const ACRONYMS = new Set(["gpa", "lms", "id", "avg"]);
 export function prettifyFeature(feature) {
   return String(feature)

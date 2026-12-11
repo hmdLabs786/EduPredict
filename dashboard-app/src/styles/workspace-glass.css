@@ -1,26 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
 
-/* ==================================================================
-   EduPredict — Workspace Liquid Glass
-   Scoped under .ep-workspace (plus body.ep-ws-portal for Radix portals).
-
-   HOW IT WORKS
-   Tailwind v4 compiles `@theme inline` utilities to raw var() lookups
-   (e.g. .bg-card { background-color: var(--card) }). Re-declaring the
-   shadcn tokens below therefore re-themes every existing page without
-   touching a single component. The few things tokens can't express
-   (blur, rim light, table/input/pill chrome) are handled by selectors
-   targeting the same class names your pages already use.
-
-   Theme classes are set by <AppShell>:  .ep-theme-dark | .ep-theme-light
-   Performance: blur is capped at 14px (10px on phones), nested glass never
-   re-blurs, hover motion is transform-only, aurora is one static fixed layer.
-   ================================================================== */
-
-/* ------------------------------------------------------------------
-   1. Tokens
-   ------------------------------------------------------------------ */
-
 .ep-workspace,
 body.ep-ws-portal {
   --ep-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -29,7 +8,6 @@ body.ep-ws-portal {
   --ep-font-sans: "Plus Jakarta Sans", "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --ep-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* route the existing Tailwind font utilities through the glass type system */
   --font-sans: var(--ep-font-sans);
   --font-serif: var(--ep-font-display);
   --font-mono: var(--ep-font-mono);
@@ -41,7 +19,6 @@ body.ep-ws-portal {
   --ep-cyan: #22d3ee;
 }
 
-/* ===== Midnight Navy-Slate Liquid Glass (dark) ===== */
 .ep-workspace.ep-theme-dark,
 body.ep-ws-portal.ep-theme-dark {
   color-scheme: dark;
@@ -116,7 +93,6 @@ body.ep-ws-portal.ep-theme-dark {
   --ep-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23A5B2CC' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
-/* ===== Warm Alabaster / Sandstone Mist Glass (light) ===== */
 .ep-workspace.ep-theme-light,
 body.ep-ws-portal.ep-theme-light {
   color-scheme: light;
@@ -195,10 +171,6 @@ body.ep-ws-portal.ep-theme-light {
   --ep-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234E596E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
-/* ------------------------------------------------------------------
-   2. Base typography, selection, scrollbar
-   ------------------------------------------------------------------ */
-
 .ep-workspace {
   position: relative;
   min-height: 100vh;
@@ -219,7 +191,6 @@ body.ep-ws-portal.ep-theme-light {
   background: color-mix(in srgb, var(--ep-cobalt) 35%, transparent);
 }
 
-/* page titles: Fraunces editorial; everything else stays Plus Jakarta Sans */
 .ep-workspace h1 {
   font-family: var(--ep-font-display);
   font-weight: 600;
@@ -232,7 +203,6 @@ body.ep-ws-portal.ep-theme-light {
   letter-spacing: -0.015em;
 }
 
-/* telemetry: Student IDs, GPAs, percentages, counters */
 .ep-workspace :is(.font-mono, .tnum, .ep-mono, .ep-id, code, kbd, samp, [data-mono], td[data-numeric], input[type="number"]) {
   font-family: var(--ep-font-mono);
   font-variant-numeric: tabular-nums;
@@ -245,7 +215,6 @@ body.ep-ws-portal.ep-theme-light {
   font-size: 0.88em;
 }
 
-/* custom scrollbar: page + any scroll container inside the workspace */
 html:has(.ep-workspace.ep-theme-dark) {
   --ep-sb-thumb: rgba(96, 165, 250, 0.38);
   --ep-sb-thumb-hover: rgba(96, 165, 250, 0.72);
@@ -257,7 +226,7 @@ html:has(.ep-workspace.ep-theme-light) {
   --ep-sb-track: rgba(30, 41, 59, 0.04);
 }
 @supports selector(::-webkit-scrollbar) {
-  /* Chromium 121+ ignores ::-webkit-scrollbar when scrollbar-width/-color are set */
+
   html:has(.ep-workspace), html:has(.ep-workspace) body, .ep-workspace, .ep-workspace * {
     scrollbar-width: auto;
     scrollbar-color: auto;
@@ -283,10 +252,6 @@ html:has(.ep-workspace.ep-theme-light) {
   }
 }
 
-/* ------------------------------------------------------------------
-   3. Glass surfaces (cards): 14px blur, 1px specular rim, soft depth
-   ------------------------------------------------------------------ */
-
 .ep-workspace :is(.bg-card, [data-slot="card"], .ep-glass) {
   background:
     linear-gradient(135deg, var(--ep-sheen-a) 0%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 64%, var(--ep-sheen-b) 100%),
@@ -297,7 +262,6 @@ html:has(.ep-workspace.ep-theme-light) {
   box-shadow: var(--ep-shadow), var(--ep-rim);
 }
 
-/* glass inside glass never re-blurs (keeps scroll at 60fps) */
 .ep-workspace :is(.bg-card, [data-slot="card"], .ep-glass) :is(.bg-card, [data-slot="card"], .ep-glass) {
   background: var(--ep-surface-inner);
   backdrop-filter: none;
@@ -305,7 +269,6 @@ html:has(.ep-workspace.ep-theme-light) {
   box-shadow: var(--ep-rim-sm);
 }
 
-/* explicit utility: gradient rim for hand-built surfaces (sidebar, top bar, hero panels) */
 .ep-workspace .ep-glass {
   position: relative;
   border: 1px solid var(--ep-border);
@@ -326,7 +289,6 @@ html:has(.ep-workspace.ep-theme-light) {
   transition: opacity 0.3s ease;
 }
 
-/* interactive cards: spring lift + stronger depth */
 .ep-workspace :is(a.bg-card, button.bg-card, .bg-card.cursor-pointer, [data-slot="card"].cursor-pointer, .ep-lift, [data-interactive]) {
   transition:
     transform 0.5s var(--ep-spring),
@@ -350,10 +312,6 @@ html:has(.ep-workspace.ep-theme-light) {
   outline-offset: 3px;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--ep-cobalt) 30%, transparent), 0 0 30px -4px color-mix(in srgb, var(--ep-cyan) 50%, transparent), var(--ep-rim);
 }
-
-/* ------------------------------------------------------------------
-   4. Tables
-   ------------------------------------------------------------------ */
 
 .ep-workspace table {
   border-collapse: separate;
@@ -386,10 +344,6 @@ html:has(.ep-workspace.ep-theme-light) {
   background-color: color-mix(in srgb, var(--ep-cobalt) 12%, transparent);
 }
 .ep-workspace caption { color: var(--muted-foreground); font-size: 0.82rem; }
-
-/* ------------------------------------------------------------------
-   5. Form controls
-   ------------------------------------------------------------------ */
 
 .ep-workspace :is(
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="hidden"], [type="submit"], [type="button"]),
@@ -426,7 +380,6 @@ html:has(.ep-workspace.ep-theme-light) {
 .ep-workspace :is(input, textarea, select, [role="combobox"]):disabled,
 .ep-workspace [role="combobox"][aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 
-/* native <select>: custom chevron, no OS chrome */
 .ep-workspace select {
   appearance: none;
   -webkit-appearance: none;
@@ -438,10 +391,8 @@ html:has(.ep-workspace.ep-theme-light) {
 }
 .ep-workspace select option { background: var(--ep-bg); color: var(--foreground); }
 
-/* search bars */
 .ep-workspace :is(input[type="search"], [role="searchbox"], .ep-search) { border-radius: 999px; }
 
-/* stop browsers painting autofill in their own colors */
 .ep-workspace input:-webkit-autofill {
   -webkit-text-fill-color: var(--foreground);
   caret-color: var(--foreground);
@@ -460,10 +411,6 @@ html:has(.ep-workspace.ep-theme-light) {
   font-weight: 600;
   cursor: pointer;
 }
-
-/* ------------------------------------------------------------------
-   6. Buttons
-   ------------------------------------------------------------------ */
 
 .ep-workspace :is(button, a, [role="button"]):is(.bg-primary, .ep-btn-primary),
 .ep-workspace [data-slot="button"][data-variant="default"] {
@@ -493,7 +440,6 @@ html:has(.ep-workspace.ep-theme-light) {
     0 10px 24px -10px color-mix(in srgb, var(--destructive) 70%, transparent);
 }
 
-/* spring lift (transform only) */
 .ep-workspace :is(button, a, [role="button"]):is(.bg-primary, .bg-secondary, .bg-background, .bg-destructive, .ep-btn-primary, .ep-btn-glass),
 .ep-workspace [data-slot="button"] {
   transition:
@@ -522,7 +468,6 @@ html:has(.ep-workspace.ep-theme-light) {
 .ep-workspace :is(button, a, [role="button"]):disabled,
 .ep-workspace [data-slot="button"]:disabled { cursor: not-allowed; }
 
-/* focus glow rings */
 .ep-workspace :is(button, a, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], summary):focus-visible {
   outline: 2px solid var(--ep-cyan);
   outline-offset: 2px;
@@ -534,10 +479,6 @@ html:has(.ep-workspace.ep-theme-light) {
     0 0 0 3px color-mix(in srgb, var(--ep-cobalt) 42%, transparent),
     0 0 28px -2px color-mix(in srgb, var(--ep-cyan) 55%, transparent);
 }
-
-/* ------------------------------------------------------------------
-   7. Status pills & badges
-   ------------------------------------------------------------------ */
 
 .ep-workspace :is(.ep-pill, [data-slot="badge"]) {
   display: inline-flex;
@@ -556,7 +497,6 @@ html:has(.ep-workspace.ep-theme-light) {
   box-shadow: inset 0 0 0 1px var(--ep-border-strong), var(--ep-rim-sm);
 }
 
-/* On Track: glowing emerald glass */
 .ep-workspace :is(.ep-pill-safe, .bg-safe-soft, [data-status="on-track"], [data-status="safe"], [data-status="low-risk"]):not(.ep-no-glass) {
   color: var(--safe);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 70%), var(--safe-soft);
@@ -565,7 +505,7 @@ html:has(.ep-workspace.ep-theme-light) {
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 0 18px -6px color-mix(in srgb, var(--safe) 70%, transparent);
 }
-/* Needs Attention / High Risk: rose glass */
+
 .ep-workspace :is(.ep-pill-risk, .bg-risk-soft, [data-status="needs-attention"], [data-status="high-risk"], [data-status="at-risk"]):not(.ep-no-glass) {
   color: var(--risk);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 70%), var(--risk-soft);
@@ -574,7 +514,7 @@ html:has(.ep-workspace.ep-theme-light) {
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 0 18px -6px color-mix(in srgb, var(--risk) 70%, transparent);
 }
-/* Watch: amber glass */
+
 .ep-workspace :is(.ep-pill-warn, [data-status="watch"], [data-status="medium-risk"]):not(.ep-no-glass) {
   color: var(--warn);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 70%), color-mix(in srgb, var(--warn) 14%, transparent);
@@ -583,7 +523,7 @@ html:has(.ep-workspace.ep-theme-light) {
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 0 18px -6px color-mix(in srgb, var(--warn) 60%, transparent);
 }
-/* Info / role: cobalt glass */
+
 .ep-workspace .ep-pill-info {
   color: var(--ep-cobalt);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 70%), var(--ep-info-soft);
@@ -591,10 +531,6 @@ html:has(.ep-workspace.ep-theme-light) {
     inset 0 0 0 1px color-mix(in srgb, var(--ep-cobalt) 40%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
-
-/* ------------------------------------------------------------------
-   8. Pagination, tabs, switches, progress
-   ------------------------------------------------------------------ */
 
 .ep-workspace :is(nav[aria-label="pagination" i], .ep-pager) :is(button, a) {
   min-width: 2.25rem;
@@ -657,11 +593,6 @@ html:has(.ep-workspace.ep-theme-light) {
   background-image: linear-gradient(90deg, var(--ep-cobalt), var(--ep-indigo));
 }
 
-/* ------------------------------------------------------------------
-   9. Portals (Radix Select / Dropdown / Dialog / Tooltip, Sonner toasts)
-   They render into <body>, so AppShell tags <body> with .ep-ws-portal.
-   ------------------------------------------------------------------ */
-
 body.ep-ws-portal :is(
   [role="listbox"],
   [role="menu"],
@@ -691,10 +622,6 @@ body.ep-ws-portal [role="option"][data-state="checked"] {
   color: var(--popover-foreground);
 }
 
-/* ------------------------------------------------------------------
-   10. Charts (Recharts)
-   ------------------------------------------------------------------ */
-
 .ep-workspace .recharts-default-tooltip {
   background: var(--popover) !important;
   border: 1px solid var(--ep-border-strong) !important;
@@ -714,11 +641,6 @@ body.ep-ws-portal [role="option"][data-state="checked"] {
 }
 .ep-workspace .recharts-legend-item-text { color: var(--muted-foreground) !important; font-family: var(--ep-font-sans); }
 
-/* ------------------------------------------------------------------
-   11. Workspace shell: floating sidebar rail, top bar, canvas
-   ------------------------------------------------------------------ */
-
-/* one static fixed layer: no animation, no blur filter, no repaint on scroll */
 .ep-ws-aurora {
   position: fixed;
   inset: 0;
@@ -750,7 +672,6 @@ body.ep-ws-portal [role="option"][data-state="checked"] {
 }
 .ep-workspace .ep-ws-skip:focus { transform: translateY(0); }
 
-/* ----- sidebar rail ----- */
 .ep-workspace .ep-ws-sidebar {
   position: fixed;
   top: 16px;
@@ -894,7 +815,6 @@ body.ep-ws-portal [role="option"][data-state="checked"] {
 }
 .ep-ws-avatar-sm { width: 34px; height: 34px; font-size: 0.74rem; }
 
-/* ----- main column ----- */
 .ep-ws-main {
   position: relative;
   z-index: 1;
@@ -1004,11 +924,6 @@ body.ep-ws-portal [role="option"][data-state="checked"] {
 .ep-theme-light .ep-ws-scrim { background: rgba(30, 35, 55, 0.28); }
 @keyframes ep-ws-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* ------------------------------------------------------------------
-   12. Responsive, fallbacks, accessibility
-   ------------------------------------------------------------------ */
-
-/* below 1024px the rail becomes a slide-in drawer (transform only) */
 @media (min-width: 1024px) {
   .ep-workspace .ep-ws-menu-btn,
   .ep-workspace .ep-ws-scrim {
@@ -1019,7 +934,7 @@ body.ep-ws-portal [role="option"][data-state="checked"] {
   .ep-ws-main { margin-left: 0; }
   .ep-workspace .ep-ws-sidebar {
     transform: translateX(calc(-100% - 24px));
-    visibility: hidden; /* keep the closed drawer out of the tab order */
+    visibility: hidden; 
     transition: transform 0.45s var(--ep-spring), visibility 0s linear 0.45s;
     max-width: calc(100vw - 32px);
   }

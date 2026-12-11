@@ -24,10 +24,8 @@ FATHER_FIRST_NAMES = [
 ]
 CLASSES = ["Grade 8", "Grade 9", "Grade 10"]
 
-
 def _clip(val, low, high):
     return max(low, min(high, val))
-
 
 def generate_cohort(n=N, seed=42):
     """Generate a deterministic, clean 100-student school cohort with directory + ML fields."""
@@ -94,14 +92,12 @@ def generate_cohort(n=N, seed=42):
             "dropout_risk": 0,
         })
 
-    # Top ~9% (9 students) marked high-risk (dropout_risk = 1)
     sorted_scores = sorted(risk_scores)
     threshold = sorted_scores[math.floor(0.91 * (n - 1))]
     for row, score in zip(rows, risk_scores):
         row["dropout_risk"] = 1 if score > threshold else 0
 
     return rows
-
 
 if __name__ == "__main__":
     rows = generate_cohort()

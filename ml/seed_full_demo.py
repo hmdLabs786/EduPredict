@@ -68,7 +68,6 @@ FLOAT_FIELDS = {
     "previous_semester_gpa",
 }
 
-
 def main():
     now = datetime.now(timezone.utc)
     client = MongoClient(MONGO_URI)
@@ -82,16 +81,13 @@ def main():
     users_col.create_index("username", unique=True)
     students_col.create_index("student_id", unique=True)
 
-    # Clear target collections for a clean deterministic re-seed
     institutions_col.delete_many({})
     users_col.delete_many({})
     students_col.delete_many({})
 
-    # 1. Seed 2 institutions
     inst_docs = [{**inst, "created_at": now} for inst in INSTITUTIONS]
     institutions_col.insert_many(inst_docs)
 
-    # Pre-compute hashes once per role password for fast seeding
     admin_hash = generate_password_hash("admin123")
     teacher_hash = generate_password_hash("teacher123")
     analyst_hash = generate_password_hash("analyst123")
@@ -112,7 +108,6 @@ def main():
         }
     ]
 
-    # Map (institution_id, class_name) -> primary teacher username
     class_teacher_map = {}
     for staff_id, full_name, email, inst_id, cls_name in TEACHERS:
         uname = staff_id.lower()
@@ -153,7 +148,6 @@ def main():
             "created_at": now,
         })
 
-    # 2. Load 100 students from data/students_100.csv and split 50/50
     csv_path = os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
         "data",
@@ -219,7 +213,6 @@ def main():
     print(f"Students:     {students_col.count_documents({})}")
     for inst_id in ("INST-101", "INST-102"):
         print(f"  - {inst_id}: {students_col.count_documents({'institution_id': inst_id})}")
-
 
 if __name__ == "__main__":
     main()

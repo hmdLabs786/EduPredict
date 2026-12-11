@@ -6,12 +6,9 @@ from extensions import login_required
 
 alerts_bp = Blueprint("alerts", __name__, url_prefix="/api/alerts")
 
-# Bound the stream so each connection frees its gunicorn thread instead
-# of looping forever. The browser reconnects (see useLiveAlerts).
 _STREAM_MAX_SECONDS = 25
 _POLL_SECONDS = 3
 _HEARTBEAT_SECONDS = 10
-
 
 @alerts_bp.route("", methods=["GET"])
 @login_required(roles=["admin", "teacher", "analyst"])
@@ -19,14 +16,12 @@ def get_alerts():
     alerts = db.list_alerts(resolved=False)
     return jsonify({"alerts": alerts, "count": len(alerts)}), 200
 
-
 @alerts_bp.route("/<alert_id>/resolve", methods=["POST"])
 @login_required(roles=["admin", "teacher"])
 def resolve_alert(alert_id):
     if not db.resolve_alert(alert_id):
         return jsonify({"error": "Alert not found"}), 404
     return jsonify({"message": "Marked resolved"}), 200
-
 
 @alerts_bp.route("/stream")
 @login_required(roles=["admin", "teacher", "analyst"])
@@ -37,7 +32,6 @@ def alerts_stream():
         last_heartbeat = 0.0
         existing = db.list_alerts(resolved=False, limit=200)
         last_seen_ids = set(f"{a['student_id']}-{a['created_at']}" for a in existing)
-        # Ask EventSource to retry quickly after we close the stream.
         yield "retry: 2000\n\n"
         while time.time() - started < _STREAM_MAX_SECONDS:
             alerts = db.list_alerts(resolved=False, limit=20)

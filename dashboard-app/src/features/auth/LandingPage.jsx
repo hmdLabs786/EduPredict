@@ -26,19 +26,6 @@ import {
 } from "lucide-react";
 import { useTheme } from "../../lib/theme";
 
-/* ------------------------------------------------------------------
-   EduPredict — Landing Page (Liquid Glass, performance-tuned)
-   Self-contained: scoped styles, standard React hooks only
-   (useState / useEffect / useRef), lucide-react icons only.
-
-   Performance model
-   - Continuous motion is limited to transform / opacity.
-   - backdrop-filter is capped at 12-16px blur.
-   - Ambient aurora is static radial-gradients (no blur filters, no JS).
-   - Pointer effects (spotlight + tilt) are rAF-throttled.
-   - Scroll listeners are passive; section tracking uses IntersectionObserver.
-   ------------------------------------------------------------------ */
-
 const NAV_LINKS = [
   { id: "capabilities", label: "Capabilities" },
   { id: "simulator", label: "Live Simulator" },
@@ -144,7 +131,6 @@ function clamp(n, min, max) {
   return Math.min(max, Math.max(min, n));
 }
 
-/* Reveal stagger is capped at 0ms / 50ms / 100ms so nothing waits long. */
 function stagger(i) {
   return `${Math.min(i, 2) * 50}ms`;
 }
@@ -162,8 +148,6 @@ function prefersReducedMotion() {
   );
 }
 
-/* rAF-throttled cursor spotlight. Pointer events only store coordinates;
-   the single layout read and the style writes happen once per frame. */
 const spotlightState = new WeakMap();
 
 function trackPointer(e) {
@@ -185,7 +169,6 @@ function trackPointer(e) {
 }
 const spot = { onMouseMove: trackPointer };
 
-/* Pure risk model — higher score = higher risk. */
 function computeRisk(attendance, gpa, assignment) {
   const aNorm = clamp((attendance - 50) / 50, 0, 1);
   const gNorm = clamp((gpa - 1.5) / 2.5, 0, 1);
@@ -220,9 +203,6 @@ function computeRisk(attendance, gpa, assignment) {
   };
 }
 
-/* ------------------------- Reveal hook ------------------------- */
-
-/* Marks every [data-reveal] element with data-in the first time it nears the viewport. */
 function useRevealOnScroll(rootRef) {
   useEffect(() => {
     const root = rootRef.current;
@@ -250,8 +230,6 @@ function useRevealOnScroll(rootRef) {
   }, [rootRef]);
 }
 
-/* ---------------------------- Logo ---------------------------- */
-
 function Crest({ className }) {
   return (
     <svg
@@ -278,8 +256,6 @@ function Crest({ className }) {
   );
 }
 
-/* ---------------------------- Navbar ---------------------------- */
-
 function Navbar({ onSignIn, onRegister, theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -288,7 +264,6 @@ function Navbar({ onSignIn, onRegister, theme, onToggleTheme }) {
   const [pill, setPill] = useState({ left: 0, width: 0, show: false });
   const btnRefs = useRef({});
 
-  /* Scroll position only (no layout reads). setState bails out when unchanged. */
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -308,7 +283,6 @@ function Navbar({ onSignIn, onRegister, theme, onToggleTheme }) {
     };
   }, []);
 
-  /* Active-section tracking via IntersectionObserver: a thin band near the top third. */
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return undefined;
     const io = new IntersectionObserver(
@@ -328,7 +302,6 @@ function Navbar({ onSignIn, onRegister, theme, onToggleTheme }) {
 
   const active = deep ? spy : null;
 
-  /* Slide the indicator pill behind the active link. */
   useEffect(() => {
     const measure = () => {
       const btn = active ? btnRefs.current[active] : null;
@@ -343,7 +316,6 @@ function Navbar({ onSignIn, onRegister, theme, onToggleTheme }) {
     return () => window.removeEventListener("resize", measure);
   }, [active]);
 
-  /* Drawer: close on Escape or when the viewport grows past the mobile breakpoint. */
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => {
@@ -462,8 +434,6 @@ function Navbar({ onSignIn, onRegister, theme, onToggleTheme }) {
   );
 }
 
-/* ---------------------------- Risk Simulator ---------------------------- */
-
 function RiskSimulator() {
   const [attendance, setAttendance] = useState(78);
   const [gpa, setGpa] = useState(2.3);
@@ -481,8 +451,6 @@ function RiskSimulator() {
     []
   );
 
-  /* Tilt + spotlight are written straight to the element once per frame:
-     no React state, no re-render, no synchronous layout read in the event. */
   const handleMove = (e) => {
     pointRef.current.x = e.clientX;
     pointRef.current.y = e.clientY;
@@ -598,8 +566,6 @@ function SimSlider({ label, value, onChange, min, max, step, unit, decimals = 0 
   );
 }
 
-/* ---------------------------- Hero ---------------------------- */
-
 function Hero({ onSignIn, onRegister }) {
   return (
     <section id="top" className="ep-hero">
@@ -635,8 +601,6 @@ function Hero({ onSignIn, onRegister }) {
   );
 }
 
-/* ---------------------------- Capabilities (Bento) ---------------------------- */
-
 function Capabilities() {
   return (
     <section id="capabilities" className="ep-section">
@@ -666,15 +630,13 @@ function Capabilities() {
   );
 }
 
-/* ---------------------------- Role Workspaces ---------------------------- */
-
 function RoleWorkspaces() {
   const [active, setActive] = useState(ROLES[0].key);
   const role = ROLES.find((r) => r.key === active) || ROLES[0];
 
   const selectRole = (e, key) => {
     setActive(key);
-    /* On narrow screens the tabs form a scrollable strip: keep the chosen tab in view. */
+
     const tab = e.currentTarget;
     const strip = tab.parentElement;
     if (strip && strip.scrollWidth > strip.clientWidth && tab.scrollIntoView) {
@@ -742,8 +704,6 @@ function RoleWorkspaces() {
   );
 }
 
-/* ---------------------------- Architecture strip ---------------------------- */
-
 function Architecture() {
   const steps = [
     { icon: Database, label: "MongoDB", sub: "Operational store" },
@@ -780,8 +740,6 @@ function Architecture() {
   );
 }
 
-/* ---------------------------- CTA Banner ---------------------------- */
-
 function CtaBanner({ onSignIn, onRegister }) {
   return (
     <section className="ep-section">
@@ -805,8 +763,6 @@ function CtaBanner({ onSignIn, onRegister }) {
     </section>
   );
 }
-
-/* ---------------------------- Footer ---------------------------- */
 
 function Footer() {
   return (
@@ -836,8 +792,6 @@ function Footer() {
     </footer>
   );
 }
-
-/* ---------------------------- Root component ---------------------------- */
 
 export function LandingPage({ onSignIn, onRegister, onLogin, onSignup, theme: themeProp, onToggleTheme }) {
   const rootRef = useRef(null);

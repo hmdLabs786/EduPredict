@@ -5,13 +5,10 @@ from extensions import login_required, stats
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/api")
 
-
-# Teacher/Analyst signups require admin approval before they can log in.
 @admin_bp.route("/admin/pending-users", methods=["GET"])
 @login_required(roles=["admin"])
 def list_pending_users():
     return jsonify({"pending": db.list_pending_users()}), 200
-
 
 @admin_bp.route("/admin/approve/<username>", methods=["POST"])
 @login_required(roles=["admin"])
@@ -33,7 +30,6 @@ def approve_pending_user(username):
     if not isinstance(data, dict):
         return jsonify({"error": "Expected a JSON object"}), 400
 
-    # Resolve institution_id / school_id and class_name / class_id from body or stored registration
     inst_val = data.get("institution_id") or data.get("school_id") or pending_user.get("institution_id") or pending_user.get("school_id")
     cls_val = data.get("class_name") or data.get("class_id") or pending_user.get("class_name") or pending_user.get("class_id")
 
@@ -48,7 +44,6 @@ def approve_pending_user(username):
             return jsonify({"error": "Assign this account to its school before approval"}), 400
         db.approve_user(username, school_id=inst_val.strip())
     else:
-        # Student approval
         eff_inst = inst_val.strip() if isinstance(inst_val, str) and inst_val.strip() else None
         eff_cls = cls_val.strip() if isinstance(cls_val, str) and cls_val.strip() else None
         db.approve_user(username, school_id=eff_inst, class_id=eff_cls)
@@ -100,14 +95,12 @@ def approve_pending_user(username):
     db.log_action(session["user"]["username"], "admin", action, target=username)
     return jsonify({"message": f"{username} approved."}), 200
 
-
 @admin_bp.route("/admin/reject/<username>", methods=["POST"])
 @login_required(roles=["admin"])
 def reject_pending_user(username):
     db.reject_user(username)
     db.log_action(session["user"]["username"], "admin", "reject-user", target=username)
     return jsonify({"message": f"{username} rejected."}), 200
-
 
 @admin_bp.route("/admin/teachers", methods=["GET"])
 @login_required(roles=["admin"])
@@ -116,14 +109,12 @@ def list_teachers():
     teachers = db.list_users_by_role("teacher", institution_id=institution_id)
     return jsonify({"teachers": teachers, "count": len(teachers)}), 200
 
-
 @admin_bp.route("/admin/analysts", methods=["GET"])
 @login_required(roles=["admin"])
 def list_analysts():
     institution_id = (request.args.get("institution_id") or "").strip() or None
     analysts = db.list_users_by_role("analyst", institution_id=institution_id)
     return jsonify({"analysts": analysts, "count": len(analysts)}), 200
-
 
 @admin_bp.route("/admin/users/<username>", methods=["DELETE"])
 @login_required(roles=["admin"])
@@ -135,8 +126,6 @@ def delete_user_route(username):
     db.log_action(session["user"]["username"], "admin", "delete-user", target=username)
     return jsonify({"message": f"{username} deleted."}), 200
 
-
-# Audit log — admin-only visibility into who did what and when.
 @admin_bp.route("/audit-log", methods=["GET"])
 @login_required(roles=["admin"])
 def get_audit_log():
@@ -156,8 +145,6 @@ def get_audit_log():
         "per_page": per_page,
     }), 200
 
-
-# Numbers tracked in extensions.stats, updated by the request hooks in app.py.
 @admin_bp.route("/system/stats", methods=["GET"])
 @login_required(roles=["admin"])
 def system_stats():
@@ -175,7 +162,6 @@ def system_stats():
         "user_count": db.users_col.count_documents({}),
         "unresolved_alerts": db.alerts_col.count_documents({"resolved": False}),
     }), 200
-
 
 @admin_bp.route("/admin/stats", methods=["GET"])
 @login_required(roles=["admin"])

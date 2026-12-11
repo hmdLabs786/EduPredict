@@ -1,11 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { ShieldAlert, ShieldCheck, ShieldQuestion } from "lucide-react";
 
-/**
- * Risk is the load-bearing semantic in this product, so it gets a single
- * consistent presentation everywhere: icon + word, never color alone.
- * Accepts the API's numeric flag (0/1) or the model's label string.
- */
 export function RiskBadge({ risk, className }) {
   const isHigh = risk === 1 || risk === "1" || risk === "High Risk" || risk === "high";
   if (risk === undefined || risk === null || risk === "") {

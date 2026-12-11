@@ -216,7 +216,7 @@ export function InstitutionSelector({ user, onSelect, onLogout }) {
       <div className="ep-ws-aurora" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 py-8">
-        {/* Top bar */}
+
         <header className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Crest />
@@ -244,7 +244,6 @@ export function InstitutionSelector({ user, onSelect, onLogout }) {
           </div>
         </header>
 
-        {/* Netflix-style Profile Picker */}
         <main className="flex flex-1 flex-col items-center justify-center py-12">
           <div className="mb-10 text-center">
             <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
@@ -360,7 +359,6 @@ export function InstitutionSelector({ user, onSelect, onLogout }) {
                 );
               })}
 
-              {/* + Add Institution Card */}
               <button
                 type="button"
                 onClick={openCreate}
@@ -381,7 +379,6 @@ export function InstitutionSelector({ user, onSelect, onLogout }) {
         </main>
       </div>
 
-      {/* Add Institution Modal */}
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         <DialogContent>
           <DialogHeader>
@@ -400,7 +397,6 @@ export function InstitutionSelector({ user, onSelect, onLogout }) {
         </DialogContent>
       </Dialog>
 
-      {/* Edit Institution Modal */}
       <Dialog open={!!editTarget} onOpenChange={(open) => !open && setEditTarget(null)}>
         <DialogContent>
           <DialogHeader>
@@ -419,7 +415,6 @@ export function InstitutionSelector({ user, onSelect, onLogout }) {
         </DialogContent>
       </Dialog>
 
-      {/* Delete Confirmation Modal */}
       <Dialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
         <DialogContent>
           <DialogHeader>
