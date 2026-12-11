@@ -1,16 +1,19 @@
 import * as React from "react";
 import { AppShell, ROLE_NAV } from "@/components/app-shell";
 import { SettingsDialog } from "@/components/settings-dialog";
-import { FeedbackDock } from "@/components/feedback-dock";
 import { LiveAlertBanner, useLiveAlerts } from "@/components/live-alert";
 import { Toaster } from "@/components/ui/sonner";
+import { apiGet } from "@/lib/api";
 import { AdminGovernance, AdminOverview, AdminRegister } from "@/features/dashboard/views/AdminView";
+import { AdminAnalysts, AdminInstitutions, AdminTeachers } from "@/features/dashboard/views/InstitutionsView";
+import { NotificationsCenter } from "@/features/dashboard/views/NotificationsView";
+import { WhatsAppMessages } from "@/features/dashboard/views/MessagesView";
 import { TeacherPredictors, TeacherRoster } from "@/features/dashboard/views/TeacherView";
 import { SettingsPage } from "@/features/dashboard/views/SettingsPage";
 import { FeedbackSupportPage } from "@/features/dashboard/views/FeedbackSupportPage";
 import { StudentGoals, StudentOverview, StudentPredictors } from "@/features/dashboard/views/StudentView";
 import { AnalystCohorts, AnalystModel, AnalystOverview } from "@/features/dashboard/views/AnalystView";
-import { AdminFeedbackQueue, AnalyticsTrend, InAppMessages } from "@/features/dashboard/views/EngagementView";
+import { AdminFeedbackQueue, AnalyticsTrend } from "@/features/dashboard/views/EngagementView";
 import { ErrorScreen } from "@/features/errors/ErrorScreen";
 
 /**
@@ -23,8 +26,26 @@ export function DashboardApp({ user, onLogout }) {
   const [section, setSection] = React.useState(nav[0]?.id || "overview");
   const [settingsOpen, setSettingsOpen] = React.useState(false);
   const [dismissedAlert, setDismissedAlert] = React.useState(null);
+  const [unreadCount, setUnreadCount] = React.useState(0);
 
   const liveAlert = useLiveAlerts(["admin", "teacher", "analyst"].includes(user.role));
+
+  React.useEffect(() => {
+    let active = true;
+    const fetchUnread = () => {
+      apiGet("/notifications")
+        .then((res) => {
+          if (active) setUnreadCount(res.unread_count || 0);
+        })
+        .catch(() => {});
+    };
+    fetchUnread();
+    const timer = window.setInterval(fetchUnread, 30000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [user.username]);
 
   React.useEffect(() => {
     const openSettings = () => setSection("settings");
@@ -51,6 +72,7 @@ export function DashboardApp({ user, onLogout }) {
         onSectionChange={setSection}
         onLogout={onLogout}
         onOpenSettings={() => setSection("settings")}
+        unreadCount={unreadCount}
         alertSlot={
           showAlert ? (
             <LiveAlertBanner alert={liveAlert} onDismiss={() => setDismissedAlert(liveAlert)} />
@@ -58,7 +80,13 @@ export function DashboardApp({ user, onLogout }) {
         }
       >
         <div key={section} className="animate-rise">
-          <SectionView role={user.role} section={section} user={user} onNavigate={setSection} />
+          <SectionView
+            role={user.role}
+            section={section}
+            user={user}
+            onNavigate={setSection}
+            onUnreadChange={setUnreadCount}
+          />
         </div>
       </AppShell>
 
@@ -68,26 +96,29 @@ export function DashboardApp({ user, onLogout }) {
   );
 }
 
-function SectionView({ role, section, user, onNavigate }) {
+function SectionView({ role, section, user, onNavigate, onUnreadChange }) {
   if (section === "settings") return <SettingsPage user={user} />;
-  if (section === "support") return <FeedbackSupportPage user={user} />;
+  if (section === "support" && role !== "admin") return <FeedbackSupportPage user={user} />;
+  if (section === "notifications") return <NotificationsCenter onUnreadChange={onUnreadChange} />;
+  if (section === "messages") return <WhatsAppMessages user={user} />;
+
   if (role === "admin") {
+    if (section === "institutions") return <AdminInstitutions />;
     if (section === "students") return <AdminRegister />;
+    if (section === "teachers") return <AdminTeachers />;
+    if (section === "analysts") return <AdminAnalysts />;
     if (section === "feedback") return <AdminFeedbackQueue />;
     if (section === "trend") return <AnalyticsTrend />;
-    if (section === "messages") return <InAppMessages user={user} />;
     if (section === "governance") return <AdminGovernance />;
     return <AdminOverview onNavigate={onNavigate} />;
   }
   if (role === "teacher") {
     if (section === "predictors") return <TeacherPredictors />;
-    if (section === "messages") return <InAppMessages user={user} />;
     return <TeacherRoster />;
   }
   if (role === "student") {
     if (section === "predictors") return <StudentPredictors />;
     if (section === "goal") return <StudentGoals user={user} />;
-    if (section === "messages") return <InAppMessages user={user} />;
     return <StudentOverview user={user} />;
   }
   if (role === "analyst") {

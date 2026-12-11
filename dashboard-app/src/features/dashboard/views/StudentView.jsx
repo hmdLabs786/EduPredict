@@ -91,6 +91,23 @@ export function StudentOverview({ user }) {
         actions={<RiskBadge risk={r.dropout_risk} />}
       />
 
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border/70 bg-card/60 px-4 py-3 text-xs">
+        <span>
+          <span className="text-muted-foreground">Institution: </span>
+          <span className="font-mono font-medium">{r.institution_id || r.school_id || user.institution_id || "—"}</span>
+        </span>
+        <span className="text-muted-foreground">·</span>
+        <span>
+          <span className="text-muted-foreground">Class: </span>
+          <span className="font-medium">{r.class_name || r.class_id || user.class_name || "—"}</span>
+        </span>
+        <span className="text-muted-foreground">·</span>
+        <span>
+          <span className="text-muted-foreground">Assigned Teacher: </span>
+          <span className="font-mono font-medium">{r.teacher ? `@${r.teacher}` : "Not yet assigned"}</span>
+        </span>
+      </div>
+
       <div
         className="flex items-start gap-3 rounded-xl border p-4"
         style={{

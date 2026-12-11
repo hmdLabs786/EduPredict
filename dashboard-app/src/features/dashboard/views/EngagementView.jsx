@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Check, Loader2, MessageSquare, Send } from "lucide-react";
+import { Check, Loader2, MessageSquare, Send, Trash2 } from "lucide-react";
 import {
   CartesianGrid,
   Line,
@@ -10,8 +10,8 @@ import {
   YAxis,
 } from "recharts";
 import { toast } from "sonner";
-import { apiGet, apiPost } from "@/lib/api";
-import { getRiskTrend, listFeedback, listStudents, resolveFeedback } from "@/lib/resources";
+import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api";
+import { getRiskTrend, listStudents } from "@/lib/resources";
 import { useAsync } from "@/lib/use-async";
 import { formatDateTime } from "@/lib/format";
 import { PageHeader, SectionHeader } from "@/components/page-header";
@@ -24,18 +24,43 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
 export function AdminFeedbackQueue() {
-  const feedback = useAsync(listFeedback);
+  const [statusFilter, setStatusFilter] = React.useState("all");
+  const feedback = useAsync(
+    () =>
+      apiGet(`/feedback${statusFilter !== "all" ? `?status=${encodeURIComponent(statusFilter)}` : ""}`).then(
+        (r) => r.feedback || []
+      ),
+    [statusFilter]
+  );
   const [busy, setBusy] = React.useState(null);
+  const [notes, setNotes] = React.useState({});
   const rows = feedback.data || [];
 
-  async function resolve(item) {
+  async function updateItem(item, nextStatus) {
     setBusy(item._id);
     try {
-      await resolveFeedback(item._id);
-      toast.success("Feedback marked resolved.");
+      const admin_note = notes[item._id] !== undefined ? notes[item._id] : item.admin_note;
+      await apiPatch(`/feedback/${item._id}`, {
+        status: nextStatus,
+        ...(admin_note ? { admin_note } : {}),
+      });
+      toast.success(`Updated to ${nextStatus}`);
       feedback.refresh();
     } catch (error) {
-      toast.error(error.message || "Couldn't resolve feedback.");
+      toast.error(error.message || "Couldn't update feedback.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function deleteItem(item) {
+    setBusy(item._id);
+    try {
+      await apiDelete(`/feedback/${item._id}`);
+      toast.success("Feedback deleted.");
+      feedback.refresh();
+    } catch (error) {
+      toast.error(error.message || "Couldn't delete feedback.");
     } finally {
       setBusy(null);
     }
@@ -45,47 +70,89 @@ export function AdminFeedbackQueue() {
     <div className="space-y-5">
       <PageHeader
         eyebrow="Administration"
-        title="Feedback queue"
-        description="Review feedback submitted by users and mark resolved items."
+        title="Help Requests"
+        description="Review user feedback, reply with notes, update status, or remove resolved entries."
       />
       <Card>
         <CardHeader className="pb-3">
           <SectionHeader
-            title="Open feedback"
-            description={`${rows.length} open ${rows.length === 1 ? "item" : "items"}`}
-            actions={<MessageSquare className="size-3.5 text-muted-foreground" />}
+            title="Feedback Inbox"
+            description={`${rows.length} ${rows.length === 1 ? "item" : "items"}`}
+            actions={
+              <select
+                aria-label="Filter feedback status"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="h-8 rounded-md border border-input bg-background px-2.5 text-xs"
+              >
+                <option value="all">All Statuses</option>
+                <option value="open">Open</option>
+                <option value="in_progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            }
           />
         </CardHeader>
         <CardContent className="pt-0">
           {feedback.loading ? <LoadingBlock label="Loading feedback…" /> : null}
           {feedback.status === "error" ? <ErrorState message={feedback.error} onRetry={feedback.refresh} /> : null}
           {!feedback.loading && feedback.status !== "error" && rows.length === 0 ? (
-            <EmptyState title="Queue is clear" description="New submissions will appear here." className="py-8" />
+            <EmptyState title="Queue is clear" description="No feedback matches this filter." className="py-8" />
           ) : null}
           {rows.length > 0 ? (
             <ul className="divide-y divide-border/50">
               {rows.map((item) => (
-                <li key={item._id} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="min-w-0 space-y-1.5">
+                <li key={item._id} className="flex flex-col gap-3 py-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-medium">{item.username}</span>
                       <Badge variant="outline" className="capitalize">{item.category}</Badge>
+                      <Badge variant={item.status === "resolved" ? "secondary" : "default"} className="capitalize">
+                        {item.status || "open"}
+                      </Badge>
                       <span className="text-[0.6875rem] text-muted-foreground">
                         {item.role} · {formatDateTime(item.created_at)}
                       </span>
                     </div>
-                    <p className="whitespace-pre-wrap text-sm text-muted-foreground">{item.message}</p>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      disabled={busy === item._id}
+                      onClick={() => deleteItem(item)}
+                      className="text-destructive hover:text-destructive"
+                    >
+                      <Trash2 className="mr-1 h-3.5 w-3.5" />
+                      Delete
+                    </Button>
                   </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="shrink-0"
-                    disabled={busy === item._id}
-                    onClick={() => resolve(item)}
-                  >
-                    {busy === item._id ? <Loader2 className="size-3.5 animate-spin" /> : <Check className="size-3.5" />}
-                    Resolve
-                  </Button>
+                  <p className="whitespace-pre-wrap text-sm text-muted-foreground">{item.message}</p>
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                    <Input
+                      className="h-8 text-xs"
+                      placeholder="Add admin reply / resolution note..."
+                      value={notes[item._id] ?? item.admin_note ?? ""}
+                      onChange={(e) => setNotes((prev) => ({ ...prev, [item._id]: e.target.value }))}
+                    />
+                    <div className="flex shrink-0 gap-1.5">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={busy === item._id}
+                        onClick={() => updateItem(item, "in_progress")}
+                      >
+                        In Progress
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={busy === item._id}
+                        onClick={() => updateItem(item, "resolved")}
+                      >
+                        {busy === item._id ? <Loader2 className="mr-1 size-3.5 animate-spin" /> : <Check className="mr-1 size-3.5" />}
+                        Resolve
+                      </Button>
+                    </div>
+                  </div>
                 </li>
               ))}
             </ul>

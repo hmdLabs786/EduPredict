@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import {
+  Bell,
   BookOpen,
+  Building2,
   ChevronRight,
   ClipboardList,
   Compass,
@@ -16,6 +18,7 @@ import {
   Shield,
   Sparkles,
   Sun,
+  UserCheck,
   Users,
   X,
 } from "lucide-react";
@@ -34,28 +37,35 @@ export const ROLE_LABEL = {
 export const ROLE_NAV = {
   admin: [
     { id: "overview", label: "Home Dashboard", icon: LayoutDashboard, group: "Workspace" },
+    { id: "institutions", label: "Institutions", icon: Building2, group: "Workspace" },
     { id: "students", label: "All Students", icon: Users, group: "Workspace" },
-    { id: "feedback", label: "Help Requests", icon: MessageSquare, group: "Workspace" },
-    { id: "trend", label: "Progress & Risk Trends", icon: LineChart, group: "Workspace" },
-    { id: "messages", label: "Messages & Notes", icon: MessageSquare, group: "Workspace" },
-    { id: "governance", label: "User Approvals & Logs", icon: Shield, group: "Workspace" },
+    { id: "teachers", label: "Teachers", icon: GraduationCap, group: "Workspace" },
+    { id: "analysts", label: "Analysts", icon: UserCheck, group: "Workspace" },
+    { id: "messages", label: "Messages", icon: MessageSquare, group: "Communication" },
+    { id: "notifications", label: "Notifications", icon: Bell, group: "Communication" },
+    { id: "governance", label: "User Approvals & Logs", icon: Shield, group: "Governance" },
+    { id: "feedback", label: "Help Requests", icon: LifeBuoy, group: "Governance" },
   ],
   teacher: [
     { id: "roster", label: "All Students", icon: ClipboardList, group: "Workspace" },
     { id: "predictors", label: "What-If Calculators", icon: Sparkles, group: "Workspace" },
-    { id: "messages", label: "Messages & Notes", icon: MessageSquare, group: "Workspace" },
+    { id: "messages", label: "Messages", icon: MessageSquare, group: "Communication" },
+    { id: "notifications", label: "Notifications", icon: Bell, group: "Communication" },
   ],
   student: [
     { id: "overview", label: "Home Dashboard", icon: GraduationCap, group: "Workspace" },
-    { id: "goal", label: "Goals & badges", icon: Compass, group: "Workspace" },
+    { id: "goal", label: "Goals & Badges", icon: Compass, group: "Workspace" },
     { id: "predictors", label: "What-If Calculators", icon: LineChart, group: "Workspace" },
-    { id: "messages", label: "Messages & Notes", icon: MessageSquare, group: "Workspace" },
+    { id: "messages", label: "Messages", icon: MessageSquare, group: "Communication" },
+    { id: "notifications", label: "Notifications", icon: Bell, group: "Communication" },
   ],
   analyst: [
     { id: "overview", label: "Home Dashboard", icon: LayoutDashboard, group: "Workspace" },
-    { id: "model", label: "Model lab", icon: BookOpen, group: "Workspace" },
+    { id: "model", label: "Model Lab", icon: BookOpen, group: "Workspace" },
     { id: "cohorts", label: "Cohorts", icon: Users, group: "Workspace" },
     { id: "trend", label: "Progress & Risk Trends", icon: LineChart, group: "Workspace" },
+    { id: "messages", label: "Messages", icon: MessageSquare, group: "Communication" },
+    { id: "notifications", label: "Notifications", icon: Bell, group: "Communication" },
   ],
 };
 
@@ -136,6 +146,7 @@ export function AppShell({
   children,
   sseConnected,
   live = true,
+  unreadCount = 0,
 }) {
   const [navOpen, setNavOpen] = useState(false);
 
@@ -248,6 +259,14 @@ export function AppShell({
                   >
                     {Icon ? <Icon size={17} aria-hidden="true" /> : null}
                     <span className="ep-ws-item-label">{item.label}</span>
+                    {id === "notifications" && unreadCount > 0 && (
+                      <span
+                        className="ep-pill ep-pill-info"
+                        style={{ marginLeft: "auto", fontSize: 10, padding: "1px 6px" }}
+                      >
+                        {unreadCount > 99 ? "99+" : unreadCount}
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -265,15 +284,17 @@ export function AppShell({
               <Settings size={17} aria-hidden="true" />
               <span className="ep-ws-item-label">Settings &amp; security</span>
             </button>
-            <button
-              type="button"
-              className="ep-ws-item"
-              aria-current={activeId === "support" ? "page" : undefined}
-              onClick={openFeedback}
-            >
-              <LifeBuoy size={17} aria-hidden="true" />
-              <span className="ep-ws-item-label">Feedback &amp; support</span>
-            </button>
+            {role !== "admin" && (
+              <button
+                type="button"
+                className="ep-ws-item"
+                aria-current={activeId === "support" ? "page" : undefined}
+                onClick={openFeedback}
+              >
+                <LifeBuoy size={17} aria-hidden="true" />
+                <span className="ep-ws-item-label">Feedback &amp; support</span>
+              </button>
+            )}
           </div>
         </nav>
 
@@ -335,6 +356,23 @@ export function AppShell({
               <span className="ep-ws-live-dot" aria-hidden="true" />
               <span className="ep-ws-live-text">{isLive ? "Live monitoring" : "Monitoring paused"}</span>
             </span>
+
+            <button
+              type="button"
+              className="ep-ws-iconbtn relative"
+              onClick={() => go({ id: "notifications" })}
+              aria-label="Notifications"
+              title="Notifications"
+            >
+              <Bell size={16} />
+              {unreadCount > 0 && (
+                <span
+                  className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white"
+                >
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </span>
+              )}
+            </button>
 
             <button
               type="button"

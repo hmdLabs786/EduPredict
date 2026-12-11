@@ -23,8 +23,13 @@ import {
   GraduationCap,
   BarChart3,
   Circle,
+  Building2,
+  Phone,
+  BookOpen,
+  Search,
 } from "lucide-react";
 import { useTheme } from "../../lib/theme";
+import { API_BASE } from "../../lib/api";
 
 /* ------------------------------------------------------------------
    EduPredict — Sign In & Create Account (LoginScreen)
@@ -65,10 +70,16 @@ const EMPTY_LOGIN = { username: "", password: "", totp_code: "" };
 const EMPTY_REGISTER = {
   role: "student",
   full_name: "",
+  father_name: "",
   email: "",
+  phone: "",
+  age: "",
+  gender: "Male",
   username: "",
   password: "",
   student_id: "",
+  institution_id: "",
+  class_name: "Grade 9",
 };
 
 /* rAF-throttled cursor spotlight: pointer events store coordinates; one read + write per frame. */
@@ -323,6 +334,9 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
   const [show2fa, setShow2fa] = useState(false);
   const [twoFaRequired, setTwoFaRequired] = useState(false);
   const [reg, setReg] = useState(EMPTY_REGISTER);
+  const [institutions, setInstitutions] = useState([]);
+  const [instQuery, setInstQuery] = useState("");
+  const [instLoading, setInstLoading] = useState(false);
 
   const mountedRef = useRef(true);
   const totpRef = useRef(null);
@@ -333,6 +347,31 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
       mountedRef.current = false;
     };
   }, []);
+
+  /* Fetch institutions for live searchable selector during registration. */
+  useEffect(() => {
+    if (mode !== "register") return;
+    let active = true;
+    setInstLoading(true);
+    const q = instQuery.trim();
+    const url = `${API_BASE}/institutions${q ? `?search=${encodeURIComponent(q)}` : ""}`;
+    fetch(url)
+      .then((r) => (r.ok ? r.json() : { institutions: [] }))
+      .then((data) => {
+        if (!active) return;
+        const list = Array.isArray(data?.institutions) ? data.institutions : [];
+        setInstitutions(list);
+      })
+      .catch(() => {
+        if (active) setInstitutions([]);
+      })
+      .finally(() => {
+        if (active) setInstLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [mode, instQuery]);
 
   /* Follow the parent if it switches between login / register. */
   useEffect(() => {
@@ -438,14 +477,32 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
       return;
     }
 
+    if (!reg.institution_id.trim()) {
+      setNotice({
+        tone: "error",
+        text: "Please search and select your institution before creating an account.",
+      });
+      return;
+    }
+
     const payload = {
       full_name: reg.full_name.trim(),
       email: reg.email.trim(),
       username: reg.username.trim(),
       password: reg.password,
       role: reg.role,
+      institution_id: reg.institution_id.trim(),
     };
-    if (reg.role === "student") payload.student_id = reg.student_id.trim();
+    if (reg.role === "teacher" || reg.role === "student") {
+      payload.class_name = reg.class_name;
+    }
+    if (reg.role === "student") {
+      payload.student_id = reg.student_id.trim();
+      if (reg.father_name.trim()) payload.father_name = reg.father_name.trim();
+      if (reg.phone.trim()) payload.phone = reg.phone.trim();
+      if (reg.age !== "") payload.age = Number(reg.age);
+      if (reg.gender) payload.gender = reg.gender;
+    }
 
     setLoading(true);
     try {
@@ -1513,6 +1570,124 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
                       </p>
                     </fieldset>
 
+                    {/* Institution Selector (live search) */}
+                    <div className="lg-field">
+                      <div className="lg-label-row">
+                        <label className="lg-label" htmlFor="lg-reg-inst-search">
+                          Institution
+                        </label>
+                        {reg.institution_id && (
+                          <span className="lg-rule lg-rule-ok" style={{ fontSize: 11 }}>
+                            Selected: {reg.institution_id}
+                          </span>
+                        )}
+                      </div>
+                      <div className="lg-input-wrap">
+                        <Search size={16} className="lg-icon" aria-hidden="true" />
+                        <input
+                          id="lg-reg-inst-search"
+                          className="lg-input"
+                          type="text"
+                          value={instQuery}
+                          onChange={(e) => setInstQuery(e.target.value)}
+                          placeholder="Search institution by name or ID (e.g. INST-101)..."
+                        />
+                      </div>
+                      <div
+                        style={{
+                          marginTop: 6,
+                          maxHeight: 132,
+                          overflowY: "auto",
+                          border: "1px solid var(--ep-border, rgba(255,255,255,0.12))",
+                          borderRadius: 10,
+                          padding: 4,
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: 4,
+                        }}
+                      >
+                        {instLoading ? (
+                          <span style={{ fontSize: 12, padding: "6px 8px", opacity: 0.7 }}>
+                            Searching institutions...
+                          </span>
+                        ) : institutions.length === 0 ? (
+                          <span style={{ fontSize: 12, padding: "6px 8px", opacity: 0.7 }}>
+                            No matching institutions found.
+                          </span>
+                        ) : (
+                          institutions.map((inst) => {
+                            const selected = reg.institution_id === inst.institution_id;
+                            return (
+                              <button
+                                key={inst.institution_id}
+                                type="button"
+                                onClick={() => {
+                                  const defaultClass = inst.classes?.[0] || "Grade 9";
+                                  setReg((s) => ({
+                                    ...s,
+                                    institution_id: inst.institution_id,
+                                    class_name: inst.classes?.includes(s.class_name) ? s.class_name : defaultClass,
+                                  }));
+                                }}
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "space-between",
+                                  gap: 8,
+                                  padding: "6px 10px",
+                                  borderRadius: 8,
+                                  border: selected ? "1px solid var(--ep-accent, #5eead4)" : "1px solid transparent",
+                                  background: selected ? "rgba(94,234,212,0.12)" : "transparent",
+                                  color: "inherit",
+                                  textAlign: "left",
+                                  cursor: "pointer",
+                                  fontSize: 12.5,
+                                }}
+                              >
+                                <span style={{ display: "flex", alignItems: "center", gap: 6, fontWeight: 500 }}>
+                                  <Building2 size={14} aria-hidden="true" />
+                                  {inst.name}
+                                </span>
+                                <span style={{ fontSize: 11, opacity: 0.75, fontFamily: "JetBrains Mono, monospace" }}>
+                                  {inst.institution_id} · {inst.type}
+                                </span>
+                              </button>
+                            );
+                          })
+                        )}
+                      </div>
+                    </div>
+
+                    {(reg.role === "teacher" || reg.role === "student") && (
+                      <div className="lg-field">
+                        <div className="lg-label-row">
+                          <label className="lg-label" htmlFor="lg-reg-class">
+                            Class / Grade
+                          </label>
+                        </div>
+                        <div className="lg-input-wrap">
+                          <BookOpen size={16} className="lg-icon" aria-hidden="true" />
+                          <select
+                            id="lg-reg-class"
+                            className="lg-input"
+                            value={reg.class_name}
+                            onChange={setRegField("class_name")}
+                            required
+                          >
+                            {(
+                              institutions.find((i) => i.institution_id === reg.institution_id)?.classes?.length
+                                ? institutions.find((i) => i.institution_id === reg.institution_id).classes
+                                : ["Grade 8", "Grade 9", "Grade 10"]
+                            ).map((cls) => (
+                              <option key={cls} value={cls} style={{ color: "#111827" }}>
+                                {cls}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+                    )}
+
                     <Field
                       id="lg-reg-name"
                       label="Full name"
@@ -1524,6 +1699,68 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
                       placeholder="Your full name"
                       required
                     />
+
+                    {reg.role === "student" && (
+                      <>
+                        <div className="lg-row-2">
+                          <Field
+                            id="lg-reg-father"
+                            label="Father's name"
+                            icon={User}
+                            type="text"
+                            value={reg.father_name}
+                            onChange={setRegField("father_name")}
+                            placeholder="Father's full name"
+                            required
+                          />
+                          <Field
+                            id="lg-reg-phone"
+                            label="Phone"
+                            icon={Phone}
+                            type="tel"
+                            value={reg.phone}
+                            onChange={setRegField("phone")}
+                            placeholder="+92-300-1234567"
+                            required
+                          />
+                        </div>
+                        <div className="lg-row-2">
+                          <Field
+                            id="lg-reg-age"
+                            label="Age"
+                            icon={Hash}
+                            type="number"
+                            min="10"
+                            max="30"
+                            value={reg.age}
+                            onChange={setRegField("age")}
+                            placeholder="15"
+                            required
+                          />
+                          <div className="lg-field">
+                            <div className="lg-label-row">
+                              <label className="lg-label" htmlFor="lg-reg-gender">
+                                Gender
+                              </label>
+                            </div>
+                            <div className="lg-input-wrap">
+                              <Users size={16} className="lg-icon" aria-hidden="true" />
+                              <select
+                                id="lg-reg-gender"
+                                className="lg-input"
+                                value={reg.gender}
+                                onChange={setRegField("gender")}
+                                required
+                              >
+                                <option value="Male" style={{ color: "#111827" }}>Male</option>
+                                <option value="Female" style={{ color: "#111827" }}>Female</option>
+                                <option value="Other" style={{ color: "#111827" }}>Other</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                      </>
+                    )}
 
                     <Field
                       id="lg-reg-email"

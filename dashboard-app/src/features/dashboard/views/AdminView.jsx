@@ -4,12 +4,18 @@ import {
   AlertTriangle,
   ArrowUpRight,
   Ban,
+  Building2,
   Check,
+  Copy,
   Download,
   FileClock,
+  GraduationCap,
   ServerCog,
   ShieldCheck,
+  Trash2,
+  UserCheck,
   UserCog,
+  UserMinus,
   Users,
   X,
 } from "lucide-react";
@@ -24,6 +30,7 @@ import {
   YAxis,
 } from "recharts";
 import { toast } from "sonner";
+import { apiDelete, apiGet, apiPatch } from "@/lib/api";
 import {
   decidePendingUser,
   getSystemStats,
@@ -48,6 +55,14 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
   Table,
   TableBody,
   TableCell,
@@ -63,6 +78,9 @@ import {
 export function AdminOverview({ onNavigate }) {
   const summary = useAsync(getSummary);
   const students = useAsync(() => listStudents());
+  const institutions = useAsync(() => apiGet("/institutions").then((r) => r.institutions || []));
+  const teachers = useAsync(() => apiGet("/admin/teachers").then((r) => r.teachers || []));
+  const analysts = useAsync(() => apiGet("/admin/analysts").then((r) => r.analysts || []));
 
   if (summary.status === "error") {
     return (
@@ -93,6 +111,7 @@ export function AdminOverview({ onNavigate }) {
     { name: "High risk", value: s.high_risk_count, fill: "var(--chart-3)" },
   ];
   const attendanceBuckets = buildAttendanceBuckets(students.data || []);
+  const streamForecast = buildStreamDemandForecast(students.data || []);
 
   return (
     <div className="space-y-6">
@@ -100,34 +119,32 @@ export function AdminOverview({ onNavigate }) {
 
       <StatGrid>
         <StatCard
-          label="Total students"
+          label="Total Institutions"
+          value={formatNumber((institutions.data || []).length)}
+          icon={Building2}
+          hint="Schools & universities"
+        />
+        <StatCard
+          label="Total Students"
           value={formatNumber(s.total_students)}
           icon={Users}
-          hint="In the register"
+          hint={`${formatNumber(s.high_risk_count)} high risk`}
         />
         <StatCard
-          label="High risk"
-          value={formatNumber(s.high_risk_count)}
-          icon={AlertTriangle}
-          tone="risk"
-          trend={{ direction: riskShare > 0.25 ? "up" : "flat", label: `${Math.round(riskShare * 100)}% of cohort` }}
+          label="Total Teachers"
+          value={formatNumber((teachers.data || []).length)}
+          icon={GraduationCap}
+          hint="Approved faculty"
         />
         <StatCard
-          label="Avg attendance"
-          value={`${formatNumber(s.avg_attendance, 1)}%`}
-          icon={Activity}
-          hint={s.avg_attendance >= 75 ? "Above 75% threshold" : "Below 75% threshold"}
-          tone={s.avg_attendance >= 75 ? "safe" : "risk"}
-        />
-        <StatCard
-          label="Avg test score"
-          value={formatNumber(s.avg_score, 1)}
-          icon={ShieldCheck}
-          hint="Across all records"
+          label="Total Analysts"
+          value={formatNumber((analysts.data || []).length)}
+          icon={UserCheck}
+          hint="Institutional analysts"
         />
       </StatGrid>
 
-      <div className="grid gap-3 lg:grid-cols-[1fr_1.25fr]">
+      <div className="grid gap-3 lg:grid-cols-3">
         <ChartCard title="Risk distribution" description="Share of the register flagged high risk">
           {s.total_students > 0 ? (
             <div className="relative">
@@ -187,6 +204,22 @@ export function AdminOverview({ onNavigate }) {
             </ChartFrame>
           ) : (
             <EmptyState title="Nothing to chart yet" description="Attendance bands appear once students are ingested." />
+          )}
+        </ChartCard>
+
+        <ChartCard title="Course/Stream Demand Forecast" description="Projected stream demand based on cohort readiness">
+          {streamForecast.some((b) => b.projected > 0) ? (
+            <ChartFrame height={228}>
+              <BarChart data={streamForecast} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
+                <CartesianGrid {...gridProps} />
+                <XAxis dataKey="stream" tick={axisTick} axisLine={false} tickLine={false} />
+                <YAxis tick={axisTick} axisLine={false} tickLine={false} allowDecimals={false} />
+                <ChartTooltip formatter={(value) => `${value} students`} />
+                <Bar dataKey="projected" name="Projected" fill="var(--chart-2)" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ChartFrame>
+          ) : (
+            <EmptyState title="No forecast data yet" description="Ingest students to generate stream demand." />
           )}
         </ChartCard>
       </div>
@@ -254,8 +287,19 @@ export function AdminRegister() {
   const [riskFilter, setRiskFilter] = React.useState("all");
   const [pageSize, setPageSize] = React.useState(15);
   const [page, setPage] = React.useState(1);
+  const [selectedStudent, setSelectedStudent] = React.useState(null);
+  const [busyAction, setBusyAction] = React.useState(false);
 
   const students = useAsync(() => listStudents(""), []);
+  const institutions = useAsync(() => apiGet("/institutions").then((r) => r.institutions || []), []);
+  const instMap = React.useMemo(() => {
+    const map = {};
+    (institutions.data || []).forEach((i) => {
+      map[i.institution_id] = i.name;
+    });
+    return map;
+  }, [institutions.data]);
+
   const allRows = students.data || [];
 
   const filteredRows = React.useMemo(() => {
@@ -294,12 +338,40 @@ export function AdminRegister() {
     setPage(1);
   }, [search, sortBy, classFilter, ageFilter, riskFilter, pageSize]);
 
+  const handleRemoveFromClass = async (studentId) => {
+    setBusyAction(true);
+    try {
+      await apiPatch(`/students/${encodeURIComponent(studentId)}/remove-class`, {});
+      toast.success(`${studentId} removed from class`);
+      setSelectedStudent(null);
+      students.refresh();
+    } catch (err) {
+      toast.error(err.message || "Could not remove student from class");
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
+  const handleRemoveFromInstitution = async (studentId) => {
+    setBusyAction(true);
+    try {
+      await apiDelete(`/students/${encodeURIComponent(studentId)}`);
+      toast.success(`${studentId} removed from institution`);
+      setSelectedStudent(null);
+      students.refresh();
+    } catch (err) {
+      toast.error(err.message || "Could not remove student");
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
   return (
     <div className="space-y-5">
       <PageHeader
         eyebrow="Administration"
-        title="Student register"
-        description="Search, filter, export, or ingest the 100-student school directory."
+        title="All Students"
+        description="Search, filter, inspect full academic profiles, or ingest the school directory."
         actions={<ExportButton data={filteredRows} filename="students.csv" />}
       />
 
@@ -309,7 +381,7 @@ export function AdminRegister() {
         <CardHeader className="gap-3 pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <SectionHeader title="Directory" />
+              <SectionHeader title="Directory" description="Click any student row to view full details" />
               {students.data ? (
                 <Badge variant="outline" className="font-mono tnum">
                   {formatNumber(filteredRows.length)}
@@ -412,7 +484,11 @@ export function AdminRegister() {
                   </TableHeader>
                   <TableBody>
                     {visible.map((student) => (
-                      <TableRow key={student.student_id}>
+                      <TableRow
+                        key={student.student_id}
+                        className="cursor-pointer hover:bg-muted/40"
+                        onClick={() => setSelectedStudent(student)}
+                      >
                         <TableCell>
                           <div className="font-medium">{student.full_name || "—"}</div>
                           <div className="font-mono text-xs text-muted-foreground">{student.student_id}</div>
@@ -425,7 +501,7 @@ export function AdminRegister() {
                           <div className="font-mono text-[11px] text-muted-foreground">{student.phone || "—"}</div>
                         </TableCell>
                         <TableCell>
-                          <div className="text-xs font-medium">{student.class_name || "—"}</div>
+                          <div className="text-xs font-medium">{student.class_name || student.class_id || "—"}</div>
                           <div className="text-[11px] text-muted-foreground">Age {student.age ?? "—"}</div>
                         </TableCell>
                         <TableCell className="text-xs text-muted-foreground">{student.gender || "—"}</TableCell>
@@ -490,6 +566,104 @@ export function AdminRegister() {
           )}
         </CardContent>
       </Card>
+
+      {/* Student Full Detail Modal */}
+      <Dialog open={!!selectedStudent} onOpenChange={(open) => !open && setSelectedStudent(null)}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle>{selectedStudent?.full_name || selectedStudent?.student_id}</DialogTitle>
+            <DialogDescription className="font-mono">
+              {selectedStudent?.student_id} ·{" "}
+              {selectedStudent?.dropout_risk === 1 ? "Needs Attention" : "On Track"}
+            </DialogDescription>
+          </DialogHeader>
+          {selectedStudent && (
+            <div className="space-y-4 text-sm">
+              <div className="grid grid-cols-2 gap-3 rounded-lg border p-3">
+                <div>
+                  <span className="text-xs text-muted-foreground">Institution</span>
+                  <p className="font-medium">
+                    {instMap[selectedStudent.institution_id || selectedStudent.school_id]
+                      ? `${instMap[selectedStudent.institution_id || selectedStudent.school_id]} (${selectedStudent.institution_id || selectedStudent.school_id})`
+                      : selectedStudent.institution_id || selectedStudent.school_id || "—"}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-xs text-muted-foreground">Class &amp; Teacher</span>
+                  <p className="font-medium">
+                    {selectedStudent.class_name || selectedStudent.class_id || "Unassigned"}
+                    {selectedStudent.teacher ? ` · @${selectedStudent.teacher}` : ""}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-xs text-muted-foreground">Father&apos;s Name</span>
+                  <p className="font-medium">{selectedStudent.father_name || "—"}</p>
+                </div>
+                <div>
+                  <span className="text-xs text-muted-foreground">Age / Gender</span>
+                  <p className="font-medium">
+                    {selectedStudent.age ?? "—"} / {selectedStudent.gender || "—"}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-xs text-muted-foreground">Email</span>
+                  <p className="font-medium">{selectedStudent.email || "—"}</p>
+                </div>
+                <div>
+                  <span className="text-xs text-muted-foreground">Phone</span>
+                  <p className="font-mono text-xs">{selectedStudent.phone || "—"}</p>
+                </div>
+                <div>
+                  <span className="text-xs text-muted-foreground">Attendance Rate</span>
+                  <p className="font-mono font-medium">
+                    {selectedStudent.attendance_rate != null ? `${formatNumber(selectedStudent.attendance_rate, 1)}%` : "—"}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-xs text-muted-foreground">Previous GPA</span>
+                  <p className="font-mono font-medium">
+                    {selectedStudent.previous_semester_gpa != null
+                      ? formatNumber(selectedStudent.previous_semester_gpa, 2)
+                      : "—"}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-xs text-muted-foreground">Avg Test Score</span>
+                  <p className="font-mono font-medium">
+                    {selectedStudent.avg_test_score != null ? formatNumber(selectedStudent.avg_test_score, 1) : "—"}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-xs text-muted-foreground">Assignments Submitted</span>
+                  <p className="font-mono font-medium">
+                    {selectedStudent.assignments_submitted_pct != null
+                      ? `${formatNumber(selectedStudent.assignments_submitted_pct, 1)}%`
+                      : "—"}
+                  </p>
+                </div>
+              </div>
+              <DialogFooter className="flex flex-wrap gap-2">
+                <Button
+                  variant="outline"
+                  disabled={busyAction}
+                  onClick={() => handleRemoveFromClass(selectedStudent.student_id)}
+                >
+                  <UserMinus className="mr-1.5 h-4 w-4" />
+                  Remove from Class
+                </Button>
+                <Button
+                  variant="destructive"
+                  disabled={busyAction}
+                  onClick={() => handleRemoveFromInstitution(selectedStudent.student_id)}
+                >
+                  <Trash2 className="mr-1.5 h-4 w-4" />
+                  Remove from Institution
+                </Button>
+              </DialogFooter>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
@@ -535,6 +709,15 @@ export function AdminGovernance() {
 
 function PendingApprovals() {
   const pending = useAsync(listPendingUsers);
+  const institutions = useAsync(() => apiGet("/institutions").then((r) => r.institutions || []), []);
+  const instMap = React.useMemo(() => {
+    const map = {};
+    (institutions.data || []).forEach((i) => {
+      map[i.institution_id] = i.name;
+    });
+    return map;
+  }, [institutions.data]);
+
   const [busy, setBusy] = React.useState(null);
   const [assignments, setAssignments] = React.useState({});
 
@@ -546,7 +729,11 @@ function PendingApprovals() {
   }
 
   async function decide(user, approve) {
-    const assignment = assignments[user.username] || {};
+    const userDefaults = {
+      school_id: user.institution_id || user.school_id || "",
+      class_id: user.class_name || user.class_id || "",
+    };
+    const assignment = { ...userDefaults, ...(assignments[user.username] || {}) };
     if (approve && user.role === "teacher" && (!assignment.school_id?.trim() || !assignment.class_id?.trim())) {
       toast.error("Assign the teacher to a school and class before approval.");
       return;
@@ -584,7 +771,7 @@ function PendingApprovals() {
       <CardHeader className="pb-3">
         <SectionHeader
           title="Pending approvals"
-          description="Review signups and assign scopes to existing staff"
+          description="Review signups with requested institution & class"
           actions={
             rows.length > 0 ? (
               <Badge variant="warn" className="font-mono tnum">
@@ -607,66 +794,84 @@ function PendingApprovals() {
         ) : null}
         {rows.length > 0 ? (
           <ul className="divide-y divide-border/50">
-            {rows.map((user) => (
-              <li key={user.username} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-w-0">
-                  <div className="truncate font-mono text-[0.8125rem]">{user.username}</div>
-                  <div className="truncate text-[0.6875rem] capitalize text-muted-foreground">
-                    {user.role} · {user.full_name || "No name given"}
-                    {user.needs_scope_assignment ? " · scope required" : ""}
+            {rows.map((user) => {
+              const reqInst = user.institution_id || user.school_id;
+              const reqClass = user.class_name || user.class_id;
+              const instName = reqInst ? instMap[reqInst] : null;
+              return (
+                <li key={user.username} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="truncate font-mono text-[0.8125rem]">{user.username}</div>
+                    <div className="truncate text-[0.6875rem] capitalize text-muted-foreground">
+                      {user.role} · {user.full_name || "No name given"}
+                      {user.email ? ` · ${user.email}` : ""}
+                    </div>
+                    <div className="truncate text-[0.6875rem] text-muted-foreground">
+                      {reqInst ? `Institution: ${instName ? `${instName} (${reqInst})` : reqInst}` : "No institution selected"}
+                      {reqClass ? ` · Class: ${reqClass}` : ""}
+                      {user.student_id ? ` · ID: ${user.student_id}` : ""}
+                      {user.needs_scope_assignment ? " · scope required" : ""}
+                    </div>
                   </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  {user.role === "teacher" || user.role === "analyst" ? (
-                    <Input
-                      className="h-8 w-32 text-xs"
-                      aria-label={`School ID for ${user.username}`}
-                      placeholder="School ID"
-                      value={assignments[user.username]?.school_id ?? user.school_id ?? ""}
-                      onChange={(event) => updateAssignment(user.username, "school_id", event.target.value)}
-                    />
-                  ) : null}
-                  {user.role === "teacher" ? (
-                    <Input
-                      className="h-8 w-32 text-xs"
-                      aria-label={`Class ID for ${user.username}`}
-                      placeholder="Class ID"
-                      value={assignments[user.username]?.class_id ?? user.class_id ?? ""}
-                      onChange={(event) => updateAssignment(user.username, "class_id", event.target.value)}
-                    />
-                  ) : null}
-                  <div className="ml-auto flex shrink-0 gap-1.5">
-                    <Button
-                      variant="outline"
-                      size="icon-sm"
-                      className="border-safe/40 text-safe hover:bg-safe/10 hover:text-safe"
-                      onClick={() => decide(user, true)}
-                      disabled={busy === user.username}
-                      aria-label={`Approve ${user.username}`}
-                    >
-                      <Check className="size-3.5" />
-                    </Button>
-                    {!user.needs_scope_assignment ? (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {user.role === "teacher" || user.role === "analyst" ? (
+                      <Input
+                        className="h-8 w-32 text-xs"
+                        aria-label={`School ID for ${user.username}`}
+                        placeholder="Institution ID"
+                        value={assignments[user.username]?.school_id ?? reqInst ?? ""}
+                        onChange={(event) => updateAssignment(user.username, "school_id", event.target.value)}
+                      />
+                    ) : null}
+                    {user.role === "teacher" ? (
+                      <Input
+                        className="h-8 w-32 text-xs"
+                        aria-label={`Class ID for ${user.username}`}
+                        placeholder="Class Name"
+                        value={assignments[user.username]?.class_id ?? reqClass ?? ""}
+                        onChange={(event) => updateAssignment(user.username, "class_id", event.target.value)}
+                      />
+                    ) : null}
+                    <div className="ml-auto flex shrink-0 gap-1.5">
                       <Button
                         variant="outline"
                         size="icon-sm"
-                        className="border-risk/40 text-risk hover:bg-risk/10 hover:text-risk"
-                        onClick={() => decide(user, false)}
+                        className="border-safe/40 text-safe hover:bg-safe/10 hover:text-safe"
+                        onClick={() => decide(user, true)}
                         disabled={busy === user.username}
-                        aria-label={`Reject ${user.username}`}
+                        aria-label={`Approve ${user.username}`}
                       >
-                        <X className="size-3.5" />
+                        <Check className="size-3.5" />
                       </Button>
-                    ) : null}
+                      {!user.needs_scope_assignment ? (
+                        <Button
+                          variant="outline"
+                          size="icon-sm"
+                          className="border-risk/40 text-risk hover:bg-risk/10 hover:text-risk"
+                          onClick={() => decide(user, false)}
+                          disabled={busy === user.username}
+                          aria-label={`Reject ${user.username}`}
+                        >
+                          <X className="size-3.5" />
+                        </Button>
+                      ) : null}
+                    </div>
                   </div>
-                </div>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
         ) : null}
       </CardContent>
     </Card>
   );
+}
+
+function formatReadableAction(entry) {
+  const actor = `${entry.actor_username || "system"} (${entry.actor_role || "system"})`;
+  const target = entry.target ? ` on ${entry.target}` : "";
+  const details = entry.details ? ` — ${entry.details}` : "";
+  return `${actor} performed ${entry.action}${target}${details}`;
 }
 
 function AuditLog() {
@@ -675,13 +880,106 @@ function AuditLog() {
   const rows = log.data?.log || [];
   const pageCount = Math.ceil((log.data?.count || 0) / (log.data?.per_page || 10));
 
+  const handleCopyLogs = async () => {
+    if (!rows.length) return;
+    const text = rows
+      .map((e) => `[${formatDateTime(e.created_at)}] ${formatReadableAction(e)}`)
+      .join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success("Audit logs copied to clipboard");
+    } catch {
+      toast.error("Could not copy logs");
+    }
+  };
+
+  const handleDownloadStyledPdf = () => {
+    if (!rows.length) return;
+    const htmlRows = rows
+      .map(
+        (e) => `
+        <tr>
+          <td>${formatDateTime(e.created_at)}</td>
+          <td><strong>${e.actor_username || "—"}</strong> <span class="role">(${e.actor_role || "—"})</span></td>
+          <td><span class="action">${e.action || "—"}</span></td>
+          <td>${e.target || "—"}</td>
+          <td>${e.details || "—"}</td>
+        </tr>`
+      )
+      .join("");
+
+    const docHtml = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>EduPredict — Audit Log Report</title>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0f172a; margin: 32px; background: #fff; }
+    .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0d9488; padding-bottom: 14px; margin-bottom: 20px; }
+    .brand { font-size: 22px; font-weight: 700; color: #0f172a; letter-spacing: -0.02em; }
+    .brand span { color: #0d9488; }
+    .meta { font-size: 12px; color: #475569; text-align: right; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { text-align: left; padding: 10px 8px; background: #f1f5f9; color: #334155; border-bottom: 1px solid #cbd5e1; font-weight: 600; }
+    td { padding: 9px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .role { color: #64748b; font-size: 11px; }
+    .action { font-family: 'JetBrains Mono', monospace; background: #ccfbf1; color: #0f766e; padding: 2px 6px; border-radius: 4px; font-size: 11px; }
+    .footer { margin-top: 24px; font-size: 11px; color: #64748b; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">Edu<span>Predict</span> · Audit Trail Report</div>
+      <div style="font-size:12px;color:#475569;margin-top:4px;">Governance &amp; Platform Activity Log (Page ${page})</div>
+    </div>
+    <div class="meta">Generated: ${new Date().toLocaleString()}<br/>Entries: ${rows.length}</div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Target</th><th>Details</th></tr>
+    </thead>
+    <tbody>${htmlRows}</tbody>
+  </table>
+  <div class="footer">EduPredict Academic Intelligence · © 2026</div>
+</body>
+</html>`;
+
+    const win = window.open("", "_blank", "width=960,height=720");
+    if (win) {
+      win.document.write(docHtml);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 250);
+    } else {
+      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `edupredict-audit-log-page-${page}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  };
+
   return (
     <Card>
       <CardHeader className="pb-3">
         <SectionHeader
           title="Audit log"
-          description="Who did what, most recent first"
-          actions={<FileClock className="size-3.5 text-muted-foreground" />}
+          description="Human-readable trail of platform actions"
+          actions={
+            <div className="flex items-center gap-1.5">
+              <Button variant="outline" size="sm" onClick={handleCopyLogs} disabled={!rows.length}>
+                <Copy className="mr-1 h-3.5 w-3.5" />
+                Copy Logs
+              </Button>
+              <Button variant="outline" size="sm" onClick={handleDownloadStyledPdf} disabled={!rows.length}>
+                <Download className="mr-1 h-3.5 w-3.5" />
+                Download Styled PDF
+              </Button>
+            </div>
+          }
         />
       </CardHeader>
       <CardContent className="pt-0">
@@ -698,14 +996,12 @@ function AuditLog() {
                   <span className="font-mono text-[0.6875rem] text-muted-foreground">
                     {formatDateTime(entry.created_at)}
                   </span>
-                  <span className="truncate text-[0.75rem]">
-                    <span className="font-medium">{entry.actor_username}</span>
-                    <span className="text-muted-foreground"> ({entry.actor_role})</span>
-                  </span>
+                  <Badge variant="outline" className="font-mono text-[10px]">
+                    {entry.action}
+                  </Badge>
                 </div>
-                <div className="text-[0.75rem] text-muted-foreground">
-                  {entry.action}
-                  {entry.target ? ` → ${entry.target}` : ""}
+                <div className="text-[0.75rem] text-foreground">
+                  {formatReadableAction(entry)}
                 </div>
               </li>
             ))}
@@ -841,6 +1137,26 @@ function buildAttendanceBuckets(students) {
     if (bucket) bucket.count += 1;
   });
   return buckets.map(({ bucket, count }) => ({ bucket, count }));
+}
+
+function buildStreamDemandForecast(students) {
+  const streams = {
+    "Comp Sci": 0,
+    "Pre-Eng": 0,
+    "Pre-Med": 0,
+    Commerce: 0,
+    Humanities: 0,
+  };
+  students.forEach((s) => {
+    const gpa = Number(s.previous_semester_gpa ?? 2.5);
+    const score = Number(s.avg_test_score ?? 70);
+    if (gpa >= 3.2 && score >= 75) streams["Comp Sci"] += 1;
+    else if (gpa >= 2.8 && score >= 70) streams["Pre-Eng"] += 1;
+    else if (gpa >= 2.6 && s.extracurricular === "Yes") streams["Pre-Med"] += 1;
+    else if (gpa >= 2.0) streams.Commerce += 1;
+    else streams.Humanities += 1;
+  });
+  return Object.entries(streams).map(([stream, projected]) => ({ stream, projected }));
 }
 
 export { Download };
