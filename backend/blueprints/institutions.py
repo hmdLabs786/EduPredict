@@ -61,6 +61,40 @@ def create_institution_route():
     return jsonify({"message": "Institution created", "institution": doc}), 201
 
 
+@institutions_bp.route("/<institution_id>", methods=["PATCH"])
+@login_required(roles=["admin"])
+def update_institution_route(institution_id):
+    data = request.get_json(force=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Expected a JSON object"}), 400
+
+    updates = {}
+    if "name" in data:
+        name = (data.get("name") or "").strip()
+        if not name:
+            return jsonify({"error": "name cannot be empty"}), 400
+        updates["name"] = name
+    if "type" in data:
+        inst_type = (data.get("type") or "").strip()
+        if inst_type not in VALID_INSTITUTION_TYPES:
+            return jsonify({"error": f"type must be one of {', '.join(VALID_INSTITUTION_TYPES)}"}), 400
+        updates["type"] = inst_type
+    for field in ("city", "address", "contact_email"):
+        if field in data:
+            updates[field] = (data.get(field) or "").strip()
+    if "classes" in data:
+        classes = data.get("classes")
+        if not isinstance(classes, list) or not all(isinstance(c, str) and c.strip() for c in classes):
+            return jsonify({"error": "classes must be a list of non-empty strings"}), 400
+        updates["classes"] = [c.strip() for c in classes]
+
+    updated = db.update_institution(institution_id, updates)
+    if not updated:
+        return jsonify({"error": "Institution not found"}), 404
+    db.log_action(session["user"]["username"], "admin", "update-institution", target=institution_id)
+    return jsonify({"message": "Institution updated", "institution": updated}), 200
+
+
 @institutions_bp.route("/<institution_id>", methods=["DELETE"])
 @login_required(roles=["admin"])
 def delete_institution_route(institution_id):

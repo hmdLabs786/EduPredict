@@ -165,7 +165,7 @@ def login():
         return jsonify({"needs_2fa": True}), 200
 
     session["user"] = user
-    db.log_action(username, user["role"], "login")
+    db.log_action(user["username"], user["role"], "login")
     return jsonify({"message": "Login successful", "user": user}), 200
 
 

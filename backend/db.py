@@ -196,7 +196,20 @@ def verify_user(username, password):
     must then call verify_totp_code before considering the user
     logged in) — see /api/auth/login and /api/auth/login/verify-2fa.
     """
-    user = users_col.find_one({"username": username})
+    identifier = (username or "").strip()
+    if not identifier:
+        return None
+    import re
+    ci_pattern = f"^{re.escape(identifier)}$"
+    user = users_col.find_one({
+        "$or": [
+            {"username": identifier},
+            {"username": {"$regex": ci_pattern, "$options": "i"}},
+            {"student_id": {"$regex": ci_pattern, "$options": "i"}},
+            {"staff_id": {"$regex": ci_pattern, "$options": "i"}},
+            {"full_name": {"$regex": ci_pattern, "$options": "i"}},
+        ]
+    })
     if not user:
         return None
     if not check_password_hash(user["password_hash"], password):
@@ -478,8 +491,11 @@ def list_students(filter_query=None, limit=10):
     return list(cursor.limit(limit))
 
 
-def student_dashboard_summary():
-    pipeline = [
+def student_dashboard_summary(filter_query=None):
+    pipeline = []
+    if filter_query:
+        pipeline.append({"$match": filter_query})
+    pipeline.extend([
         {"$group": {
             "_id": None,
             "total": {"$sum": 1},
@@ -531,7 +547,7 @@ def student_dashboard_summary():
             "attendance_60_80": 1,
             "attendance_80_plus": 1,
         }},
-    ]
+    ])
     return next(iter(students_col.aggregate(pipeline)), {
         "total_students": 0,
         "high_risk_count": 0,
@@ -648,8 +664,11 @@ def student_feature_correlations(feature_fields):
     }
 
 
-def student_risk_trend(bucket_size=100):
-    pipeline = [
+def student_risk_trend(bucket_size=100, filter_query=None):
+    pipeline = []
+    if filter_query:
+        pipeline.append({"$match": filter_query})
+    pipeline.extend([
         {"$setWindowFields": {
             "sortBy": {"_id": 1},
             "output": {"row_number": {"$documentNumber": {}}},
@@ -687,7 +706,7 @@ def student_risk_trend(bucket_size=100):
                 ]
             },
         }},
-    ]
+    ])
     return list(students_col.aggregate(pipeline))
 
 
@@ -1043,6 +1062,18 @@ def list_institutions(search_query=""):
     return list(institutions_col.find(query, {"_id": 0}).sort("institution_id", 1))
 
 
+def update_institution(institution_id, updates):
+    allowed = {"name", "type", "city", "address", "contact_email", "classes"}
+    clean = {k: v for k, v in updates.items() if k in allowed}
+    if not clean:
+        return get_institution(institution_id)
+    clean["updated_at"] = datetime.now(timezone.utc)
+    result = institutions_col.update_one({"institution_id": institution_id}, {"$set": clean})
+    if result.matched_count == 0:
+        return None
+    return get_institution(institution_id)
+
+
 def delete_institution(institution_id):
     result = institutions_col.delete_one({"institution_id": institution_id})
     return result.deleted_count > 0
@@ -1141,10 +1172,22 @@ def list_conversations_for(username, limit=50):
     return list(seen.values())
 
 
-def list_all_direct_conversations(limit=100):
+def list_all_direct_conversations(limit=100, institution_id=None):
     """Admin view: most recent message for every direct conversation pair."""
+    query = {"group_id": {"$exists": False}}
+    if institution_id:
+        inst_users = [
+            u["username"]
+            for u in users_col.find(
+                {"$or": [{"institution_id": institution_id}, {"school_id": institution_id}]},
+                {"_id": 0, "username": 1},
+            )
+        ]
+        if not inst_users:
+            return []
+        query["participants"] = {"$in": inst_users}
     items = list(
-        messages_col.find({"group_id": {"$exists": False}})
+        messages_col.find(query)
         .sort("created_at", -1)
         .limit(limit * 3)
     )
@@ -1181,8 +1224,11 @@ def get_group(group_id):
     return chat_groups_col.find_one({"group_id": group_id}, {"_id": 0})
 
 
-def list_groups_for(username, role):
-    query = {} if role == "admin" else {"$or": [{"members": username}, {"created_by": username}]}
+def list_groups_for(username, role, institution_id=None):
+    if role == "admin":
+        query = {"institution_id": institution_id} if institution_id else {}
+    else:
+        query = {"$or": [{"members": username}, {"created_by": username}]}
     return list(chat_groups_col.find(query, {"_id": 0}).sort("created_at", -1))
 
 

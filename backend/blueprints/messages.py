@@ -14,7 +14,8 @@ messages_bp = Blueprint("messages", __name__, url_prefix="/api")
 def get_conversations():
     user = session["user"]
     if user["role"] == "admin":
-        conversations = db.list_all_direct_conversations()
+        inst_id = (request.args.get("institution_id") or "").strip() or None
+        conversations = db.list_all_direct_conversations(institution_id=inst_id)
     else:
         conversations = db.list_conversations_for(user["username"])
     return jsonify({"conversations": conversations}), 200
@@ -114,7 +115,8 @@ def _send_to_group(user, group_id, text):
 @login_required(roles=["admin", "teacher", "student", "analyst"])
 def list_groups():
     user = session["user"]
-    groups = db.list_groups_for(user["username"], user["role"])
+    inst_id = (request.args.get("institution_id") or "").strip() or None
+    groups = db.list_groups_for(user["username"], user["role"], institution_id=inst_id)
     return jsonify({"groups": groups, "count": len(groups)}), 200
 
 

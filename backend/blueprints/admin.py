@@ -175,3 +175,23 @@ def system_stats():
         "user_count": db.users_col.count_documents({}),
         "unresolved_alerts": db.alerts_col.count_documents({"resolved": False}),
     }), 200
+
+
+@admin_bp.route("/admin/stats", methods=["GET"])
+@login_required(roles=["admin"])
+def admin_stats():
+    inst_id = (request.args.get("institution_id") or "").strip() or None
+    student_filter = {"$or": [{"institution_id": inst_id}, {"school_id": inst_id}]} if inst_id else None
+    summary = db.student_dashboard_summary(filter_query=student_filter)
+    teachers = db.list_users_by_role("teacher", institution_id=inst_id)
+    analysts = db.list_users_by_role("analyst", institution_id=inst_id)
+    total_institutions = 1 if (inst_id and db.get_institution(inst_id)) else (0 if inst_id else db.institutions_col.count_documents({}))
+    return jsonify({
+        **summary,
+        "institution_id": inst_id,
+        "total_institutions": total_institutions,
+        "total_teachers": len(teachers),
+        "total_analysts": len(analysts),
+        "unresolved_alerts": db.alerts_col.count_documents({"resolved": False}),
+    }), 200
+

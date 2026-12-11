@@ -18,7 +18,7 @@ const floatFields = new Set([
   "previous_semester_gpa",
 ]);
 
-const docs = lines.slice(1).map((line) => {
+const docs = lines.slice(1).map((line, lineIdx) => {
   const values = line.split(",");
   const doc = {};
   headers.forEach((h, idx) => {
@@ -31,8 +31,9 @@ const docs = lines.slice(1).map((line) => {
       doc[h] = val;
     }
   });
-  doc.institution_id = "INST-101";
-  doc.school_id = "INST-101";
+  const instId = lineIdx < 50 ? "INST-101" : "INST-102";
+  doc.institution_id = instId;
+  doc.school_id = instId;
   doc.class_id = doc.class_name;
   return doc;
 });
@@ -58,10 +59,10 @@ const defaultInstitutions = [
     institution_id: "INST-102",
     name: "Apex Science Academy",
     type: "School",
-    city: "Lahore",
-    address: "Gulberg III, Lahore",
-    contact_email: "admissions@apexscience.edu.pk",
-    classes: ["Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"],
+    city: "Karachi",
+    address: "Gulshan-e-Iqbal, Block 13-D, Karachi",
+    contact_email: "admin@apexacademy.edu.pk",
+    classes: ["Grade 8", "Grade 9", "Grade 10"],
     created_at: new Date(),
   },
 ];

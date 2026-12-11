@@ -178,6 +178,41 @@ class InstitutionsAndOnboardingTests(unittest.TestCase):
         self.assertEqual(del_res.status_code, 200)
         delete_fb.assert_called_once_with(fid)
 
+    @patch("blueprints.institutions.db.log_action")
+    @patch("blueprints.institutions.db.update_institution")
+    def test_admin_can_patch_institution(self, update_inst, log_action):
+        self.login_as("admin")
+        update_inst.return_value = {"institution_id": "INST-101", "name": "Updated KMC"}
+        res = self.client.patch("/api/institutions/INST-101", json={"name": "Updated KMC", "city": "Karachi"})
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.get_json()["institution"]["name"], "Updated KMC")
+        update_inst.assert_called_once_with("INST-101", {"name": "Updated KMC", "city": "Karachi"})
+
+    @patch("blueprints.students.db.list_students", return_value=[{"student_id": "STU1000"}])
+    def test_admin_students_list_supports_institution_id_filter(self, list_stu):
+        self.login_as("admin")
+        res = self.client.get("/api/students?institution_id=INST-101")
+        self.assertEqual(res.status_code, 200)
+        list_stu.assert_called_once_with(
+            filter_query={"$or": [{"institution_id": "INST-101"}, {"school_id": "INST-101"}]},
+            limit=None,
+        )
+
+    @patch("blueprints.admin.db.alerts_col.count_documents", return_value=2)
+    @patch("blueprints.admin.db.get_institution", return_value={"institution_id": "INST-101"})
+    @patch("blueprints.admin.db.list_users_by_role")
+    @patch("blueprints.admin.db.student_dashboard_summary", return_value={"total_students": 50, "high_risk_count": 4})
+    def test_admin_stats_supports_institution_id_filter(self, summary_fn, list_role, get_inst, alerts_cnt):
+        list_role.side_effect = [[{"username": "tch100"}], [{"username": "anl100"}]]
+        self.login_as("admin")
+        res = self.client.get("/api/admin/stats?institution_id=INST-101")
+        self.assertEqual(res.status_code, 200)
+        body = res.get_json()
+        self.assertEqual(body["total_students"], 50)
+        self.assertEqual(body["total_institutions"], 1)
+        self.assertEqual(body["total_teachers"], 1)
+        self.assertEqual(body["total_analysts"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

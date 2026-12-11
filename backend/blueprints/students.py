@@ -61,6 +61,11 @@ def get_students():
     if risk in ("high", "safe"):
         conditions.append({"dropout_risk": 1 if risk == "high" else 0})
 
+    if user["role"] == "admin":
+        inst_id = (request.args.get("institution_id") or "").strip()
+        if inst_id:
+            conditions.append({"$or": [{"institution_id": inst_id}, {"school_id": inst_id}]})
+
     if scope:
         conditions.append(scope)
 
