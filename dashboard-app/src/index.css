@@ -54,6 +54,10 @@
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+
+  --ep-sb-thumb: rgba(71, 85, 105, 0.34);
+  --ep-sb-thumb-hover: rgba(36, 87, 214, 0.62);
+  --ep-sb-track: rgba(30, 41, 59, 0.04);
 }
 
 html.dark, .dark {
@@ -93,6 +97,10 @@ html.dark, .dark {
   --sidebar: #0F172A;
   --sidebar-foreground: #F8FAFC;
   --sidebar-border: #1E293B;
+
+  --ep-sb-thumb: rgba(96, 165, 250, 0.38);
+  --ep-sb-thumb-hover: rgba(96, 165, 250, 0.72);
+  --ep-sb-track: rgba(255, 255, 255, 0.025);
 }
 
 @theme inline {
@@ -160,22 +168,41 @@ html.dark, .dark {
   ::selection {
     background: color-mix(in oklch, var(--primary) 35%, transparent);
   }
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
+  /* Chromium / Safari / WebKit: 8px translucent pill thumb */
+  @supports selector(::-webkit-scrollbar) {
+    /* Chromium 121+ ignores ::-webkit-scrollbar when scrollbar-width / -color are set, so reset them. */
+    html, body, * {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--ep-sb-track, transparent);
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--ep-sb-thumb, rgba(71, 85, 105, 0.34));
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background-clip: padding-box;
+      transition: background-color 0.25s ease;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--ep-sb-thumb-hover, rgba(36, 87, 214, 0.62));
+    }
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
   }
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--border);
-    border-radius: 999px;
-    border: 3px solid transparent;
-    background-clip: content-box;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
+
+  /* Firefox: thin + translucent thumb */
+  @supports not selector(::-webkit-scrollbar) {
+    html, body, * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--ep-sb-thumb, rgba(71, 85, 105, 0.34)) transparent;
+    }
   }
 }
 
