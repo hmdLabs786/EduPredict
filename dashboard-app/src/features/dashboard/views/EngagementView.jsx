@@ -163,8 +163,9 @@ export function AdminFeedbackQueue() {
   );
 }
 
-export function AnalyticsTrend() {
-  const students = useAsync(() => listStudents(""), []);
+export function AnalyticsTrend({ institutionId }) {
+  const q = institutionId ? `?institution_id=${encodeURIComponent(institutionId)}` : "";
+  const students = useAsync(() => apiGet(`/students${q}`).then((r) => r.students || []), [institutionId]);
   const rows = students.data || [];
 
   const monthlyData = React.useMemo(() => {

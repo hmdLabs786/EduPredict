@@ -75,12 +75,13 @@ import {
 /* Overview                                                            */
 /* ------------------------------------------------------------------ */
 
-export function AdminOverview({ onNavigate }) {
-  const summary = useAsync(getSummary);
-  const students = useAsync(() => listStudents());
-  const institutions = useAsync(() => apiGet("/institutions").then((r) => r.institutions || []));
-  const teachers = useAsync(() => apiGet("/admin/teachers").then((r) => r.teachers || []));
-  const analysts = useAsync(() => apiGet("/admin/analysts").then((r) => r.analysts || []));
+export function AdminOverview({ onNavigate, institutionId }) {
+  const q = institutionId ? `?institution_id=${encodeURIComponent(institutionId)}` : "";
+  const summary = useAsync(() => apiGet(`/dashboard/summary${q}`), [institutionId]);
+  const students = useAsync(() => apiGet(`/students${q}`).then((r) => r.students || []), [institutionId]);
+  const institutions = useAsync(() => apiGet("/institutions").then((r) => r.institutions || []), [institutionId]);
+  const teachers = useAsync(() => apiGet(`/admin/teachers${q}`).then((r) => r.teachers || []), [institutionId]);
+  const analysts = useAsync(() => apiGet(`/admin/analysts${q}`).then((r) => r.analysts || []), [institutionId]);
 
   if (summary.status === "error") {
     return (
@@ -279,7 +280,7 @@ function Header() {
 /* Student register                                                    */
 /* ------------------------------------------------------------------ */
 
-export function AdminRegister() {
+export function AdminRegister({ institutionId }) {
   const [search, setSearch] = React.useState("");
   const [sortBy, setSortBy] = React.useState("recent");
   const [classFilter, setClassFilter] = React.useState("all");
@@ -290,7 +291,8 @@ export function AdminRegister() {
   const [selectedStudent, setSelectedStudent] = React.useState(null);
   const [busyAction, setBusyAction] = React.useState(false);
 
-  const students = useAsync(() => listStudents(""), []);
+  const q = institutionId ? `?institution_id=${encodeURIComponent(institutionId)}` : "";
+  const students = useAsync(() => apiGet(`/students${q}`).then((r) => r.students || []), [institutionId]);
   const institutions = useAsync(() => apiGet("/institutions").then((r) => r.institutions || []), []);
   const instMap = React.useMemo(() => {
     const map = {};

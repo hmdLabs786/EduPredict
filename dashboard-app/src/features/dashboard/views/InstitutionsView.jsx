@@ -315,9 +315,10 @@ export function AdminInstitutions() {
   );
 }
 
-function StaffDirectory({ role }) {
+function StaffDirectory({ role, institutionId }) {
   const isTeacher = role === "teacher";
-  const endpoint = isTeacher ? "/admin/teachers" : "/admin/analysts";
+  const q = institutionId ? `?institution_id=${encodeURIComponent(institutionId)}` : "";
+  const endpoint = `${isTeacher ? "/admin/teachers" : "/admin/analysts"}${q}`;
   const label = isTeacher ? "Teachers" : "Analysts";
   const singular = isTeacher ? "Teacher" : "Analyst";
   const Icon = isTeacher ? GraduationCap : UserCheck;
@@ -485,10 +486,10 @@ function StaffDirectory({ role }) {
   );
 }
 
-export function AdminTeachers() {
-  return <StaffDirectory role="teacher" />;
+export function AdminTeachers({ institutionId }) {
+  return <StaffDirectory role="teacher" institutionId={institutionId} />;
 }
 
-export function AdminAnalysts() {
-  return <StaffDirectory role="analyst" />;
+export function AdminAnalysts({ institutionId }) {
+  return <StaffDirectory role="analyst" institutionId={institutionId} />;
 }

@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/dialog";
 import { EmptyState, LoadingBlock } from "@/components/states";
 
-export function WhatsAppMessages({ user }) {
+export function WhatsAppMessages({ user, institutionId }) {
   const isAdmin = user?.role === "admin";
   const isTeacher = user?.role === "teacher";
 
@@ -61,9 +61,10 @@ export function WhatsAppMessages({ user }) {
   const loadLists = React.useCallback(async () => {
     setLoading(true);
     try {
+      const q = isAdmin && institutionId ? `?institution_id=${encodeURIComponent(institutionId)}` : "";
       const [gRes, cRes] = await Promise.all([
-        apiGet("/groups"),
-        apiGet("/messages/conversations"),
+        apiGet(`/groups${q}`),
+        apiGet(`/messages/conversations${q}`),
       ]);
       setGroups(gRes.groups || []);
       setConversations(cRes.conversations || []);
@@ -72,7 +73,7 @@ export function WhatsAppMessages({ user }) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [isAdmin, institutionId]);
 
   React.useEffect(() => {
     loadLists();

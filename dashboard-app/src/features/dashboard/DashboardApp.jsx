@@ -4,8 +4,9 @@ import { SettingsDialog } from "@/components/settings-dialog";
 import { LiveAlertBanner, useLiveAlerts } from "@/components/live-alert";
 import { Toaster } from "@/components/ui/sonner";
 import { apiGet } from "@/lib/api";
+import { InstitutionSelector } from "@/features/dashboard/InstitutionSelector";
 import { AdminGovernance, AdminOverview, AdminRegister } from "@/features/dashboard/views/AdminView";
-import { AdminAnalysts, AdminInstitutions, AdminTeachers } from "@/features/dashboard/views/InstitutionsView";
+import { AdminAnalysts, AdminTeachers } from "@/features/dashboard/views/InstitutionsView";
 import { NotificationsCenter } from "@/features/dashboard/views/NotificationsView";
 import { WhatsAppMessages } from "@/features/dashboard/views/MessagesView";
 import { TeacherPredictors, TeacherRoster } from "@/features/dashboard/views/TeacherView";
@@ -27,6 +28,7 @@ export function DashboardApp({ user, onLogout }) {
   const [settingsOpen, setSettingsOpen] = React.useState(false);
   const [dismissedAlert, setDismissedAlert] = React.useState(null);
   const [unreadCount, setUnreadCount] = React.useState(0);
+  const [selectedInstitution, setSelectedInstitution] = React.useState(null);
 
   const liveAlert = useLiveAlerts(["admin", "teacher", "analyst"].includes(user.role));
 
@@ -60,9 +62,27 @@ export function DashboardApp({ user, onLogout }) {
 
   React.useEffect(() => {
     setSection(ROLE_NAV[user.role]?.[0]?.id || "overview");
+    if (user.role !== "admin") setSelectedInstitution(null);
   }, [user.role]);
 
+  if (user.role === "admin" && !selectedInstitution) {
+    return (
+      <>
+        <InstitutionSelector
+          user={user}
+          onSelect={(inst) => {
+            setSelectedInstitution(inst);
+            setSection("overview");
+          }}
+          onLogout={onLogout}
+        />
+        <Toaster />
+      </>
+    );
+  }
+
   const showAlert = liveAlert && liveAlert !== dismissedAlert;
+  const institutionId = user.role === "admin" ? selectedInstitution?.institution_id : null;
 
   return (
     <>
@@ -73,19 +93,22 @@ export function DashboardApp({ user, onLogout }) {
         onLogout={onLogout}
         onOpenSettings={() => setSection("settings")}
         unreadCount={unreadCount}
+        selectedInstitution={selectedInstitution}
+        onSwitchInstitution={() => setSelectedInstitution(null)}
         alertSlot={
           showAlert ? (
             <LiveAlertBanner alert={liveAlert} onDismiss={() => setDismissedAlert(liveAlert)} />
           ) : null
         }
       >
-        <div key={section} className="animate-rise">
+        <div key={`${section}-${institutionId || "all"}`} className="animate-rise">
           <SectionView
             role={user.role}
             section={section}
             user={user}
             onNavigate={setSection}
             onUnreadChange={setUnreadCount}
+            institutionId={institutionId}
           />
         </div>
       </AppShell>
@@ -96,21 +119,20 @@ export function DashboardApp({ user, onLogout }) {
   );
 }
 
-function SectionView({ role, section, user, onNavigate, onUnreadChange }) {
+function SectionView({ role, section, user, onNavigate, onUnreadChange, institutionId }) {
   if (section === "settings") return <SettingsPage user={user} />;
   if (section === "support" && role !== "admin") return <FeedbackSupportPage user={user} />;
   if (section === "notifications") return <NotificationsCenter onUnreadChange={onUnreadChange} />;
-  if (section === "messages") return <WhatsAppMessages user={user} />;
+  if (section === "messages") return <WhatsAppMessages user={user} institutionId={institutionId} />;
 
   if (role === "admin") {
-    if (section === "institutions") return <AdminInstitutions />;
-    if (section === "students") return <AdminRegister />;
-    if (section === "teachers") return <AdminTeachers />;
-    if (section === "analysts") return <AdminAnalysts />;
+    if (section === "students") return <AdminRegister institutionId={institutionId} />;
+    if (section === "teachers") return <AdminTeachers institutionId={institutionId} />;
+    if (section === "analysts") return <AdminAnalysts institutionId={institutionId} />;
     if (section === "feedback") return <AdminFeedbackQueue />;
-    if (section === "trend") return <AnalyticsTrend />;
+    if (section === "trend") return <AnalyticsTrend institutionId={institutionId} />;
     if (section === "governance") return <AdminGovernance />;
-    return <AdminOverview onNavigate={onNavigate} />;
+    return <AdminOverview onNavigate={onNavigate} institutionId={institutionId} />;
   }
   if (role === "teacher") {
     if (section === "predictors") return <TeacherPredictors />;

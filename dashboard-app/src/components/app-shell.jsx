@@ -37,7 +37,6 @@ export const ROLE_LABEL = {
 export const ROLE_NAV = {
   admin: [
     { id: "overview", label: "Home Dashboard", icon: LayoutDashboard, group: "Workspace" },
-    { id: "institutions", label: "Institutions", icon: Building2, group: "Workspace" },
     { id: "students", label: "All Students", icon: Users, group: "Workspace" },
     { id: "teachers", label: "Teachers", icon: GraduationCap, group: "Workspace" },
     { id: "analysts", label: "Analysts", icon: UserCheck, group: "Workspace" },
@@ -147,6 +146,8 @@ export function AppShell({
   sseConnected,
   live = true,
   unreadCount = 0,
+  selectedInstitution = null,
+  onSwitchInstitution,
 }) {
   const [navOpen, setNavOpen] = useState(false);
 
@@ -350,6 +351,25 @@ export function AppShell({
           </nav>
 
           <div className="ep-ws-top-actions">
+            {role === "admin" && selectedInstitution && (
+              <div className="flex items-center gap-2">
+                <span className="ep-pill ep-pill-info flex items-center gap-1.5">
+                  <Building2 size={12} aria-hidden="true" />
+                  <span>
+                    {selectedInstitution.name} ({selectedInstitution.institution_id})
+                  </span>
+                </span>
+                {typeof onSwitchInstitution === "function" && (
+                  <button
+                    type="button"
+                    onClick={onSwitchInstitution}
+                    className="rounded-lg border border-border/70 bg-background/40 px-2.5 py-1 text-xs font-medium hover:bg-muted/60 transition"
+                  >
+                    Switch Institution
+                  </button>
+                )}
+              </div>
+            )}
             <span className="ep-pill ep-pill-info ep-ws-role-pill">{roleLabel}</span>
 
             <span className="ep-ws-live" data-live={isLive ? "true" : "false"} role="status">
