@@ -6,7 +6,7 @@ import { apiGet, apiPost, setAuthenticated } from "@/lib/api";
 import { ThemeProvider, useTheme } from "@/lib/theme";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LandingPage } from "@/features/auth/LandingPage";
-import { AuthScreen } from "@/features/auth/LoginScreen";
+import { LoginScreen } from "@/features/auth/LoginScreen";
 import { DashboardApp } from "@/features/dashboard/DashboardApp";
 
 /*
@@ -121,15 +121,15 @@ function AppShell() {
           exit={{ opacity: 0 }}
           transition={transition}
         >
-          <AuthScreen
+          <LoginScreen
             initialMode={initialMode}
-            onAuthenticated={(nextUser) => {
+            onSuccess={(nextUser) => {
               setSessionExpired(false);
               setUser(nextUser);
             }}
             onBack={() => setScreen("landing")}
-            sessionExpired={sessionExpired}
-            onDismissSessionExpired={() => setSessionExpired(false)}
+            theme={theme}
+            onToggleTheme={toggleTheme}
           />
         </motion.div>
       ) : (
