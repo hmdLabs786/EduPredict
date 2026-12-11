@@ -230,7 +230,7 @@ export function AppShell({
       </a>
       <div className="ep-ws-aurora" aria-hidden="true" />
 
-      {navOpen && <button type="button" className="ep-ws-scrim" aria-label="Close navigation" onClick={() => setNavOpen(false)} />}
+      {navOpen && <button type="button" className="ep-ws-scrim lg:hidden" aria-label="Close navigation" onClick={() => setNavOpen(false)} />}
 
       {/* ---------- floating glass sidebar rail ---------- */}
       <aside className="ep-glass ep-ws-sidebar" data-open={navOpen ? "true" : "false"} aria-label="Workspace navigation">
@@ -324,7 +324,7 @@ export function AppShell({
         <header className="ep-glass ep-ws-topbar">
           <button
             type="button"
-            className="ep-ws-iconbtn ep-ws-menu-btn"
+            className="ep-ws-iconbtn ep-ws-menu-btn lg:hidden"
             onClick={() => setNavOpen((v) => !v)}
             aria-label={navOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={navOpen}

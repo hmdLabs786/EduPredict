@@ -41,29 +41,29 @@ body.ep-ws-portal {
   --ep-cyan: #22d3ee;
 }
 
-/* ===== Obsidian Liquid Glass (dark) ===== */
+/* ===== Midnight Navy-Slate Liquid Glass (dark) ===== */
 .ep-workspace.ep-theme-dark,
 body.ep-ws-portal.ep-theme-dark {
   color-scheme: dark;
 
-  --background: #04060a;
+  --background: #0d1526;
   --foreground: #f2f5fb;
-  --card: rgba(20, 28, 46, 0.46);
+  --card: rgba(24, 35, 58, 0.64);
   --card-foreground: #f2f5fb;
-  --popover: rgba(12, 18, 32, 0.94);
+  --popover: rgba(19, 29, 49, 0.95);
   --popover-foreground: #f2f5fb;
   --primary: #3b82f6;
   --primary-foreground: #ffffff;
-  --secondary: rgba(255, 255, 255, 0.07);
+  --secondary: rgba(255, 255, 255, 0.08);
   --secondary-foreground: #f2f5fb;
-  --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #9aa6c0;
+  --muted: rgba(255, 255, 255, 0.07);
+  --muted-foreground: #a5b2cc;
   --accent: #f59e0b;
   --accent-foreground: #0b1120;
   --destructive: #fb7185;
   --destructive-foreground: #1b0a10;
-  --border: rgba(148, 163, 184, 0.16);
-  --input: rgba(148, 163, 184, 0.24);
+  --border: rgba(148, 163, 184, 0.22);
+  --input: rgba(148, 163, 184, 0.28);
   --ring: #3b82f6;
 
   --risk: #fb7185;
@@ -77,74 +77,74 @@ body.ep-ws-portal.ep-theme-dark {
   --chart-3: #fb7185;
   --chart-4: #818cf8;
   --chart-5: #fbbf24;
-  --chart-grid: rgba(148, 163, 184, 0.14);
+  --chart-grid: rgba(148, 163, 184, 0.16);
 
-  --sidebar: rgba(14, 20, 36, 0.5);
+  --sidebar: rgba(19, 29, 49, 0.72);
   --sidebar-foreground: #f2f5fb;
-  --sidebar-border: rgba(148, 163, 184, 0.16);
+  --sidebar-border: rgba(148, 163, 184, 0.22);
 
-  --ep-bg: #04060a;
-  --ep-ink-dim: #9aa6c0;
-  --ep-surface-strong: rgba(16, 22, 38, 0.78);
-  --ep-surface-btn: rgba(255, 255, 255, 0.07);
-  --ep-surface-inner: rgba(255, 255, 255, 0.04);
-  --ep-input-bg: rgba(6, 10, 20, 0.42);
-  --ep-hover: rgba(255, 255, 255, 0.07);
-  --ep-th-bg: rgba(255, 255, 255, 0.04);
-  --ep-border-strong: rgba(226, 232, 240, 0.22);
-  --ep-sheen-a: rgba(255, 255, 255, 0.11);
-  --ep-sheen-b: rgba(103, 232, 249, 0.07);
-  --ep-rim-hi: rgba(255, 255, 255, 0.9);
-  --ep-rim-mid: rgba(255, 255, 255, 0.35);
-  --ep-rim-lo: rgba(103, 232, 249, 0.4);
+  --ep-bg: #0d1526;
+  --ep-ink-dim: #a5b2cc;
+  --ep-surface-strong: rgba(21, 31, 52, 0.86);
+  --ep-surface-btn: rgba(255, 255, 255, 0.08);
+  --ep-surface-inner: rgba(255, 255, 255, 0.05);
+  --ep-input-bg: rgba(13, 21, 38, 0.55);
+  --ep-hover: rgba(255, 255, 255, 0.08);
+  --ep-th-bg: rgba(255, 255, 255, 0.05);
+  --ep-border-strong: rgba(226, 232, 240, 0.26);
+  --ep-sheen-a: rgba(255, 255, 255, 0.10);
+  --ep-sheen-b: rgba(103, 232, 249, 0.06);
+  --ep-rim-hi: rgba(255, 255, 255, 0.85);
+  --ep-rim-mid: rgba(255, 255, 255, 0.32);
+  --ep-rim-lo: rgba(103, 232, 249, 0.35);
   --ep-rim:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
     inset 1px 0 0 rgba(255, 255, 255, 0.14),
-    inset 0 -18px 32px -26px rgba(103, 232, 249, 0.28);
-  --ep-rim-sm: inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  --ep-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.3);
-  --ep-shadow-hover: 0 28px 54px -24px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(147, 197, 253, 0.14);
-  --ep-info-soft: rgba(59, 130, 246, 0.14);
+    inset 0 -18px 32px -26px rgba(103, 232, 249, 0.22);
+  --ep-rim-sm: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --ep-shadow: 0 18px 40px -22px rgba(4, 9, 20, 0.65), 0 1px 3px rgba(4, 9, 20, 0.28);
+  --ep-shadow-hover: 0 28px 54px -24px rgba(4, 9, 20, 0.75), 0 0 0 1px rgba(147, 197, 253, 0.16);
+  --ep-info-soft: rgba(59, 130, 246, 0.16);
   --ep-pill-bg: rgba(255, 255, 255, 0.12);
-  --ep-aur-cobalt: rgba(59, 130, 246, 0.26);
-  --ep-aur-indigo: rgba(99, 102, 241, 0.22);
-  --ep-aur-emerald: rgba(16, 185, 129, 0.15);
-  --ep-aur-cyan: rgba(34, 211, 238, 0.11);
+  --ep-aur-cobalt: rgba(59, 130, 246, 0.20);
+  --ep-aur-indigo: rgba(99, 102, 241, 0.16);
+  --ep-aur-emerald: rgba(16, 185, 129, 0.12);
+  --ep-aur-cyan: rgba(34, 211, 238, 0.09);
   --ep-sb-thumb: rgba(96, 165, 250, 0.38);
   --ep-sb-thumb-hover: rgba(96, 165, 250, 0.72);
   --ep-sb-track: rgba(255, 255, 255, 0.025);
-  --ep-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239AA6C0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --ep-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23A5B2CC' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
-/* ===== Frosted Alabaster Glass (light) ===== */
+/* ===== Warm Alabaster / Sandstone Mist Glass (light) ===== */
 .ep-workspace.ep-theme-light,
 body.ep-ws-portal.ep-theme-light {
   color-scheme: light;
 
-  --background: #f4f1ea;
-  --foreground: #191e2b;
-  --card: rgba(255, 255, 255, 0.58);
-  --card-foreground: #191e2b;
-  --popover: rgba(255, 255, 255, 0.95);
-  --popover-foreground: #191e2b;
+  --background: #e7e4dc;
+  --foreground: #182030;
+  --card: rgba(251, 250, 247, 0.78);
+  --card-foreground: #182030;
+  --popover: rgba(251, 250, 247, 0.96);
+  --popover-foreground: #182030;
   --primary: #2457d6;
   --primary-foreground: #ffffff;
-  --secondary: rgba(255, 255, 255, 0.6);
-  --secondary-foreground: #191e2b;
-  --muted: rgba(30, 41, 59, 0.06);
-  --muted-foreground: #566074;
+  --secondary: rgba(251, 250, 247, 0.68);
+  --secondary-foreground: #182030;
+  --muted: rgba(30, 41, 59, 0.07);
+  --muted-foreground: #4e596e;
   --accent: #d97706;
   --accent-foreground: #ffffff;
   --destructive: #dc3c57;
   --destructive-foreground: #ffffff;
-  --border: rgba(30, 41, 59, 0.12);
-  --input: rgba(30, 41, 59, 0.2);
+  --border: rgba(30, 41, 59, 0.16);
+  --input: rgba(30, 41, 59, 0.22);
   --ring: #2457d6;
 
   --risk: #dc3c57;
-  --risk-soft: rgba(220, 60, 87, 0.1);
+  --risk-soft: rgba(220, 60, 87, 0.11);
   --safe: #0c8f63;
-  --safe-soft: rgba(12, 143, 99, 0.1);
+  --safe-soft: rgba(12, 143, 99, 0.11);
   --warn: #b5790a;
 
   --chart-1: #2457d6;
@@ -152,47 +152,47 @@ body.ep-ws-portal.ep-theme-light {
   --chart-3: #dc3c57;
   --chart-4: #4f46e5;
   --chart-5: #d97706;
-  --chart-grid: rgba(30, 41, 59, 0.1);
+  --chart-grid: rgba(30, 41, 59, 0.12);
 
-  --sidebar: rgba(255, 255, 255, 0.6);
-  --sidebar-foreground: #191e2b;
-  --sidebar-border: rgba(30, 41, 59, 0.12);
+  --sidebar: rgba(245, 243, 238, 0.84);
+  --sidebar-foreground: #182030;
+  --sidebar-border: rgba(30, 41, 59, 0.16);
 
-  --ep-bg: #f4f1ea;
-  --ep-ink-dim: #566074;
-  --ep-surface-strong: rgba(255, 255, 255, 0.88);
-  --ep-surface-btn: rgba(255, 255, 255, 0.72);
-  --ep-surface-inner: rgba(255, 255, 255, 0.5);
-  --ep-input-bg: rgba(255, 255, 255, 0.74);
+  --ep-bg: #e7e4dc;
+  --ep-ink-dim: #4e596e;
+  --ep-surface-strong: rgba(248, 246, 241, 0.92);
+  --ep-surface-btn: rgba(251, 250, 247, 0.78);
+  --ep-surface-inner: rgba(251, 250, 247, 0.56);
+  --ep-input-bg: rgba(251, 250, 247, 0.82);
   --ep-hover: rgba(36, 87, 214, 0.07);
-  --ep-th-bg: rgba(30, 41, 59, 0.04);
-  --ep-border-strong: rgba(30, 41, 59, 0.2);
-  --ep-sheen-a: rgba(255, 255, 255, 0.75);
-  --ep-sheen-b: rgba(34, 211, 238, 0.09);
-  --ep-rim-hi: rgba(255, 255, 255, 1);
-  --ep-rim-mid: rgba(255, 255, 255, 0.7);
-  --ep-rim-lo: rgba(14, 165, 200, 0.45);
+  --ep-th-bg: rgba(30, 41, 59, 0.05);
+  --ep-border-strong: rgba(30, 41, 59, 0.22);
+  --ep-sheen-a: rgba(255, 255, 255, 0.65);
+  --ep-sheen-b: rgba(34, 211, 238, 0.08);
+  --ep-rim-hi: rgba(255, 255, 255, 0.92);
+  --ep-rim-mid: rgba(255, 255, 255, 0.62);
+  --ep-rim-lo: rgba(14, 165, 200, 0.34);
   --ep-rim:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 1px 0 0 rgba(255, 255, 255, 0.7),
-    inset 0 -18px 32px -26px rgba(34, 211, 238, 0.36);
-  --ep-rim-sm: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --ep-shadow: 0 16px 36px -22px rgba(30, 30, 50, 0.28), 0 1px 3px rgba(30, 30, 50, 0.06);
-  --ep-shadow-hover: 0 26px 50px -22px rgba(30, 40, 90, 0.34), 0 0 0 1px rgba(36, 87, 214, 0.1);
-  --ep-info-soft: rgba(36, 87, 214, 0.1);
-  --ep-pill-bg: rgba(255, 255, 255, 0.95);
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 1px 0 0 rgba(255, 255, 255, 0.6),
+    inset 0 -18px 32px -26px rgba(34, 211, 238, 0.24);
+  --ep-rim-sm: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  --ep-shadow: 0 16px 36px -22px rgba(24, 32, 48, 0.22), 0 1px 3px rgba(24, 32, 48, 0.06);
+  --ep-shadow-hover: 0 26px 50px -22px rgba(24, 32, 48, 0.28), 0 0 0 1px rgba(36, 87, 214, 0.12);
+  --ep-info-soft: rgba(36, 87, 214, 0.11);
+  --ep-pill-bg: rgba(251, 250, 247, 0.92);
   --ep-cobalt: #2457d6;
   --ep-indigo: #4f46e5;
   --ep-emerald: #0c8f63;
   --ep-cyan: #0ea5c9;
-  --ep-aur-cobalt: rgba(36, 87, 214, 0.16);
-  --ep-aur-indigo: rgba(79, 70, 229, 0.13);
-  --ep-aur-emerald: rgba(12, 143, 99, 0.1);
-  --ep-aur-cyan: rgba(14, 165, 201, 0.1);
+  --ep-aur-cobalt: rgba(36, 87, 214, 0.13);
+  --ep-aur-indigo: rgba(79, 70, 229, 0.10);
+  --ep-aur-emerald: rgba(12, 143, 99, 0.08);
+  --ep-aur-cyan: rgba(14, 165, 201, 0.08);
   --ep-sb-thumb: rgba(71, 85, 105, 0.34);
   --ep-sb-thumb-hover: rgba(36, 87, 214, 0.62);
   --ep-sb-track: rgba(30, 41, 59, 0.04);
-  --ep-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23566074' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --ep-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234E596E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 /* ------------------------------------------------------------------
@@ -1009,6 +1009,12 @@ body.ep-ws-portal [role="option"][data-state="checked"] {
    ------------------------------------------------------------------ */
 
 /* below 1024px the rail becomes a slide-in drawer (transform only) */
+@media (min-width: 1024px) {
+  .ep-workspace .ep-ws-menu-btn,
+  .ep-workspace .ep-ws-scrim {
+    display: none !important;
+  }
+}
 @media (max-width: 1023px) {
   .ep-ws-main { margin-left: 0; }
   .ep-workspace .ep-ws-sidebar {
@@ -1022,7 +1028,7 @@ body.ep-ws-portal [role="option"][data-state="checked"] {
     visibility: visible;
     transition: transform 0.45s var(--ep-spring), visibility 0s;
   }
-  .ep-ws-menu-btn { display: inline-flex; }
+  .ep-workspace .ep-ws-menu-btn { display: inline-flex; }
 }
 
 @media (max-width: 720px) {

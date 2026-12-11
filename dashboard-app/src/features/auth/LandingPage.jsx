@@ -865,15 +865,15 @@ export function LandingPage({ onSignIn, onRegister, onLogin, onSignup, theme: th
           --ep-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
         }
 
-        /* ===== Obsidian Liquid Glass (dark) ===== */
+        /* ===== Midnight Navy-Slate Liquid Glass (dark) ===== */
         .ep-theme-dark {
-          --ep-bg: #04060A;
-          --ep-surface: rgba(20, 28, 46, 0.46);
-          --ep-surface-strong: rgba(16, 22, 38, 0.78);
-          --ep-border: rgba(148, 163, 184, 0.14);
-          --ep-border-strong: rgba(226, 232, 240, 0.22);
+          --ep-bg: #0D1526;
+          --ep-surface: rgba(24, 35, 58, 0.64);
+          --ep-surface-strong: rgba(21, 31, 52, 0.86);
+          --ep-border: rgba(148, 163, 184, 0.22);
+          --ep-border-strong: rgba(226, 232, 240, 0.26);
           --ep-ink: #F2F5FB;
-          --ep-ink-dim: #9AA6C0;
+          --ep-ink-dim: #A5B2CC;
           --ep-cobalt: #3B82F6;
           --ep-indigo: #6366F1;
           --ep-emerald: #10B981;
@@ -883,76 +883,76 @@ export function LandingPage({ onSignIn, onRegister, onLogin, onSignup, theme: th
           --ep-safe: #34D399;
           --ep-safe-soft: rgba(52, 211, 153, 0.14);
 
-          --ep-sheen-a: rgba(255, 255, 255, 0.13);
-          --ep-sheen-b: rgba(103, 232, 249, 0.08);
-          --ep-sheen-glow: rgba(125, 211, 252, 0.10);
-          --ep-spot: rgba(147, 197, 253, 0.22);
-          --ep-rim-hi: rgba(255, 255, 255, 0.9);
-          --ep-rim-mid: rgba(255, 255, 255, 0.35);
-          --ep-rim-lo: rgba(103, 232, 249, 0.4);
-          --ep-shimmer: rgba(165, 243, 252, 0.95);
+          --ep-sheen-a: rgba(255, 255, 255, 0.10);
+          --ep-sheen-b: rgba(103, 232, 249, 0.06);
+          --ep-sheen-glow: rgba(125, 211, 252, 0.08);
+          --ep-spot: rgba(147, 197, 253, 0.18);
+          --ep-rim-hi: rgba(255, 255, 255, 0.85);
+          --ep-rim-mid: rgba(255, 255, 255, 0.32);
+          --ep-rim-lo: rgba(103, 232, 249, 0.35);
+          --ep-shimmer: rgba(165, 243, 252, 0.90);
           --ep-pill-bg: rgba(255, 255, 255, 0.12);
 
-          --ep-aur-cobalt: rgba(59, 130, 246, 0.30);
-          --ep-aur-indigo: rgba(99, 102, 241, 0.26);
-          --ep-aur-emerald: rgba(16, 185, 129, 0.18);
-          --ep-aur-cyan: rgba(34, 211, 238, 0.14);
+          --ep-aur-cobalt: rgba(59, 130, 246, 0.20);
+          --ep-aur-indigo: rgba(99, 102, 241, 0.16);
+          --ep-aur-emerald: rgba(16, 185, 129, 0.12);
+          --ep-aur-cyan: rgba(34, 211, 238, 0.09);
 
           --ep-sb-thumb: rgba(96, 165, 250, 0.38);
           --ep-sb-thumb-hover: rgba(96, 165, 250, 0.72);
 
-          --ep-shadow: 0 24px 56px -28px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.35);
-          --ep-shadow-hover: 0 34px 70px -28px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(147, 197, 253, 0.12);
+          --ep-shadow: 0 24px 56px -28px rgba(4, 9, 20, 0.65), 0 2px 6px rgba(4, 9, 20, 0.28);
+          --ep-shadow-hover: 0 34px 70px -28px rgba(4, 9, 20, 0.75), 0 0 0 1px rgba(147, 197, 253, 0.16);
           --ep-insets:
-            inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
-            inset 1.5px 0 0 rgba(255, 255, 255, 0.16),
-            inset 0 -22px 40px -28px rgba(103, 232, 249, 0.30),
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+            inset 1.5px 0 0 rgba(255, 255, 255, 0.14),
+            inset 0 -22px 40px -28px rgba(103, 232, 249, 0.22),
             inset 0 0 30px rgba(255, 255, 255, 0.03);
         }
 
-        /* ===== Frosted Alabaster Glass (light) ===== */
+        /* ===== Warm Alabaster / Sandstone Mist Glass (light) ===== */
         .ep-theme-light {
-          --ep-bg: #F4F1EA;
-          --ep-surface: rgba(255, 255, 255, 0.55);
-          --ep-surface-strong: rgba(255, 255, 255, 0.85);
-          --ep-border: rgba(30, 41, 59, 0.10);
-          --ep-border-strong: rgba(30, 41, 59, 0.18);
-          --ep-ink: #191E2B;
-          --ep-ink-dim: #566074;
+          --ep-bg: #E7E4DC;
+          --ep-surface: rgba(251, 250, 247, 0.78);
+          --ep-surface-strong: rgba(248, 246, 241, 0.92);
+          --ep-border: rgba(30, 41, 59, 0.16);
+          --ep-border-strong: rgba(30, 41, 59, 0.22);
+          --ep-ink: #182030;
+          --ep-ink-dim: #4E596E;
           --ep-cobalt: #2457D6;
           --ep-indigo: #4F46E5;
           --ep-emerald: #0C8F63;
           --ep-cyan: #0EA5C9;
           --ep-risk: #DC3C57;
-          --ep-risk-soft: rgba(220, 60, 87, 0.10);
+          --ep-risk-soft: rgba(220, 60, 87, 0.11);
           --ep-safe: #0C8F63;
-          --ep-safe-soft: rgba(12, 143, 99, 0.10);
+          --ep-safe-soft: rgba(12, 143, 99, 0.11);
 
-          --ep-sheen-a: rgba(255, 255, 255, 0.75);
-          --ep-sheen-b: rgba(34, 211, 238, 0.10);
-          --ep-sheen-glow: rgba(255, 255, 255, 0.6);
-          --ep-spot: rgba(36, 87, 214, 0.13);
-          --ep-rim-hi: rgba(255, 255, 255, 1);
-          --ep-rim-mid: rgba(255, 255, 255, 0.7);
-          --ep-rim-lo: rgba(14, 165, 200, 0.45);
-          --ep-shimmer: rgba(36, 87, 214, 0.6);
-          --ep-pill-bg: rgba(255, 255, 255, 0.95);
+          --ep-sheen-a: rgba(255, 255, 255, 0.65);
+          --ep-sheen-b: rgba(34, 211, 238, 0.08);
+          --ep-sheen-glow: rgba(255, 255, 255, 0.45);
+          --ep-spot: rgba(36, 87, 214, 0.11);
+          --ep-rim-hi: rgba(255, 255, 255, 0.92);
+          --ep-rim-mid: rgba(255, 255, 255, 0.62);
+          --ep-rim-lo: rgba(14, 165, 200, 0.34);
+          --ep-shimmer: rgba(36, 87, 214, 0.52);
+          --ep-pill-bg: rgba(251, 250, 247, 0.92);
 
-          --ep-aur-cobalt: rgba(36, 87, 214, 0.18);
-          --ep-aur-indigo: rgba(79, 70, 229, 0.15);
-          --ep-aur-emerald: rgba(12, 143, 99, 0.12);
-          --ep-aur-cyan: rgba(14, 165, 201, 0.12);
+          --ep-aur-cobalt: rgba(36, 87, 214, 0.13);
+          --ep-aur-indigo: rgba(79, 70, 229, 0.10);
+          --ep-aur-emerald: rgba(12, 143, 99, 0.08);
+          --ep-aur-cyan: rgba(14, 165, 201, 0.08);
 
           --ep-sb-thumb: rgba(71, 85, 105, 0.34);
           --ep-sb-thumb-hover: rgba(36, 87, 214, 0.62);
 
-          --ep-shadow: 0 22px 48px -26px rgba(30, 30, 50, 0.28), 0 2px 6px rgba(30, 30, 50, 0.06);
-          --ep-shadow-hover: 0 32px 62px -26px rgba(30, 40, 90, 0.34), 0 0 0 1px rgba(36, 87, 214, 0.10);
+          --ep-shadow: 0 22px 48px -26px rgba(24, 32, 48, 0.22), 0 2px 6px rgba(24, 32, 48, 0.06);
+          --ep-shadow-hover: 0 32px 62px -26px rgba(24, 32, 48, 0.28), 0 0 0 1px rgba(36, 87, 214, 0.12);
           --ep-insets:
-            inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-            inset 1.5px 0 0 rgba(255, 255, 255, 0.7),
-            inset 0 -22px 40px -28px rgba(34, 211, 238, 0.38),
-            inset 0 0 30px rgba(255, 255, 255, 0.35);
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
+            inset 1.5px 0 0 rgba(255, 255, 255, 0.6),
+            inset 0 -22px 40px -28px rgba(34, 211, 238, 0.24),
+            inset 0 0 30px rgba(255, 255, 255, 0.25);
         }
 
         .ep-root {
