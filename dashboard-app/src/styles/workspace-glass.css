@@ -1,0 +1,1066 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+/* ==================================================================
+   EduPredict — Workspace Liquid Glass
+   Scoped under .ep-workspace (plus body.ep-ws-portal for Radix portals).
+
+   HOW IT WORKS
+   Tailwind v4 compiles `@theme inline` utilities to raw var() lookups
+   (e.g. .bg-card { background-color: var(--card) }). Re-declaring the
+   shadcn tokens below therefore re-themes every existing page without
+   touching a single component. The few things tokens can't express
+   (blur, rim light, table/input/pill chrome) are handled by selectors
+   targeting the same class names your pages already use.
+
+   Theme classes are set by <AppShell>:  .ep-theme-dark | .ep-theme-light
+   Performance: blur is capped at 14px (10px on phones), nested glass never
+   re-blurs, hover motion is transform-only, aurora is one static fixed layer.
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   1. Tokens
+   ------------------------------------------------------------------ */
+
+.ep-workspace,
+body.ep-ws-portal {
+  --ep-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ep-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ep-font-display: "Fraunces", "Instrument Serif", Georgia, serif;
+  --ep-font-sans: "Plus Jakarta Sans", "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --ep-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* route the existing Tailwind font utilities through the glass type system */
+  --font-sans: var(--ep-font-sans);
+  --font-serif: var(--ep-font-display);
+  --font-mono: var(--ep-font-mono);
+  --radius: 1rem;
+
+  --ep-cobalt: #3b82f6;
+  --ep-indigo: #6366f1;
+  --ep-emerald: #10b981;
+  --ep-cyan: #22d3ee;
+}
+
+/* ===== Obsidian Liquid Glass (dark) ===== */
+.ep-workspace.ep-theme-dark,
+body.ep-ws-portal.ep-theme-dark {
+  color-scheme: dark;
+
+  --background: #04060a;
+  --foreground: #f2f5fb;
+  --card: rgba(20, 28, 46, 0.46);
+  --card-foreground: #f2f5fb;
+  --popover: rgba(12, 18, 32, 0.94);
+  --popover-foreground: #f2f5fb;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(255, 255, 255, 0.07);
+  --secondary-foreground: #f2f5fb;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #9aa6c0;
+  --accent: #f59e0b;
+  --accent-foreground: #0b1120;
+  --destructive: #fb7185;
+  --destructive-foreground: #1b0a10;
+  --border: rgba(148, 163, 184, 0.16);
+  --input: rgba(148, 163, 184, 0.24);
+  --ring: #3b82f6;
+
+  --risk: #fb7185;
+  --risk-soft: rgba(251, 113, 133, 0.14);
+  --safe: #34d399;
+  --safe-soft: rgba(52, 211, 153, 0.14);
+  --warn: #fbbf24;
+
+  --chart-1: #3b82f6;
+  --chart-2: #10b981;
+  --chart-3: #fb7185;
+  --chart-4: #818cf8;
+  --chart-5: #fbbf24;
+  --chart-grid: rgba(148, 163, 184, 0.14);
+
+  --sidebar: rgba(14, 20, 36, 0.5);
+  --sidebar-foreground: #f2f5fb;
+  --sidebar-border: rgba(148, 163, 184, 0.16);
+
+  --ep-bg: #04060a;
+  --ep-ink-dim: #9aa6c0;
+  --ep-surface-strong: rgba(16, 22, 38, 0.78);
+  --ep-surface-btn: rgba(255, 255, 255, 0.07);
+  --ep-surface-inner: rgba(255, 255, 255, 0.04);
+  --ep-input-bg: rgba(6, 10, 20, 0.42);
+  --ep-hover: rgba(255, 255, 255, 0.07);
+  --ep-th-bg: rgba(255, 255, 255, 0.04);
+  --ep-border-strong: rgba(226, 232, 240, 0.22);
+  --ep-sheen-a: rgba(255, 255, 255, 0.11);
+  --ep-sheen-b: rgba(103, 232, 249, 0.07);
+  --ep-rim-hi: rgba(255, 255, 255, 0.9);
+  --ep-rim-mid: rgba(255, 255, 255, 0.35);
+  --ep-rim-lo: rgba(103, 232, 249, 0.4);
+  --ep-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -18px 32px -26px rgba(103, 232, 249, 0.28);
+  --ep-rim-sm: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --ep-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --ep-shadow-hover: 0 28px 54px -24px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(147, 197, 253, 0.14);
+  --ep-info-soft: rgba(59, 130, 246, 0.14);
+  --ep-pill-bg: rgba(255, 255, 255, 0.12);
+  --ep-aur-cobalt: rgba(59, 130, 246, 0.26);
+  --ep-aur-indigo: rgba(99, 102, 241, 0.22);
+  --ep-aur-emerald: rgba(16, 185, 129, 0.15);
+  --ep-aur-cyan: rgba(34, 211, 238, 0.11);
+  --ep-sb-thumb: rgba(96, 165, 250, 0.38);
+  --ep-sb-thumb-hover: rgba(96, 165, 250, 0.72);
+  --ep-sb-track: rgba(255, 255, 255, 0.025);
+  --ep-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239AA6C0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* ===== Frosted Alabaster Glass (light) ===== */
+.ep-workspace.ep-theme-light,
+body.ep-ws-portal.ep-theme-light {
+  color-scheme: light;
+
+  --background: #f4f1ea;
+  --foreground: #191e2b;
+  --card: rgba(255, 255, 255, 0.58);
+  --card-foreground: #191e2b;
+  --popover: rgba(255, 255, 255, 0.95);
+  --popover-foreground: #191e2b;
+  --primary: #2457d6;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(255, 255, 255, 0.6);
+  --secondary-foreground: #191e2b;
+  --muted: rgba(30, 41, 59, 0.06);
+  --muted-foreground: #566074;
+  --accent: #d97706;
+  --accent-foreground: #ffffff;
+  --destructive: #dc3c57;
+  --destructive-foreground: #ffffff;
+  --border: rgba(30, 41, 59, 0.12);
+  --input: rgba(30, 41, 59, 0.2);
+  --ring: #2457d6;
+
+  --risk: #dc3c57;
+  --risk-soft: rgba(220, 60, 87, 0.1);
+  --safe: #0c8f63;
+  --safe-soft: rgba(12, 143, 99, 0.1);
+  --warn: #b5790a;
+
+  --chart-1: #2457d6;
+  --chart-2: #0c8f63;
+  --chart-3: #dc3c57;
+  --chart-4: #4f46e5;
+  --chart-5: #d97706;
+  --chart-grid: rgba(30, 41, 59, 0.1);
+
+  --sidebar: rgba(255, 255, 255, 0.6);
+  --sidebar-foreground: #191e2b;
+  --sidebar-border: rgba(30, 41, 59, 0.12);
+
+  --ep-bg: #f4f1ea;
+  --ep-ink-dim: #566074;
+  --ep-surface-strong: rgba(255, 255, 255, 0.88);
+  --ep-surface-btn: rgba(255, 255, 255, 0.72);
+  --ep-surface-inner: rgba(255, 255, 255, 0.5);
+  --ep-input-bg: rgba(255, 255, 255, 0.74);
+  --ep-hover: rgba(36, 87, 214, 0.07);
+  --ep-th-bg: rgba(30, 41, 59, 0.04);
+  --ep-border-strong: rgba(30, 41, 59, 0.2);
+  --ep-sheen-a: rgba(255, 255, 255, 0.75);
+  --ep-sheen-b: rgba(34, 211, 238, 0.09);
+  --ep-rim-hi: rgba(255, 255, 255, 1);
+  --ep-rim-mid: rgba(255, 255, 255, 0.7);
+  --ep-rim-lo: rgba(14, 165, 200, 0.45);
+  --ep-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 1px 0 0 rgba(255, 255, 255, 0.7),
+    inset 0 -18px 32px -26px rgba(34, 211, 238, 0.36);
+  --ep-rim-sm: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --ep-shadow: 0 16px 36px -22px rgba(30, 30, 50, 0.28), 0 1px 3px rgba(30, 30, 50, 0.06);
+  --ep-shadow-hover: 0 26px 50px -22px rgba(30, 40, 90, 0.34), 0 0 0 1px rgba(36, 87, 214, 0.1);
+  --ep-info-soft: rgba(36, 87, 214, 0.1);
+  --ep-pill-bg: rgba(255, 255, 255, 0.95);
+  --ep-cobalt: #2457d6;
+  --ep-indigo: #4f46e5;
+  --ep-emerald: #0c8f63;
+  --ep-cyan: #0ea5c9;
+  --ep-aur-cobalt: rgba(36, 87, 214, 0.16);
+  --ep-aur-indigo: rgba(79, 70, 229, 0.13);
+  --ep-aur-emerald: rgba(12, 143, 99, 0.1);
+  --ep-aur-cyan: rgba(14, 165, 201, 0.1);
+  --ep-sb-thumb: rgba(71, 85, 105, 0.34);
+  --ep-sb-thumb-hover: rgba(36, 87, 214, 0.62);
+  --ep-sb-track: rgba(30, 41, 59, 0.04);
+  --ep-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23566074' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------
+   2. Base typography, selection, scrollbar
+   ------------------------------------------------------------------ */
+
+.ep-workspace {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ep-bg);
+  color: var(--foreground);
+  font-family: var(--ep-font-sans);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+@supports (overflow: clip) {
+  .ep-workspace { overflow-x: clip; }
+}
+.ep-workspace *,
+.ep-workspace *::before,
+.ep-workspace *::after { box-sizing: border-box; }
+
+.ep-workspace ::selection {
+  background: color-mix(in srgb, var(--ep-cobalt) 35%, transparent);
+}
+
+/* page titles: Fraunces editorial; everything else stays Plus Jakarta Sans */
+.ep-workspace h1 {
+  font-family: var(--ep-font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.ep-workspace :is(h2, h3, h4) {
+  font-family: var(--ep-font-sans);
+  letter-spacing: -0.015em;
+}
+
+/* telemetry: Student IDs, GPAs, percentages, counters */
+.ep-workspace :is(.font-mono, .tnum, .ep-mono, .ep-id, code, kbd, samp, [data-mono], td[data-numeric], input[type="number"]) {
+  font-family: var(--ep-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.ep-workspace :is(code, kbd, samp):not(pre *) {
+  padding: 0.1em 0.4em;
+  border-radius: 8px;
+  background: var(--ep-input-bg);
+  box-shadow: inset 0 0 0 1px var(--ep-border), var(--ep-rim-sm);
+  font-size: 0.88em;
+}
+
+/* custom scrollbar: page + any scroll container inside the workspace */
+html:has(.ep-workspace.ep-theme-dark) {
+  --ep-sb-thumb: rgba(96, 165, 250, 0.38);
+  --ep-sb-thumb-hover: rgba(96, 165, 250, 0.72);
+  --ep-sb-track: rgba(255, 255, 255, 0.025);
+}
+html:has(.ep-workspace.ep-theme-light) {
+  --ep-sb-thumb: rgba(71, 85, 105, 0.34);
+  --ep-sb-thumb-hover: rgba(36, 87, 214, 0.62);
+  --ep-sb-track: rgba(30, 41, 59, 0.04);
+}
+@supports selector(::-webkit-scrollbar) {
+  /* Chromium 121+ ignores ::-webkit-scrollbar when scrollbar-width/-color are set */
+  html:has(.ep-workspace), html:has(.ep-workspace) body, .ep-workspace, .ep-workspace * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  html:has(.ep-workspace)::-webkit-scrollbar, .ep-workspace *::-webkit-scrollbar { width: 8px; height: 8px; }
+  html:has(.ep-workspace)::-webkit-scrollbar-track, .ep-workspace *::-webkit-scrollbar-track { background: var(--ep-sb-track, transparent); }
+  html:has(.ep-workspace)::-webkit-scrollbar-thumb, .ep-workspace *::-webkit-scrollbar-thumb {
+    background-color: var(--ep-sb-thumb);
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    transition: background-color 0.25s ease;
+  }
+  html:has(.ep-workspace)::-webkit-scrollbar-thumb:hover, .ep-workspace *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ep-sb-thumb-hover);
+  }
+  html:has(.ep-workspace)::-webkit-scrollbar-corner, .ep-workspace *::-webkit-scrollbar-corner { background: transparent; }
+}
+@supports not selector(::-webkit-scrollbar) {
+  html:has(.ep-workspace), .ep-workspace, .ep-workspace * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ep-sb-thumb) transparent;
+  }
+}
+
+/* ------------------------------------------------------------------
+   3. Glass surfaces (cards): 14px blur, 1px specular rim, soft depth
+   ------------------------------------------------------------------ */
+
+.ep-workspace :is(.bg-card, [data-slot="card"], .ep-glass) {
+  background:
+    linear-gradient(135deg, var(--ep-sheen-a) 0%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 64%, var(--ep-sheen-b) 100%),
+    var(--card);
+  border-color: var(--ep-border);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: var(--ep-shadow), var(--ep-rim);
+}
+
+/* glass inside glass never re-blurs (keeps scroll at 60fps) */
+.ep-workspace :is(.bg-card, [data-slot="card"], .ep-glass) :is(.bg-card, [data-slot="card"], .ep-glass) {
+  background: var(--ep-surface-inner);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--ep-rim-sm);
+}
+
+/* explicit utility: gradient rim for hand-built surfaces (sidebar, top bar, hero panels) */
+.ep-workspace .ep-glass {
+  position: relative;
+  border: 1px solid var(--ep-border);
+  border-radius: 1.5rem;
+}
+.ep-workspace .ep-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--ep-rim-hi) 0%, var(--ep-rim-mid) 16%, transparent 40%, transparent 70%, var(--ep-rim-lo) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+/* interactive cards: spring lift + stronger depth */
+.ep-workspace :is(a.bg-card, button.bg-card, .bg-card.cursor-pointer, [data-slot="card"].cursor-pointer, .ep-lift, [data-interactive]) {
+  transition:
+    transform 0.5s var(--ep-spring),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+@media (hover: hover) {
+  .ep-workspace :is(a.bg-card, button.bg-card, .bg-card.cursor-pointer, [data-slot="card"].cursor-pointer, .ep-lift, [data-interactive]):hover {
+    transform: translateY(-4px);
+    border-color: var(--ep-border-strong);
+    box-shadow: var(--ep-shadow-hover), var(--ep-rim);
+  }
+  .ep-workspace .ep-glass:hover::before { opacity: 1; }
+}
+.ep-workspace :is(a.bg-card, button.bg-card, .bg-card.cursor-pointer, .ep-lift, [data-interactive]):active {
+  transform: translateY(-1px) scale(0.99);
+  transition-duration: 0.15s;
+}
+.ep-workspace :is(a.bg-card, button.bg-card, .bg-card.cursor-pointer, [data-slot="card"].cursor-pointer, .ep-lift, [data-interactive]):focus-visible {
+  outline: 2px solid var(--ep-cyan);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ep-cobalt) 30%, transparent), 0 0 30px -4px color-mix(in srgb, var(--ep-cyan) 50%, transparent), var(--ep-rim);
+}
+
+/* ------------------------------------------------------------------
+   4. Tables
+   ------------------------------------------------------------------ */
+
+.ep-workspace table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.ep-workspace thead th {
+  background: var(--ep-th-bg);
+  color: var(--muted-foreground);
+  font-family: var(--ep-font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  border-bottom: 1px solid var(--ep-border);
+  box-shadow: var(--ep-rim-sm);
+}
+.ep-workspace thead th:first-child { border-top-left-radius: 12px; }
+.ep-workspace thead th:last-child { border-top-right-radius: 12px; }
+.ep-workspace :is(tbody td, tfoot td) { border-bottom: 1px solid var(--ep-border); }
+.ep-workspace tbody tr:last-child td { border-bottom-color: transparent; }
+.ep-workspace tbody tr {
+  transition: background-color 0.2s ease;
+}
+@media (hover: hover) {
+  .ep-workspace tbody tr:hover { background-color: var(--ep-hover); }
+}
+.ep-workspace tbody tr[data-state="selected"],
+.ep-workspace tbody tr[aria-selected="true"] {
+  background-color: color-mix(in srgb, var(--ep-cobalt) 12%, transparent);
+}
+.ep-workspace caption { color: var(--muted-foreground); font-size: 0.82rem; }
+
+/* ------------------------------------------------------------------
+   5. Form controls
+   ------------------------------------------------------------------ */
+
+.ep-workspace :is(
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="hidden"], [type="submit"], [type="button"]),
+  textarea,
+  select,
+  [role="combobox"],
+  .ep-input
+) {
+  font-family: var(--ep-font-sans);
+  color: var(--foreground);
+  background: linear-gradient(180deg, var(--ep-sheen-a), transparent 60%), var(--ep-input-bg);
+  border-color: var(--input);
+  border-radius: 0.8rem;
+  box-shadow: var(--ep-rim-sm);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease;
+}
+.ep-workspace :is(input, textarea)::placeholder { color: var(--muted-foreground); opacity: 0.7; }
+
+.ep-workspace :is(
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="hidden"], [type="submit"], [type="button"]),
+  textarea,
+  select,
+  [role="combobox"],
+  .ep-input
+):focus-visible,
+.ep-workspace [role="combobox"][data-state="open"] {
+  outline: none;
+  border-color: var(--ep-cobalt);
+  box-shadow:
+    var(--ep-rim-sm),
+    0 0 0 3px color-mix(in srgb, var(--ep-cobalt) 30%, transparent),
+    0 0 24px -6px color-mix(in srgb, var(--ep-cyan) 45%, transparent);
+}
+.ep-workspace :is(input, textarea, select, [role="combobox"]):disabled,
+.ep-workspace [role="combobox"][aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+
+/* native <select>: custom chevron, no OS chrome */
+.ep-workspace select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.25rem;
+  background-image: var(--ep-chevron), linear-gradient(180deg, var(--ep-sheen-a), transparent 60%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 0.85rem center, 0 0;
+  background-size: 14px 14px, 100% 100%;
+}
+.ep-workspace select option { background: var(--ep-bg); color: var(--foreground); }
+
+/* search bars */
+.ep-workspace :is(input[type="search"], [role="searchbox"], .ep-search) { border-radius: 999px; }
+
+/* stop browsers painting autofill in their own colors */
+.ep-workspace input:-webkit-autofill {
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+
+.ep-workspace :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--ep-cobalt); }
+.ep-workspace input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--ep-border-strong);
+  border-radius: 999px;
+  background: var(--ep-surface-btn);
+  color: var(--foreground);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------
+   6. Buttons
+   ------------------------------------------------------------------ */
+
+.ep-workspace :is(button, a, [role="button"]):is(.bg-primary, .ep-btn-primary),
+.ep-workspace [data-slot="button"][data-variant="default"] {
+  background-color: var(--ep-cobalt);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, var(--ep-cobalt), var(--ep-indigo));
+  color: #fff;
+  border-color: transparent;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+    0 10px 26px -10px color-mix(in srgb, var(--ep-cobalt) 75%, transparent);
+}
+
+.ep-workspace :is(button, a, [role="button"]):is(.bg-secondary, .bg-background, .ep-btn-glass),
+.ep-workspace [data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]) {
+  background: linear-gradient(180deg, var(--ep-sheen-a), transparent 70%), var(--ep-surface-btn);
+  border-color: var(--ep-border-strong);
+  color: var(--foreground);
+  box-shadow: var(--ep-rim-sm);
+}
+
+.ep-workspace :is(button, a, [role="button"]):is(.bg-destructive) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 55%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
+    0 10px 24px -10px color-mix(in srgb, var(--destructive) 70%, transparent);
+}
+
+/* spring lift (transform only) */
+.ep-workspace :is(button, a, [role="button"]):is(.bg-primary, .bg-secondary, .bg-background, .bg-destructive, .ep-btn-primary, .ep-btn-glass),
+.ep-workspace [data-slot="button"] {
+  transition:
+    transform 0.45s var(--ep-spring),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+@media (hover: hover) {
+  .ep-workspace :is(button, a, [role="button"]):is(.bg-primary, .bg-secondary, .bg-background, .bg-destructive, .ep-btn-primary, .ep-btn-glass):not(:disabled, [aria-disabled="true"]):hover,
+  .ep-workspace [data-slot="button"]:not(:disabled, [aria-disabled="true"]):hover {
+    transform: translateY(-2px);
+  }
+  .ep-workspace :is(button, a, [role="button"]):is(.bg-primary, .ep-btn-primary):not(:disabled):hover {
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+      0 16px 34px -10px color-mix(in srgb, var(--ep-cobalt) 90%, transparent),
+      0 0 26px -4px color-mix(in srgb, var(--ep-cyan) 55%, transparent);
+  }
+}
+.ep-workspace :is(button, a, [role="button"]):is(.bg-primary, .bg-secondary, .bg-background, .bg-destructive, .ep-btn-primary, .ep-btn-glass):not(:disabled):active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 0.12s;
+}
+.ep-workspace :is(button, a, [role="button"]):disabled,
+.ep-workspace [data-slot="button"]:disabled { cursor: not-allowed; }
+
+/* focus glow rings */
+.ep-workspace :is(button, a, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], summary):focus-visible {
+  outline: 2px solid var(--ep-cyan);
+  outline-offset: 2px;
+}
+.ep-workspace :is(button, a, [role="button"]):is(.bg-primary, .ep-btn-primary):focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+    0 0 0 3px color-mix(in srgb, var(--ep-cobalt) 42%, transparent),
+    0 0 28px -2px color-mix(in srgb, var(--ep-cyan) 55%, transparent);
+}
+
+/* ------------------------------------------------------------------
+   7. Status pills & badges
+   ------------------------------------------------------------------ */
+
+.ep-workspace :is(.ep-pill, [data-slot="badge"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.ep-workspace .ep-pill {
+  padding: 0.28rem 0.7rem;
+  color: var(--ep-ink-dim);
+  background: linear-gradient(180deg, var(--ep-sheen-a), transparent 70%), var(--ep-surface-btn);
+  box-shadow: inset 0 0 0 1px var(--ep-border-strong), var(--ep-rim-sm);
+}
+
+/* On Track: glowing emerald glass */
+.ep-workspace :is(.ep-pill-safe, .bg-safe-soft, [data-status="on-track"], [data-status="safe"], [data-status="low-risk"]):not(.ep-no-glass) {
+  color: var(--safe);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 70%), var(--safe-soft);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--safe) 42%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 18px -6px color-mix(in srgb, var(--safe) 70%, transparent);
+}
+/* Needs Attention / High Risk: rose glass */
+.ep-workspace :is(.ep-pill-risk, .bg-risk-soft, [data-status="needs-attention"], [data-status="high-risk"], [data-status="at-risk"]):not(.ep-no-glass) {
+  color: var(--risk);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 70%), var(--risk-soft);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--risk) 42%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 18px -6px color-mix(in srgb, var(--risk) 70%, transparent);
+}
+/* Watch: amber glass */
+.ep-workspace :is(.ep-pill-warn, [data-status="watch"], [data-status="medium-risk"]):not(.ep-no-glass) {
+  color: var(--warn);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 70%), color-mix(in srgb, var(--warn) 14%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--warn) 42%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 18px -6px color-mix(in srgb, var(--warn) 60%, transparent);
+}
+/* Info / role: cobalt glass */
+.ep-workspace .ep-pill-info {
+  color: var(--ep-cobalt);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 70%), var(--ep-info-soft);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ep-cobalt) 40%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* ------------------------------------------------------------------
+   8. Pagination, tabs, switches, progress
+   ------------------------------------------------------------------ */
+
+.ep-workspace :is(nav[aria-label="pagination" i], .ep-pager) :is(button, a) {
+  min-width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.8rem;
+  font-family: var(--ep-font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--foreground);
+  background: linear-gradient(180deg, var(--ep-sheen-a), transparent 70%), var(--ep-surface-btn);
+  box-shadow: inset 0 0 0 1px var(--ep-border-strong), var(--ep-rim-sm);
+  transition: transform 0.4s var(--ep-spring), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+@media (hover: hover) {
+  .ep-workspace :is(nav[aria-label="pagination" i], .ep-pager) :is(button, a):not(:disabled, [aria-disabled="true"], [aria-current="page"]):hover {
+    transform: translateY(-2px);
+    background-color: var(--ep-hover);
+  }
+}
+.ep-workspace :is(nav[aria-label="pagination" i], .ep-pager) :is([aria-current="page"], [data-active="true"], .ep-active) {
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, var(--ep-cobalt), var(--ep-indigo));
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), 0 8px 20px -8px color-mix(in srgb, var(--ep-cobalt) 70%, transparent);
+}
+.ep-workspace :is(nav[aria-label="pagination" i], .ep-pager) :is(:disabled, [aria-disabled="true"]) { opacity: 0.45; }
+
+.ep-workspace [role="tablist"] {
+  background: var(--ep-input-bg);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--ep-border-strong), var(--ep-rim-sm);
+}
+.ep-workspace [role="tab"] {
+  border-radius: 999px;
+  font-weight: 600;
+  transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.ep-workspace [role="tab"][data-state="active"],
+.ep-workspace [role="tab"][aria-selected="true"] {
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, var(--ep-cobalt), var(--ep-indigo));
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), 0 8px 20px -8px color-mix(in srgb, var(--ep-cobalt) 70%, transparent);
+}
+
+.ep-workspace [role="switch"][data-state="checked"] {
+  background-image: linear-gradient(135deg, var(--ep-cobalt), var(--ep-indigo));
+  box-shadow: 0 0 14px -2px color-mix(in srgb, var(--ep-cobalt) 60%, transparent);
+}
+
+.ep-workspace [role="progressbar"] {
+  background: var(--ep-input-bg);
+  box-shadow: inset 0 0 0 1px var(--ep-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.ep-workspace [role="progressbar"] > * {
+  background-image: linear-gradient(90deg, var(--ep-cobalt), var(--ep-indigo));
+}
+
+/* ------------------------------------------------------------------
+   9. Portals (Radix Select / Dropdown / Dialog / Tooltip, Sonner toasts)
+   They render into <body>, so AppShell tags <body> with .ep-ws-portal.
+   ------------------------------------------------------------------ */
+
+body.ep-ws-portal :is(
+  [role="listbox"],
+  [role="menu"],
+  [role="dialog"],
+  [role="alertdialog"],
+  [data-radix-popper-content-wrapper] > *,
+  [data-sonner-toast]
+) {
+  background:
+    linear-gradient(135deg, var(--ep-sheen-a) 0%, rgba(255, 255, 255, 0) 40%),
+    var(--popover);
+  color: var(--popover-foreground);
+  border-color: var(--ep-border-strong);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: var(--ep-shadow-hover), var(--ep-rim);
+  font-family: var(--ep-font-sans);
+}
+body.ep-ws-portal [role="dialog"] h2,
+body.ep-ws-portal [role="alertdialog"] h2 {
+  font-family: var(--ep-font-display);
+  letter-spacing: -0.03em;
+}
+body.ep-ws-portal :is([role="menuitem"], [role="option"], [role="menuitemcheckbox"], [role="menuitemradio"])[data-highlighted],
+body.ep-ws-portal [role="option"][data-state="checked"] {
+  background: color-mix(in srgb, var(--ep-cobalt) 16%, transparent);
+  color: var(--popover-foreground);
+}
+
+/* ------------------------------------------------------------------
+   10. Charts (Recharts)
+   ------------------------------------------------------------------ */
+
+.ep-workspace .recharts-default-tooltip {
+  background: var(--popover) !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--ep-shadow-hover) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  font-family: var(--ep-font-mono);
+  font-size: 0.8rem;
+}
+.ep-workspace .recharts-default-tooltip .recharts-tooltip-label { color: var(--foreground) !important; font-family: var(--ep-font-sans); font-weight: 600; }
+.ep-workspace .recharts-cartesian-grid :is(line, path) { stroke: var(--chart-grid); }
+.ep-workspace :is(.recharts-text, .recharts-cartesian-axis-tick-value) {
+  fill: var(--muted-foreground);
+  font-family: var(--ep-font-mono);
+  font-size: 0.72rem;
+}
+.ep-workspace .recharts-legend-item-text { color: var(--muted-foreground) !important; font-family: var(--ep-font-sans); }
+
+/* ------------------------------------------------------------------
+   11. Workspace shell: floating sidebar rail, top bar, canvas
+   ------------------------------------------------------------------ */
+
+/* one static fixed layer: no animation, no blur filter, no repaint on scroll */
+.ep-ws-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: auto;
+  background:
+    radial-gradient(circle 520px at 8% 4%, var(--ep-aur-cobalt), transparent 70%),
+    radial-gradient(circle 460px at 96% 8%, var(--ep-aur-indigo), transparent 70%),
+    radial-gradient(circle 420px at 78% 92%, var(--ep-aur-emerald), transparent 70%),
+    radial-gradient(circle 300px at 40% 55%, var(--ep-aur-cyan), transparent 70%);
+}
+
+.ep-workspace .ep-ws-skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ep-surface-strong);
+  color: var(--foreground);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  box-shadow: var(--ep-shadow), var(--ep-rim);
+  transform: translateY(-160%);
+  transition: transform 0.3s var(--ep-ease);
+}
+.ep-workspace .ep-ws-skip:focus { transform: translateY(0); }
+
+/* ----- sidebar rail ----- */
+.ep-workspace .ep-ws-sidebar {
+  position: fixed;
+  top: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 60;
+  width: 264px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, var(--ep-sheen-a) 0%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 64%, var(--ep-sheen-b) 100%),
+    var(--sidebar);
+  box-shadow: var(--ep-shadow), var(--ep-rim);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: var(--sidebar-foreground);
+}
+.ep-ws-brand { display: flex; align-items: center; gap: 11px; padding: 6px 8px 4px; }
+.ep-ws-crest { color: var(--ep-cobalt); flex-shrink: 0; }
+.ep-ws-brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.ep-ws-brand-name {
+  font-family: var(--ep-font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ep-ws-brand-sub { font-size: 0.7rem; font-weight: 600; color: var(--ep-ink-dim); margin-top: 2px; }
+
+.ep-ws-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 4px 2px;
+}
+.ep-ws-group { display: flex; flex-direction: column; gap: 3px; }
+.ep-ws-group-label {
+  padding: 0 12px 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ep-ink-dim);
+  opacity: 0.85;
+}
+.ep-workspace .ep-ws-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ep-ink-dim);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.4s var(--ep-spring), box-shadow 0.25s ease;
+}
+.ep-ws-item-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) {
+  .ep-workspace .ep-ws-item:not([aria-current="page"]):hover {
+    background: var(--ep-hover);
+    color: var(--foreground);
+    transform: translateX(2px);
+  }
+}
+.ep-workspace .ep-ws-item[aria-current="page"] {
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, var(--ep-cobalt), var(--ep-indigo));
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+    0 10px 24px -10px color-mix(in srgb, var(--ep-cobalt) 80%, transparent),
+    0 0 22px -8px color-mix(in srgb, var(--ep-indigo) 70%, transparent);
+}
+
+.ep-ws-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--ep-surface-inner);
+  box-shadow: inset 0 0 0 1px var(--ep-border), var(--ep-rim-sm);
+}
+.ep-ws-profile-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ep-ws-profile-meta { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.ep-ws-profile-name { font-size: 0.86rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ep-ws-profile-sub { font-size: 0.72rem; color: var(--ep-ink-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ep-workspace .ep-ws-signout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--ep-sheen-a), transparent 70%), var(--ep-surface-btn);
+  box-shadow: inset 0 0 0 1px var(--ep-border-strong), var(--ep-rim-sm);
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.4s var(--ep-spring), color 0.25s ease, box-shadow 0.25s ease;
+}
+@media (hover: hover) {
+  .ep-workspace .ep-ws-signout:hover {
+    transform: translateY(-2px);
+    color: var(--risk);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--risk) 45%, transparent), var(--ep-rim-sm);
+  }
+}
+
+.ep-ws-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, var(--ep-cobalt), var(--ep-indigo));
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), 0 6px 16px -6px color-mix(in srgb, var(--ep-cobalt) 70%, transparent);
+}
+.ep-ws-avatar-sm { width: 34px; height: 34px; font-size: 0.74rem; }
+
+/* ----- main column ----- */
+.ep-ws-main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  margin-left: 296px;
+}
+.ep-workspace .ep-ws-topbar {
+  position: sticky;
+  top: 16px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px clamp(14px, 2.5vw, 28px) 0;
+  padding: 8px 10px 8px 16px;
+  border-radius: 999px;
+}
+.ep-ws-crumbs { flex: 1; min-width: 0; }
+.ep-ws-crumbs ol { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.ep-ws-crumbs li { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 600; color: var(--ep-ink-dim); white-space: nowrap; min-width: 0; }
+.ep-ws-crumbs li > span { overflow: hidden; text-overflow: ellipsis; }
+.ep-ws-crumbs li:last-child { color: var(--foreground); }
+.ep-ws-crumbs svg { flex-shrink: 0; opacity: 0.6; }
+.ep-ws-top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.ep-workspace .ep-ws-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--ep-surface-btn);
+  box-shadow: inset 0 0 0 1px var(--ep-border-strong), var(--ep-rim-sm);
+  color: var(--foreground);
+  cursor: pointer;
+  transition: transform 0.4s var(--ep-spring), background-color 0.2s ease;
+}
+@media (hover: hover) {
+  .ep-workspace .ep-ws-iconbtn:hover { transform: translateY(-2px); background-color: var(--ep-hover); }
+}
+.ep-ws-menu-btn { display: none; }
+
+.ep-workspace .ep-ws-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--safe);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 70%), var(--safe-soft);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--safe) 42%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 18px -6px color-mix(in srgb, var(--safe) 70%, transparent);
+}
+.ep-workspace .ep-ws-live[data-live="false"] {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 42%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.ep-ws-live-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.ep-ws-live[data-live="true"] .ep-ws-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: ep-ws-pulse 1.8s ease-out infinite;
+}
+@keyframes ep-ws-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+.ep-ws-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px clamp(14px, 2.5vw, 28px);
+  outline: none;
+  animation: ep-ws-in 0.4s var(--ep-ease) both;
+}
+@keyframes ep-ws-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.ep-ws-footer { padding: 8px clamp(14px, 2.5vw, 28px) 24px; text-align: center; }
+.ep-ws-footer p { margin: 0; font-size: 0.78rem; color: var(--ep-ink-dim); overflow-wrap: break-word; }
+
+.ep-ws-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  border: none;
+  padding: 0;
+  background: rgba(2, 6, 14, 0.5);
+  animation: ep-ws-fade 0.25s ease both;
+}
+.ep-theme-light .ep-ws-scrim { background: rgba(30, 35, 55, 0.28); }
+@keyframes ep-ws-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ------------------------------------------------------------------
+   12. Responsive, fallbacks, accessibility
+   ------------------------------------------------------------------ */
+
+/* below 1024px the rail becomes a slide-in drawer (transform only) */
+@media (max-width: 1023px) {
+  .ep-ws-main { margin-left: 0; }
+  .ep-workspace .ep-ws-sidebar {
+    transform: translateX(calc(-100% - 24px));
+    visibility: hidden; /* keep the closed drawer out of the tab order */
+    transition: transform 0.45s var(--ep-spring), visibility 0s linear 0.45s;
+    max-width: calc(100vw - 32px);
+  }
+  .ep-workspace .ep-ws-sidebar[data-open="true"] {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.45s var(--ep-spring), visibility 0s;
+  }
+  .ep-ws-menu-btn { display: inline-flex; }
+}
+
+@media (max-width: 720px) {
+  .ep-workspace :is(.bg-card, [data-slot="card"], .ep-glass),
+  .ep-workspace .ep-ws-sidebar,
+  body.ep-ws-portal :is([role="listbox"], [role="menu"], [role="dialog"], [role="alertdialog"], [data-radix-popper-content-wrapper] > *) {
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+  }
+  .ep-workspace .ep-ws-topbar { top: 10px; margin-top: 10px; padding-left: 12px; }
+  .ep-ws-role-pill { display: none; }
+}
+@media (max-width: 520px) {
+  .ep-ws-live-text { display: none; }
+  .ep-workspace .ep-ws-live { padding: 8px; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ep-workspace :is(.bg-card, [data-slot="card"], .ep-glass, .ep-ws-sidebar) { background: var(--ep-surface-strong); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ep-workspace *,
+  body.ep-ws-portal * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .ep-workspace :is(.bg-card, [data-slot="card"], .ep-glass, .ep-ws-sidebar) { background: var(--ep-surface-strong); }
+}
+@media (hover: none) {
+  .ep-workspace :is(a.bg-card, button.bg-card, .bg-card.cursor-pointer, .ep-lift, [data-interactive]):hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ep-workspace *,
+  .ep-workspace *::before,
+  .ep-workspace *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

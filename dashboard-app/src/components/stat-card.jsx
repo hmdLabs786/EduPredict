@@ -17,9 +17,17 @@ export function StatCard({ label, value, hint, tone = "neutral", icon: Icon, tre
           ? "text-primary"
           : "text-foreground";
 
+  const topAccentClass =
+    tone === "risk"
+      ? "via-risk/60"
+      : tone === "safe"
+        ? "via-safe/60"
+        : "via-primary/50";
+
   return (
     <Card className="relative gap-0 overflow-hidden p-0">
-      <div className="flex items-start justify-between px-4 pt-4">
+      <div className={cn("h-0.5 w-full bg-gradient-to-r from-transparent to-transparent", topAccentClass)} aria-hidden="true" />
+      <div className="flex items-start justify-between px-4 pt-3.5">
         <span className="text-[0.6875rem] font-medium tracking-[0.09em] text-muted-foreground uppercase">
           {label}
         </span>

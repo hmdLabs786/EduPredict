@@ -1,13 +1,13 @@
-import * as React from "react";
+import React, { useState, useEffect } from "react";
 import {
   BookOpen,
+  ChevronRight,
   ClipboardList,
   Compass,
   GraduationCap,
   LayoutDashboard,
   LifeBuoy,
   LineChart,
-  LogIn,
   LogOut,
   Menu,
   MessageSquare,
@@ -17,313 +17,352 @@ import {
   Sparkles,
   Sun,
   Users,
+  X,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Wordmark } from "@/components/brand";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { useTheme } from "@/lib/theme";
-import { roleLabel } from "@/lib/format";
+import { useTheme } from "../lib/theme";
+import "../styles/workspace-glass.css";
+
+/* ---------------------------- Navigation ---------------------------- */
+
+export const ROLE_LABEL = {
+  admin: "School Admin",
+  teacher: "Class Teacher",
+  student: "Student Portal",
+  analyst: "Data Analyst",
+};
 
 export const ROLE_NAV = {
   admin: [
-    { id: "overview", label: "Home Dashboard", icon: LayoutDashboard },
-    { id: "students", label: "All Students", icon: Users },
-    { id: "feedback", label: "Help Requests", icon: MessageSquare },
-    { id: "trend", label: "Progress & Risk Trends", icon: LineChart },
-    { id: "messages", label: "Messages & Notes", icon: MessageSquare },
-    { id: "governance", label: "User Approvals & Logs", icon: Shield },
+    { id: "overview", label: "Home Dashboard", icon: LayoutDashboard, group: "Workspace" },
+    { id: "students", label: "All Students", icon: Users, group: "Workspace" },
+    { id: "feedback", label: "Help Requests", icon: MessageSquare, group: "Workspace" },
+    { id: "trend", label: "Progress & Risk Trends", icon: LineChart, group: "Workspace" },
+    { id: "messages", label: "Messages & Notes", icon: MessageSquare, group: "Workspace" },
+    { id: "governance", label: "User Approvals & Logs", icon: Shield, group: "Workspace" },
   ],
   teacher: [
-    { id: "roster", label: "All Students", icon: ClipboardList },
-    { id: "predictors", label: "What-If Calculators", icon: Sparkles },
-    { id: "messages", label: "Messages & Notes", icon: MessageSquare },
+    { id: "roster", label: "All Students", icon: ClipboardList, group: "Workspace" },
+    { id: "predictors", label: "What-If Calculators", icon: Sparkles, group: "Workspace" },
+    { id: "messages", label: "Messages & Notes", icon: MessageSquare, group: "Workspace" },
   ],
   student: [
-    { id: "overview", label: "Home Dashboard", icon: GraduationCap },
-    { id: "goal", label: "Goals & badges", icon: Compass },
-    { id: "predictors", label: "What-If Calculators", icon: LineChart },
-    { id: "messages", label: "Messages & Notes", icon: MessageSquare },
+    { id: "overview", label: "Home Dashboard", icon: GraduationCap, group: "Workspace" },
+    { id: "goal", label: "Goals & badges", icon: Compass, group: "Workspace" },
+    { id: "predictors", label: "What-If Calculators", icon: LineChart, group: "Workspace" },
+    { id: "messages", label: "Messages & Notes", icon: MessageSquare, group: "Workspace" },
   ],
   analyst: [
-    { id: "overview", label: "Home Dashboard", icon: LayoutDashboard },
-    { id: "model", label: "Model lab", icon: BookOpen },
-    { id: "cohorts", label: "Cohorts", icon: Users },
-    { id: "trend", label: "Progress & Risk Trends", icon: LineChart },
+    { id: "overview", label: "Home Dashboard", icon: LayoutDashboard, group: "Workspace" },
+    { id: "model", label: "Model lab", icon: BookOpen, group: "Workspace" },
+    { id: "cohorts", label: "Cohorts", icon: Users, group: "Workspace" },
+    { id: "trend", label: "Progress & Risk Trends", icon: LineChart, group: "Workspace" },
   ],
 };
 
-const ROLE_WORKSPACE = {
-  admin: "Administration",
-  teacher: "Teaching",
-  student: "Student portal",
-  analyst: "Analysis",
-};
+/* ---------------------------- Helpers ---------------------------- */
+
+function itemId(item) {
+  return item.id ?? item.key ?? item.path ?? item.to ?? item.label;
+}
+
+function groupItems(items) {
+  const groups = [];
+  items.forEach((item) => {
+    const label = item.group || "";
+    let g = groups.find((x) => x.label === label);
+    if (!g) {
+      g = { label, items: [] };
+      groups.push(g);
+    }
+    g.items.push(item);
+  });
+  return groups;
+}
+
+function initialsOf(name) {
+  const parts = String(name || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (!parts.length) return "?";
+  const first = parts[0][0] || "";
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : "";
+  return (first + last).toUpperCase();
+}
+
+/* ---------------------------- Crest ---------------------------- */
+
+function Crest({ className }) {
+  return (
+    <svg
+      className={className}
+      width="32"
+      height="32"
+      viewBox="0 0 30 30"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M15 2 L27 8.5 V21.5 L15 28 L3 21.5 V8.5 Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+        fill="none"
+        opacity="0.55"
+      />
+      <path d="M15 8 L21 11.3 V17.7 L15 21 L9 17.7 V11.3 Z" fill="currentColor" opacity="0.9" />
+      <path d="M15 11.3 V21" stroke="var(--ep-bg)" strokeWidth="1.1" />
+      <path d="M9.6 14.2 L20.4 14.2" stroke="var(--ep-bg)" strokeWidth="1.1" />
+    </svg>
+  );
+}
+
+/* ---------------------------- Shell ---------------------------- */
 
 export function AppShell({
   user,
   section,
+  activeTab,
+  page,
+  activePage,
+  current,
   onSectionChange,
+  onSelectTab,
+  onNavigate,
   onLogout,
   onOpenSettings,
   alertSlot,
   children,
+  sseConnected,
+  live = true,
 }) {
-  const nav = ROLE_NAV[user.role] || [];
-  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [navOpen, setNavOpen] = useState(false);
 
-  function navigate(id) {
-    onSectionChange(id);
-    setMobileOpen(false);
-  }
+  /* ---- theme (useTheme), tolerant of the common return shapes ---- */
+  const themeCtx = useTheme() || {};
+  const rawTheme = themeCtx.resolvedTheme || themeCtx.theme || "dark";
+  const prefersDark =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const resolvedTheme = rawTheme === "system" ? (prefersDark ? "dark" : "light") : rawTheme;
+  const isDark = resolvedTheme === "dark";
+  const themeClass = isDark ? "ep-theme-dark" : "ep-theme-light";
 
-  const sidebar = (
-    <SidebarContent
-      user={user}
-      nav={nav}
-      section={section}
-      onNavigate={navigate}
-      onOpenSettings={() => {
-        setMobileOpen(false);
-        onOpenSettings();
-      }}
-      onLogout={onLogout}
-    />
-  );
+  const toggleTheme = () => {
+    if (typeof themeCtx.toggleTheme === "function") themeCtx.toggleTheme();
+    else if (typeof themeCtx.toggle === "function") themeCtx.toggle();
+    else if (typeof themeCtx.setTheme === "function") themeCtx.setTheme(isDark ? "light" : "dark");
+  };
+
+  /* Radix portals (selects, menus, dialogs) and toasts mount on <body>: tag it so the glass applies there too. */
+  useEffect(() => {
+    const body = document.body;
+    body.classList.remove("ep-theme-dark", "ep-theme-light");
+    body.classList.add("ep-ws-portal", themeClass);
+    return () => {
+      body.classList.remove("ep-ws-portal", "ep-theme-dark", "ep-theme-light");
+    };
+  }, [themeClass]);
+
+  /* Escape closes the mobile drawer. */
+  useEffect(() => {
+    if (!navOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") setNavOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [navOpen]);
+
+  /* ---- user + navigation ---- */
+  const role = user?.role;
+  const roleLabel = ROLE_LABEL[role] || (role ? String(role) : "Workspace");
+  const displayName = user?.full_name || user?.name || user?.username || "Account";
+  const subline = user?.email || user?.student_id || user?.username || "";
+  const items = ROLE_NAV[role] || [];
+  const groups = groupItems(items);
+  const activeId = section ?? activeTab ?? activePage ?? page ?? current;
+  const navigateFn = onSectionChange ?? onSelectTab ?? onNavigate;
+  const isLive = sseConnected ?? live;
+  const activeItem = items.find((it) => String(itemId(it)) === String(activeId));
+  const activeLabel =
+    activeItem?.label ||
+    (activeId === "settings" ? "Settings & security" : activeId === "support" ? "Feedback & support" : null);
+
+  const go = (item) => {
+    const id = itemId(item);
+    if (typeof navigateFn === "function") navigateFn(id, item);
+    else if (item.href && typeof window !== "undefined") window.location.hash = item.href;
+    setNavOpen(false);
+  };
+
+  const openSettings = () => {
+    if (typeof onOpenSettings === "function") onOpenSettings();
+    else if (typeof navigateFn === "function") navigateFn("settings");
+    else if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("ep:open-settings"));
+    setNavOpen(false);
+  };
+
+  const openFeedback = () => {
+    if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("ep:open-feedback"));
+    if (typeof navigateFn === "function") navigateFn("support");
+    setNavOpen(false);
+  };
 
   return (
-    <div className="min-h-screen bg-background">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[15.5rem] flex-col border-r border-sidebar-border bg-sidebar lg:flex">
-        {sidebar}
+    <div className={`ep-workspace ${themeClass}`}>
+      <a className="ep-ws-skip" href="#ep-ws-content">
+        Skip to content
+      </a>
+      <div className="ep-ws-aurora" aria-hidden="true" />
+
+      {navOpen && <button type="button" className="ep-ws-scrim" aria-label="Close navigation" onClick={() => setNavOpen(false)} />}
+
+      {/* ---------- floating glass sidebar rail ---------- */}
+      <aside className="ep-glass ep-ws-sidebar" data-open={navOpen ? "true" : "false"} aria-label="Workspace navigation">
+        <div className="ep-ws-brand">
+          <Crest className="ep-ws-crest" />
+          <div className="ep-ws-brand-text">
+            <span className="ep-ws-brand-name">EduPredict</span>
+            <span className="ep-ws-brand-sub">Academic Intelligence</span>
+          </div>
+        </div>
+
+        <nav className="ep-ws-nav" aria-label="Main">
+          {groups.map((g) => (
+            <div className="ep-ws-group" key={g.label || "main"}>
+              {g.label && <span className="ep-ws-group-label">{g.label}</span>}
+              {g.items.map((item) => {
+                const id = itemId(item);
+                const Icon = item.icon;
+                const isActive = String(id) === String(activeId);
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    className="ep-ws-item"
+                    aria-current={isActive ? "page" : undefined}
+                    onClick={() => go(item)}
+                  >
+                    {Icon ? <Icon size={17} aria-hidden="true" /> : null}
+                    <span className="ep-ws-item-label">{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+
+          <div className="ep-ws-group">
+            <span className="ep-ws-group-label">Account</span>
+            <button
+              type="button"
+              className="ep-ws-item"
+              aria-current={activeId === "settings" ? "page" : undefined}
+              onClick={openSettings}
+            >
+              <Settings size={17} aria-hidden="true" />
+              <span className="ep-ws-item-label">Settings &amp; security</span>
+            </button>
+            <button
+              type="button"
+              className="ep-ws-item"
+              aria-current={activeId === "support" ? "page" : undefined}
+              onClick={openFeedback}
+            >
+              <LifeBuoy size={17} aria-hidden="true" />
+              <span className="ep-ws-item-label">Feedback &amp; support</span>
+            </button>
+          </div>
+        </nav>
+
+        <div className="ep-ws-profile">
+          <div className="ep-ws-profile-row">
+            <span className="ep-ws-avatar" aria-hidden="true">
+              {initialsOf(displayName)}
+            </span>
+            <div className="ep-ws-profile-meta">
+              <span className="ep-ws-profile-name">{displayName}</span>
+              {subline && <span className="ep-ws-profile-sub ep-mono">{subline}</span>}
+              <span className="ep-pill ep-pill-info" style={{ alignSelf: "flex-start" }}>
+                {roleLabel}
+              </span>
+            </div>
+          </div>
+          <button type="button" className="ep-ws-signout" onClick={onLogout}>
+            <LogOut size={15} aria-hidden="true" />
+            <span>Sign out</span>
+          </button>
+        </div>
       </aside>
 
-      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" className="p-0">
-          <SheetTitle className="sr-only">Navigation</SheetTitle>
-          {sidebar}
-        </SheetContent>
-      </Sheet>
+      {/* ---------- main column ---------- */}
+      <div className="ep-ws-main">
+        <header className="ep-glass ep-ws-topbar">
+          <button
+            type="button"
+            className="ep-ws-iconbtn ep-ws-menu-btn"
+            onClick={() => setNavOpen((v) => !v)}
+            aria-label={navOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={navOpen}
+          >
+            {navOpen ? <X size={17} /> : <Menu size={17} />}
+          </button>
 
-      <div className="lg:pl-[15.5rem]">
-        <TopBar
-          user={user}
-          section={section}
-          nav={nav}
-          onMenu={() => setMobileOpen(true)}
-        />
-        {alertSlot ? <div className="px-4 pt-4 sm:px-6 lg:px-8">{alertSlot}</div> : null}
-        <main className="mx-auto w-full max-w-[84rem] px-4 pt-6 pb-16 sm:px-6 lg:px-8">
+          <nav className="ep-ws-crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li>
+                <span>Workspace</span>
+              </li>
+              <li>
+                <ChevronRight size={13} aria-hidden="true" />
+                <span>{roleLabel}</span>
+              </li>
+              {activeLabel && (
+                <li aria-current="page">
+                  <ChevronRight size={13} aria-hidden="true" />
+                  <span>{activeLabel}</span>
+                </li>
+              )}
+            </ol>
+          </nav>
+
+          <div className="ep-ws-top-actions">
+            <span className="ep-pill ep-pill-info ep-ws-role-pill">{roleLabel}</span>
+
+            <span className="ep-ws-live" data-live={isLive ? "true" : "false"} role="status">
+              <span className="ep-ws-live-dot" aria-hidden="true" />
+              <span className="ep-ws-live-text">{isLive ? "Live monitoring" : "Monitoring paused"}</span>
+            </span>
+
+            <button
+              type="button"
+              className="ep-ws-iconbtn"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {isDark ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+
+            <span className="ep-ws-avatar ep-ws-avatar-sm" title={displayName} aria-label={`Signed in as ${displayName}`}>
+              {initialsOf(displayName)}
+            </span>
+          </div>
+        </header>
+
+        <main id="ep-ws-content" className="ep-ws-content" tabIndex={-1}>
+          {alertSlot ? <div className="mb-4">{alertSlot}</div> : null}
           {children}
-          <footer className="mt-12 border-t border-border/70 pt-4 text-center text-[0.6875rem] text-muted-foreground/70">
-            Built by Muhammad Habban Madani · © 2026
-          </footer>
         </main>
+
+        <footer className="ep-ws-footer">
+          <p>Built by Muhammad Habban Madani · © 2026 EduPredict</p>
+        </footer>
       </div>
     </div>
   );
 }
 
-function SidebarContent({ user, nav, section, onNavigate, onOpenSettings, onLogout }) {
-  return (
-    <>
-      <div className="flex h-16 shrink-0 items-center px-5">
-        <Wordmark sub="Academic intelligence" />
-      </div>
-
-      <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-3" aria-label="Primary">
-        <div>
-          <div className="mb-1.5 px-2 text-[0.625rem] font-medium tracking-[0.14em] text-muted-foreground/70 uppercase">
-            Workspace
-          </div>
-          <ul className="space-y-0.5">
-            {nav.map((item) => {
-              const Icon = item.icon;
-              const active = section === item.id;
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(item.id)}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "relative flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[0.8125rem] font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30",
-                      active
-                        ? "bg-primary/10 text-primary"
-                        : "text-sidebar-foreground/75 hover:bg-accent/60 hover:text-sidebar-foreground"
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "absolute top-1/2 left-0 h-4 w-0.5 -translate-y-1/2 rounded-full bg-primary transition-opacity",
-                        active ? "opacity-100" : "opacity-0"
-                      )}
-                    />
-                    <Icon className="size-4 shrink-0" strokeWidth={1.75} />
-                    {item.label}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        <div>
-          <div className="mb-1.5 px-2 text-[0.625rem] font-medium tracking-[0.14em] text-muted-foreground/70 uppercase">
-            Account
-          </div>
-          <ul className="space-y-0.5">
-            <li>
-              <SidebarAction icon={Settings} label="Settings & security" onClick={onOpenSettings} />
-            </li>
-            <li>
-              <SidebarAction
-                icon={LifeBuoy}
-                label="Feedback & support"
-                onClick={() => window.dispatchEvent(new CustomEvent("ep:open-feedback"))}
-              />
-            </li>
-          </ul>
-        </div>
-      </nav>
-
-      <div className="shrink-0 border-t border-sidebar-border p-3">
-        <div className="flex items-center gap-2.5 rounded-lg bg-accent/40 px-2 py-2">
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 font-mono text-[0.6875rem] font-semibold text-primary uppercase">
-            {(user.full_name || user.username || "?").slice(0, 2)}
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-[0.8125rem] font-medium">
-              {user.full_name || user.username}
-            </div>
-            <div className="truncate text-[0.6875rem] text-muted-foreground">
-              {roleLabel(user.role)} · {user.username}
-            </div>
-          </div>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={onLogout}
-                className="shrink-0 text-muted-foreground hover:bg-risk/10 hover:text-risk"
-                aria-label="Sign out"
-              >
-                <LogIn className="size-4" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>Sign out</TooltipContent>
-          </Tooltip>
-        </div>
-      </div>
-    </>
-  );
-}
-
-function SidebarAction({ icon: Icon, label, onClick }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[0.8125rem] font-medium text-sidebar-foreground/75 transition-colors outline-none hover:bg-accent/60 hover:text-sidebar-foreground focus-visible:ring-[3px] focus-visible:ring-ring/30"
-    >
-      <Icon className="size-4 shrink-0" strokeWidth={1.75} />
-      {label}
-    </button>
-  );
-}
-
-function TopBar({ user, section, nav, onMenu }) {
-  const current = nav.find((item) => item.id === section);
-  const { theme, toggleTheme } = useTheme();
-
-  return (
-    <header className="sticky top-0 z-20 border-b border-border/70 bg-background/85 backdrop-blur-md">
-      <div className="flex h-14 items-center gap-3 px-4 sm:px-6 lg:px-8">
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          className="lg:hidden"
-          onClick={onMenu}
-          aria-label="Open navigation"
-        >
-          <Menu className="size-4" />
-        </Button>
-
-        <div className="flex min-w-0 items-center gap-2 text-[0.8125rem]">
-          <span className="hidden truncate text-muted-foreground sm:inline">
-            {ROLE_WORKSPACE[user.role] || "Workspace"}
-          </span>
-          <span className="hidden text-muted-foreground/40 sm:inline">/</span>
-          <span className="truncate font-medium">{current?.label || "Workspace"}</span>
-        </div>
-
-        <div className="ml-auto flex items-center gap-1">
-          <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-border/70 px-2 py-1 text-[0.6875rem] text-muted-foreground sm:inline-flex">
-            <span className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-safe opacity-60" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-safe" />
-            </span>
-            Live monitoring
-          </span>
-
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={toggleTheme}
-                aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              >
-                {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>{theme === "dark" ? "Light mode" : "Dark mode"}</TooltipContent>
-          </Tooltip>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm" className="gap-2 pl-1.5">
-                <span className="flex size-6 items-center justify-center rounded-full bg-primary/15 font-mono text-[0.625rem] font-semibold text-primary uppercase">
-                  {(user.full_name || user.username || "?").slice(0, 2)}
-                </span>
-                <span className="hidden max-w-[9rem] truncate text-[0.8125rem] font-medium sm:inline">
-                  {user.full_name || user.username}
-                </span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-52">
-              <DropdownMenuLabel>
-                <div className="truncate text-foreground">{user.full_name || user.username}</div>
-                <div className="truncate text-[0.6875rem] font-normal capitalize">
-                  {roleLabel(user.role)}
-                </div>
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onSelect={() => window.dispatchEvent(new CustomEvent("ep:open-settings"))}>
-                <Settings />
-                Settings &amp; security
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                onSelect={() => window.dispatchEvent(new CustomEvent("ep:sign-out"))}
-                className="text-risk focus:bg-risk/10 focus:text-risk"
-              >
-                <LogOut />
-                Sign out
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      </div>
-    </header>
-  );
-}
+export default AppShell;
