@@ -15,52 +15,97 @@ auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 @rate_limit(max_attempts=8, window_seconds=60)
 def register():
     data = request.get_json(force=True)
-    username = data.get("username")
+    username = (data.get("username") or "").strip()
+    student_id = (data.get("student_id") or "").strip()
     password = data.get("password")
     role = data.get("role")
-    full_name = data.get("full_name", "")
-    email = data.get("email", "").strip()
+    full_name = (data.get("full_name") or "").strip()
+    email = (data.get("email") or "").strip()
+    institution_id = (data.get("institution_id") or data.get("school_id") or "").strip()
+    class_name = (data.get("class_name") or data.get("class_id") or "").strip()
 
     # Admin accounts can only be created via register_admin() below,
     # never through this public endpoint.
     if role not in ("teacher", "student", "analyst"):
         return jsonify({"error": "Invalid role"}), 400
+    if role == "student" and not username and student_id:
+        username = student_id
     if not username or not password:
         return jsonify({"error": "username and password required"}), 400
     password_error = validate_password(password)
     if password_error:
         return jsonify({"error": password_error}), 400
 
+    extra_fields = {}
+    if institution_id:
+        extra_fields["institution_id"] = institution_id
+        extra_fields["school_id"] = institution_id
+    if class_name:
+        extra_fields["class_name"] = class_name
+        extra_fields["class_id"] = class_name
+
     if role == "student":
-        # Ownership is: (1) Student ID is on the roster, (2) signup email
-        # matches the email on that roster row when one is stored,
-        # (3) an admin still has to approve the account before login.
-        # Same error text in every failure so sequential IDs cannot be
-        # probed, and "first person to type STU1000" cannot log in.
+        effective_student_id = student_id or username
         student_denied = (
-            "We couldn't create this student account. Confirm your Student ID "
-            "and the email on file with your institution, or ask an administrator."
+            "We couldn't create this student account. Confirm your Student ID, "
+            "institution, class, and email, or ask an administrator."
         )
         if not email:
             return jsonify({"error": student_denied}), 400
-        student_record = db.students_col.find_one({"student_id": username}, {"_id": 0})
-        if not student_record:
-            return jsonify({"error": student_denied}), 400
         if db.users_col.find_one({"username": username}):
             return jsonify({"error": student_denied}), 400
-        on_file = db.roster_email(student_record)
-        if on_file and on_file != email.lower():
+        student_record = db.students_col.find_one({"student_id": effective_student_id}, {"_id": 0})
+        if student_record:
+            on_file = db.roster_email(student_record)
+            if on_file and on_file != email.lower():
+                return jsonify({"error": student_denied}), 400
+            if not institution_id:
+                inst = student_record.get("institution_id") or student_record.get("school_id")
+                if inst:
+                    extra_fields["institution_id"] = inst
+                    extra_fields["school_id"] = inst
+            if not class_name:
+                cls = student_record.get("class_name") or student_record.get("class_id")
+                if cls:
+                    extra_fields["class_name"] = cls
+                    extra_fields["class_id"] = cls
+        elif not institution_id or not class_name:
             return jsonify({"error": student_denied}), 400
 
-    user_id, err = db.create_user(username, password, role, full_name, email)
+        extra_fields["student_id"] = effective_student_id
+        for opt_field in ("father_name", "phone", "gender"):
+            val = (data.get(opt_field) or "").strip()
+            if val:
+                extra_fields[opt_field] = val
+        if data.get("age") not in (None, ""):
+            try:
+                extra_fields["age"] = int(data["age"])
+            except (TypeError, ValueError):
+                return jsonify({"error": "age must be a valid integer"}), 400
+
+    if extra_fields:
+        user_id, err = db.create_user(username, password, role, full_name, email, extra_fields=extra_fields)
+    else:
+        user_id, err = db.create_user(username, password, role, full_name, email)
     if err:
         return jsonify({"error": err}), 409
 
-    db.log_action(username, role, "register", target=username,
-                  details="Pending admin approval" if role in db.ROLES_REQUIRING_APPROVAL else "Auto-approved")
+    db.log_action(
+        username, role, "register", target=username,
+        details="Pending admin approval" if role in db.ROLES_REQUIRING_APPROVAL else "Auto-approved",
+    )
 
     if role in db.ROLES_REQUIRING_APPROVAL:
-        return jsonify({"message": "Account created — awaiting admin approval before you can log in.", "user_id": user_id}), 201
+        db.create_notification(
+            "admin",
+            "New Registration Pending Approval",
+            f"{full_name or username} ({role}) registered and is awaiting approval.",
+            category="registration",
+        )
+        return jsonify({
+            "message": "Account created — awaiting admin approval before you can log in.",
+            "user_id": user_id,
+        }), 201
     return jsonify({"message": "User created", "user_id": user_id}), 201
 
 

@@ -41,41 +41,6 @@ def get_student_badges(student_id):
     return jsonify({"badges": badges.compute_badges(record)}), 200
 
 
-# In-app messaging between roles.
-@engagement_bp.route("/messages/conversations", methods=["GET"])
-@login_required(roles=["admin", "teacher", "student"])
-def get_conversations():
-    username = session["user"]["username"]
-    return jsonify({"conversations": db.list_conversations_for(username)}), 200
-
-
-@engagement_bp.route("/messages/<other_user>", methods=["GET"])
-@login_required(roles=["admin", "teacher", "student"])
-def get_conversation(other_user):
-    username = session["user"]["username"]
-    return jsonify({"messages": db.list_conversation(username, other_user)}), 200
-
-
-@engagement_bp.route("/messages", methods=["POST"])
-@login_required(roles=["admin", "teacher", "student"])
-def post_message():
-    user = session["user"]
-    data = request.get_json(force=True)
-    recipient = data.get("recipient")
-    text = (data.get("text") or "").strip()
-    if not recipient or not text:
-        return jsonify({"error": "recipient and text are required"}), 400
-    recipient_user = db.users_col.find_one({"username": recipient}, {"_id": 0, "role": 1})
-    if not recipient_user:
-        return jsonify({"error": "Recipient not found"}), 404
-    if user["role"] == "teacher":
-        scope = db.student_scope_for_user(user["username"], user["role"])
-        if not scope or recipient_user.get("role") != "student" or not db.get_student(recipient, scope=scope):
-            return jsonify({"error": "Teachers may only message their own students"}), 403
-    db.send_message(user["username"], recipient, user["role"], text[:2000])
-    return jsonify({"message": "Sent"}), 201
-
-
 # Which alert channels a user wants.
 @engagement_bp.route("/notifications/preferences", methods=["GET"])
 @login_required()

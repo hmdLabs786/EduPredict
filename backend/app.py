@@ -21,6 +21,9 @@ from blueprints.alerts import alerts_bp
 from blueprints.dashboard import dashboard_bp
 from blueprints.feedback import feedback_bp
 from blueprints.engagement import engagement_bp
+from blueprints.institutions import institutions_bp
+from blueprints.notifications import notifications_bp
+from blueprints.messages import messages_bp
 
 app = Flask(__name__)
 
@@ -113,6 +116,9 @@ app.register_blueprint(alerts_bp)
 app.register_blueprint(dashboard_bp)
 app.register_blueprint(feedback_bp)
 app.register_blueprint(engagement_bp)
+app.register_blueprint(institutions_bp)
+app.register_blueprint(notifications_bp)
+app.register_blueprint(messages_bp)
 
 
 @app.route("/api/health", methods=["GET"])

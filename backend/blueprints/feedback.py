@@ -35,3 +35,31 @@ def resolve_feedback_route(feedback_id):
     if not db.resolve_feedback(feedback_id):
         return jsonify({"error": "Feedback not found"}), 404
     return jsonify({"message": "Marked resolved"}), 200
+
+
+@feedback_bp.route("/<feedback_id>", methods=["PATCH"])
+@login_required(roles=["admin"])
+def update_feedback_route(feedback_id):
+    if not ObjectId.is_valid(feedback_id):
+        return jsonify({"error": "Invalid feedback id"}), 400
+    data = request.get_json(force=True)
+    status = data.get("status")
+    admin_note = data.get("admin_note") if "admin_note" in data else data.get("reply")
+    if status is not None and status not in ("open", "in_progress", "resolved"):
+        return jsonify({"error": "status must be open, in_progress, or resolved"}), 400
+    if status is None and admin_note is None:
+        return jsonify({"error": "Provide status or admin_note to update"}), 400
+    if not db.update_feedback(feedback_id, status=status, admin_note=admin_note):
+        return jsonify({"error": "Feedback not found"}), 404
+    return jsonify({"message": "Feedback updated"}), 200
+
+
+@feedback_bp.route("/<feedback_id>", methods=["DELETE"])
+@login_required(roles=["admin"])
+def delete_feedback_route(feedback_id):
+    if not ObjectId.is_valid(feedback_id):
+        return jsonify({"error": "Invalid feedback id"}), 400
+    if not db.delete_feedback(feedback_id):
+        return jsonify({"error": "Feedback not found"}), 404
+    return jsonify({"message": "Feedback deleted"}), 200
+

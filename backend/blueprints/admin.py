@@ -18,7 +18,7 @@ def list_pending_users():
 def approve_pending_user(username):
     pending_user = db.users_col.find_one(
         {"username": username},
-        {"_id": 0, "role": 1, "status": 1},
+        {"_id": 0},
     )
     if not pending_user or pending_user.get("status") not in ("pending", "approved"):
         return jsonify({"error": "Pending account not found"}), 404
@@ -32,24 +32,70 @@ def approve_pending_user(username):
     data = request.get_json(silent=True) or {}
     if not isinstance(data, dict):
         return jsonify({"error": "Expected a JSON object"}), 400
-    required_fields = {
-        "teacher": {"school_id", "class_id"},
-        "analyst": {"school_id"},
-    }.get(role, set())
-    if set(data) != required_fields:
-        if required_fields:
+
+    # Resolve institution_id / school_id and class_name / class_id from body or stored registration
+    inst_val = data.get("institution_id") or data.get("school_id") or pending_user.get("institution_id") or pending_user.get("school_id")
+    cls_val = data.get("class_name") or data.get("class_id") or pending_user.get("class_name") or pending_user.get("class_id")
+
+    if role == "teacher":
+        if not isinstance(inst_val, str) or not inst_val.strip() or len(inst_val.strip()) > 128:
             return jsonify({"error": "Assign this account to its school and class before approval"}), 400
-        if data:
-            return jsonify({"error": "This account does not accept a school or class assignment"}), 400
+        if not isinstance(cls_val, str) or not cls_val.strip() or len(cls_val.strip()) > 128:
+            return jsonify({"error": "Assign this account to its school and class before approval"}), 400
+        db.approve_user(username, school_id=inst_val.strip(), class_id=cls_val.strip())
+    elif role == "analyst":
+        if not isinstance(inst_val, str) or not inst_val.strip() or len(inst_val.strip()) > 128:
+            return jsonify({"error": "Assign this account to its school before approval"}), 400
+        db.approve_user(username, school_id=inst_val.strip())
+    else:
+        # Student approval
+        eff_inst = inst_val.strip() if isinstance(inst_val, str) and inst_val.strip() else None
+        eff_cls = cls_val.strip() if isinstance(cls_val, str) and cls_val.strip() else None
+        db.approve_user(username, school_id=eff_inst, class_id=eff_cls)
 
-    assignment = {}
-    for field in required_fields:
-        value = data.get(field)
-        if not isinstance(value, str) or not value.strip() or len(value.strip()) > 128:
-            return jsonify({"error": f"{field} must be a non-empty string of at most 128 characters"}), 400
-        assignment[field] = value.strip()
+        student_id = pending_user.get("student_id") or username
+        student_name = pending_user.get("full_name") or username
+        assigned_teacher = db.find_teacher_for_class(eff_inst, eff_cls)
+        teacher_username = assigned_teacher["username"] if assigned_teacher else None
 
-    db.approve_user(username, **assignment)
+        student_doc = {
+            "student_id": student_id,
+            "full_name": student_name,
+        }
+        for field in ("father_name", "email", "phone", "age", "gender"):
+            if pending_user.get(field) not in (None, ""):
+                student_doc[field] = pending_user[field]
+        if eff_inst:
+            student_doc["institution_id"] = eff_inst
+            student_doc["school_id"] = eff_inst
+        if eff_cls:
+            student_doc["class_name"] = eff_cls
+            student_doc["class_id"] = eff_cls
+        if teacher_username:
+            student_doc["teacher"] = teacher_username
+
+        existing = db.students_col.find_one({"student_id": student_id}, {"_id": 1})
+        if existing:
+            db.students_col.update_one({"student_id": student_id}, {"$set": student_doc})
+        else:
+            db.students_col.insert_one(student_doc)
+
+        if teacher_username:
+            db.create_notification(
+                teacher_username,
+                "New Student Added",
+                f"New student {student_name} added to your class {eff_cls}",
+                category="roster",
+            )
+
+    if pending_user["status"] == "pending":
+        db.create_notification(
+            username,
+            "Account Approved",
+            "Your account has been approved",
+            category="approval",
+        )
+
     action = "assign-staff-scope" if pending_user["status"] == "approved" else "approve-user"
     db.log_action(session["user"]["username"], "admin", action, target=username)
     return jsonify({"message": f"{username} approved."}), 200
@@ -61,6 +107,33 @@ def reject_pending_user(username):
     db.reject_user(username)
     db.log_action(session["user"]["username"], "admin", "reject-user", target=username)
     return jsonify({"message": f"{username} rejected."}), 200
+
+
+@admin_bp.route("/admin/teachers", methods=["GET"])
+@login_required(roles=["admin"])
+def list_teachers():
+    institution_id = (request.args.get("institution_id") or "").strip() or None
+    teachers = db.list_users_by_role("teacher", institution_id=institution_id)
+    return jsonify({"teachers": teachers, "count": len(teachers)}), 200
+
+
+@admin_bp.route("/admin/analysts", methods=["GET"])
+@login_required(roles=["admin"])
+def list_analysts():
+    institution_id = (request.args.get("institution_id") or "").strip() or None
+    analysts = db.list_users_by_role("analyst", institution_id=institution_id)
+    return jsonify({"analysts": analysts, "count": len(analysts)}), 200
+
+
+@admin_bp.route("/admin/users/<username>", methods=["DELETE"])
+@login_required(roles=["admin"])
+def delete_user_route(username):
+    if username == "admin" or username == session["user"]["username"]:
+        return jsonify({"error": "Cannot delete the primary admin or currently signed-in account"}), 400
+    if not db.delete_user_account(username):
+        return jsonify({"error": "User not found"}), 404
+    db.log_action(session["user"]["username"], "admin", "delete-user", target=username)
+    return jsonify({"message": f"{username} deleted."}), 200
 
 
 # Audit log — admin-only visibility into who did what and when.

@@ -31,15 +31,54 @@ const docs = lines.slice(1).map((line) => {
       doc[h] = val;
     }
   });
+  doc.institution_id = "INST-101";
+  doc.school_id = "INST-101";
+  doc.class_id = doc.class_name;
   return doc;
 });
 
 const edupredictDb = db.getSiblingDB("edupredict");
-const students = edupredictDb.getCollection("students");
 
+// Seed default institutions
+const institutions = edupredictDb.getCollection("institutions");
+institutions.createIndex({ institution_id: 1 }, { unique: true });
+
+const defaultInstitutions = [
+  {
+    institution_id: "INST-101",
+    name: "Karachi Model Collegiate",
+    type: "College",
+    city: "Karachi",
+    address: "Block 6, PECHS, Karachi",
+    contact_email: "info@kmc.edu.pk",
+    classes: ["Grade 8", "Grade 9", "Grade 10"],
+    created_at: new Date(),
+  },
+  {
+    institution_id: "INST-102",
+    name: "Apex Science Academy",
+    type: "School",
+    city: "Lahore",
+    address: "Gulberg III, Lahore",
+    contact_email: "admissions@apexscience.edu.pk",
+    classes: ["Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"],
+    created_at: new Date(),
+  },
+];
+
+defaultInstitutions.forEach((inst) => {
+  institutions.updateOne(
+    { institution_id: inst.institution_id },
+    { $setOnInsert: inst },
+    { upsert: true }
+  );
+});
+print(`Seeded ${institutions.countDocuments({})} institutions into edupredict.institutions`);
+
+// Seed 100-student cohort mapped to INST-101
+const students = edupredictDb.getCollection("students");
 students.createIndex({ student_id: 1 }, { unique: true });
 
-// Clear existing cohort and insert the clean 100-student cohort
 students.deleteMany({});
 const insertRes = students.insertMany(docs);
 print(`Inserted ${Object.keys(insertRes.insertedIds).length} documents into edupredict.students`);
@@ -49,6 +88,14 @@ const totalCount = students.countDocuments({});
 const highRiskCount = students.countDocuments({ dropout_risk: 1 });
 print(`Total documents: ${totalCount}`);
 print(`High-risk students (dropout_risk = 1): ${highRiskCount}`);
+
+print("\nStudents by institution_id & class_name:");
+printjson(
+  students.aggregate([
+    { $group: { _id: { institution_id: "$institution_id", class_name: "$class_name" }, count: { $sum: 1 } } },
+    { $sort: { "_id.class_name": 1 } },
+  ]).toArray()
+);
 
 print("\nGPA & Attendance summary by dropout_risk:");
 const summary = students.aggregate([

@@ -22,6 +22,9 @@ feedback_col = db["feedback"]
 audit_col = db["audit_log"]
 goals_col = db["goals"]
 messages_col = db["messages"]
+institutions_col = db["institutions"]
+notifications_col = db["notifications"]
+chat_groups_col = db["chat_groups"]
 
 _ENCRYPTED_PREFIX = "enc:v1:"
 
@@ -66,8 +69,10 @@ ROLES_REQUIRING_APPROVAL = {"teacher", "analyst", "student"}
 STUDENT_FIELDS = {
     "student_id": str,
     "full_name": str,
+    "father_name": str,
     "age": numbers.Real,
     "gender": str,
+    "phone": str,
     "attendance_rate": numbers.Real,
     "avg_test_score": numbers.Real,
     "assignments_submitted_pct": numbers.Real,
@@ -83,6 +88,9 @@ STUDENT_FIELDS = {
     "contact_email": str,
     "school_id": str,
     "class_id": str,
+    "institution_id": str,
+    "class_name": str,
+    "teacher": str,
 }
 
 
@@ -92,13 +100,38 @@ def init_indexes():
     audit_col.create_index("created_at")
     goals_col.create_index("student_id", unique=True)
     messages_col.create_index([("participants", 1), ("created_at", 1)])
+    messages_col.create_index([("group_id", 1), ("created_at", 1)])
+    institutions_col.create_index("institution_id", unique=True)
+    notifications_col.create_index([("recipient_username", 1), ("created_at", -1)])
+    chat_groups_col.create_index("group_id", unique=True)
 
 
 def migrate_legacy_defaults():
     users_col.update_many(
         {"status": {"$exists": False}},
-        {"$set": {"status": "approved"}},
+        {"$set": {"status": "approved", "approved": True}},
     )
+    users_col.update_many(
+        {"status": "approved", "approved": {"$exists": False}},
+        {"$set": {"approved": True}},
+    )
+    admin_res = users_col.update_one(
+        {"username": "admin"},
+        {"$set": {"role": "admin", "status": "approved", "approved": True}},
+    )
+    if admin_res.matched_count == 0:
+        users_col.insert_one({
+            "username": "admin",
+            "password_hash": generate_password_hash("admin123"),
+            "role": "admin",
+            "full_name": "System Administrator",
+            "email": "admin@edupredict.edu",
+            "status": "approved",
+            "approved": True,
+            "notification_prefs": {"email_alerts": True, "in_app_alerts": True},
+            "totp_enabled": False,
+            "created_at": datetime.now(timezone.utc),
+        })
     students_col.update_many(
         {"school_id": {"$exists": False}},
         {"$set": {"school_id": "main-campus"}},
@@ -129,7 +162,7 @@ def _migrate_legacy_auth_secrets():
             users_col.update_one({"_id": user["_id"]}, {"$set": updates})
 
 
-def create_user(username, password, role, full_name="", email=""):
+def create_user(username, password, role, full_name="", email="", extra_fields=None):
     password_error = validate_password(password)
     if password_error:
         return None, password_error
@@ -143,10 +176,15 @@ def create_user(username, password, role, full_name="", email=""):
         "full_name": full_name,
         "email": email,
         "status": status,
+        "approved": status == "approved",
         "notification_prefs": {"email_alerts": True, "in_app_alerts": True},
         "totp_enabled": False,
         "created_at": datetime.now(timezone.utc),
     }
+    if extra_fields:
+        for k, v in extra_fields.items():
+            if v is not None and k not in doc:
+                doc[k] = v
     result = users_col.insert_one(doc)
     return str(result.inserted_id), None
 
@@ -163,15 +201,18 @@ def verify_user(username, password):
         return None
     if not check_password_hash(user["password_hash"], password):
         return None
-    if user.get("status") == "pending":
+    if user.get("status") == "pending" or user.get("approved") is False:
         return {"pending_approval": True}
     return {
         "id": str(user["_id"]),
         "username": user["username"],
         "role": user["role"],
         "full_name": user.get("full_name", ""),
-        "school_id": user.get("school_id"),
-        "class_id": user.get("class_id"),
+        "school_id": user.get("school_id") or user.get("institution_id"),
+        "class_id": user.get("class_id") or user.get("class_name"),
+        "institution_id": user.get("institution_id") or user.get("school_id"),
+        "class_name": user.get("class_name") or user.get("class_id"),
+        "approved": user.get("approved", True),
         "totp_enabled": user.get("totp_enabled", False),
     }
 
@@ -194,7 +235,7 @@ def list_pending_users():
     ]
     items = list(users_col.find(
         {"$or": [{"status": "pending"}, *unassigned_staff]},
-        {"password_hash": 0},
+        {"password_hash": 0, "totp_secret": 0, "reset_token": 0, "reset_token_hash": 0},
     ))
     for it in items:
         it["_id"] = str(it["_id"])
@@ -203,17 +244,75 @@ def list_pending_users():
     return items
 
 
-def approve_user(username, school_id=None, class_id=None):
-    fields = {"status": "approved"}
-    if school_id is not None:
-        fields["school_id"] = school_id
-    if class_id is not None:
-        fields["class_id"] = class_id
+def approve_user(username, school_id=None, class_id=None, institution_id=None, class_name=None):
+    fields = {"status": "approved", "approved": True}
+    eff_inst = institution_id or school_id
+    eff_class = class_name or class_id
+    if eff_inst is not None:
+        fields["school_id"] = eff_inst
+        fields["institution_id"] = eff_inst
+    if eff_class is not None:
+        fields["class_id"] = eff_class
+        fields["class_name"] = eff_class
     users_col.update_one({"username": username}, {"$set": fields})
 
 
 def reject_user(username):
     users_col.delete_one({"username": username, "status": "pending"})
+
+
+def list_users_by_role(role, institution_id=None):
+    query = {"role": role, "status": "approved"}
+    if institution_id:
+        query["$or"] = [{"institution_id": institution_id}, {"school_id": institution_id}]
+    projection = {
+        "password_hash": 0,
+        "totp_secret": 0,
+        "reset_token": 0,
+        "reset_token_hash": 0,
+        "reset_token_expires": 0,
+    }
+    items = list(users_col.find(query, projection).sort("created_at", -1))
+    for it in items:
+        it["_id"] = str(it["_id"])
+    return items
+
+
+def delete_user_account(username):
+    result = users_col.delete_one({"username": username})
+    return result.deleted_count > 0
+
+
+def find_teacher_for_class(institution_id, class_name):
+    if not institution_id or not class_name:
+        return None
+    return users_col.find_one(
+        {
+            "role": "teacher",
+            "status": "approved",
+            "$and": [
+                {"$or": [{"institution_id": institution_id}, {"school_id": institution_id}]},
+                {"$or": [{"class_name": class_name}, {"class_id": class_name}]},
+            ],
+        },
+        {"password_hash": 0, "totp_secret": 0, "reset_token": 0, "reset_token_hash": 0},
+    )
+
+
+def remove_student_from_class(student_id, scope=None):
+    query = {"student_id": student_id}
+    if scope:
+        query.update(scope)
+    result = students_col.update_one(
+        query,
+        {"$set": {"class_name": None, "class_id": None, "teacher": None}},
+    )
+    if result.matched_count:
+        return True
+    if scope and students_col.find_one({"student_id": student_id}, {"_id": 1}):
+        raise PermissionError("Student is outside your assigned class or school")
+    return False
+
 
 
 def student_scope_for_user(username, role):
@@ -703,7 +802,7 @@ def create_feedback(username, role, category, message):
 
 def list_feedback(status=None, limit=100):
     query = {"status": status} if status else {}
-    items = list(feedback_col.find(query).limit(limit))
+    items = list(feedback_col.find(query).sort("created_at", -1).limit(limit))
     for it in items:
         it["_id"] = str(it["_id"])
     return items
@@ -715,6 +814,23 @@ def resolve_feedback(feedback_id):
         {"_id": ObjectId(feedback_id)}, {"$set": {"status": "resolved"}}
     )
     return result.matched_count > 0
+
+
+def update_feedback(feedback_id, status=None, admin_note=None):
+    from bson import ObjectId
+    updates = {"updated_at": datetime.now(timezone.utc)}
+    if status is not None:
+        updates["status"] = status
+    if admin_note is not None:
+        updates["admin_note"] = admin_note
+    result = feedback_col.update_one({"_id": ObjectId(feedback_id)}, {"$set": updates})
+    return result.matched_count > 0
+
+
+def delete_feedback(feedback_id):
+    from bson import ObjectId
+    result = feedback_col.delete_one({"_id": ObjectId(feedback_id)})
+    return result.deleted_count > 0
 
 
 # TOTP-based 2FA — shared secret + time-based code, no SMS provider needed.
@@ -892,10 +1008,100 @@ def get_goal(student_id):
     return goals_col.find_one({"student_id": student_id}, {"_id": 0})
 
 
-# In-app direct messages between teacher and student.
+# ---------------------------------------------------------------
+# Institutions
+# ---------------------------------------------------------------
+def create_institution(institution_id, name, inst_type, city="", address="", contact_email="", classes=None):
+    doc = {
+        "institution_id": institution_id,
+        "name": name,
+        "type": inst_type,
+        "city": city,
+        "address": address,
+        "contact_email": contact_email,
+        "classes": classes or [],
+        "created_at": datetime.now(timezone.utc),
+    }
+    institutions_col.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+def get_institution(institution_id):
+    return institutions_col.find_one({"institution_id": institution_id}, {"_id": 0})
+
+
+def list_institutions(search_query=""):
+    query = {}
+    if search_query:
+        import re
+        safe = re.escape(search_query[:100])
+        query = {"$or": [
+            {"institution_id": {"$regex": safe, "$options": "i"}},
+            {"name": {"$regex": safe, "$options": "i"}},
+        ]}
+    return list(institutions_col.find(query, {"_id": 0}).sort("institution_id", 1))
+
+
+def delete_institution(institution_id):
+    result = institutions_col.delete_one({"institution_id": institution_id})
+    return result.deleted_count > 0
+
+
+# ---------------------------------------------------------------
+# Persistent Notifications
+# ---------------------------------------------------------------
+def create_notification(recipient_username, title, message, category="general"):
+    doc = {
+        "recipient_username": recipient_username,
+        "title": title,
+        "message": message,
+        "category": category,
+        "is_read": False,
+        "created_at": datetime.now(timezone.utc),
+    }
+    result = notifications_col.insert_one(doc)
+    return str(result.inserted_id)
+
+
+def list_notifications(recipient_username, limit=50):
+    items = list(
+        notifications_col.find({"recipient_username": recipient_username})
+        .sort("created_at", -1)
+        .limit(limit)
+    )
+    for it in items:
+        it["_id"] = str(it["_id"])
+    unread_count = notifications_col.count_documents({
+        "recipient_username": recipient_username,
+        "is_read": False,
+    })
+    return items, unread_count
+
+
+def mark_notification_read(notification_id, recipient_username):
+    from bson import ObjectId
+    result = notifications_col.update_one(
+        {"_id": ObjectId(notification_id), "recipient_username": recipient_username},
+        {"$set": {"is_read": True}},
+    )
+    return result.matched_count > 0
+
+
+def mark_all_notifications_read(recipient_username):
+    result = notifications_col.update_many(
+        {"recipient_username": recipient_username, "is_read": False},
+        {"$set": {"is_read": True}},
+    )
+    return result.modified_count
+
+
+# ---------------------------------------------------------------
+# Direct & Group Messaging
+# ---------------------------------------------------------------
 def send_message(sender, recipient, sender_role, text):
     participants = sorted([sender, recipient])
-    messages_col.insert_one({
+    result = messages_col.insert_one({
         "participants": participants,
         "sender": sender,
         "sender_role": sender_role,
@@ -904,20 +1110,133 @@ def send_message(sender, recipient, sender_role, text):
         "read": False,
         "created_at": datetime.now(timezone.utc),
     })
+    return str(result.inserted_id)
 
 
 def list_conversation(user_a, user_b, limit=100):
     participants = sorted([user_a, user_b])
-    items = list(messages_col.find({"participants": participants}, {"_id": 0}).sort("created_at", 1).limit(limit))
+    items = list(
+        messages_col.find({"participants": participants, "group_id": {"$exists": False}})
+        .sort("created_at", 1)
+        .limit(limit)
+    )
+    for it in items:
+        it["_id"] = str(it["_id"])
     return items
 
 
 def list_conversations_for(username, limit=50):
-    """Returns the most recent message with each person this user has messaged."""
-    items = list(messages_col.find({"participants": username}, {"_id": 0}).sort("created_at", -1).limit(limit))
+    """Returns the most recent direct message with each person this user has messaged."""
+    items = list(
+        messages_col.find({"participants": username, "group_id": {"$exists": False}})
+        .sort("created_at", -1)
+        .limit(limit)
+    )
     seen = {}
     for m in items:
+        m["_id"] = str(m["_id"])
         other = m["recipient"] if m["sender"] == username else m["sender"]
         if other not in seen:
             seen[other] = m
     return list(seen.values())
+
+
+def list_all_direct_conversations(limit=100):
+    """Admin view: most recent message for every direct conversation pair."""
+    items = list(
+        messages_col.find({"group_id": {"$exists": False}})
+        .sort("created_at", -1)
+        .limit(limit * 3)
+    )
+    seen = {}
+    for m in items:
+        m["_id"] = str(m["_id"])
+        key = tuple(m.get("participants") or sorted([m.get("sender", ""), m.get("recipient", "")]))
+        if key not in seen:
+            seen[key] = m
+            if len(seen) >= limit:
+                break
+    return list(seen.values())
+
+
+def create_group(name, created_by, institution_id="", class_name="", members=None, group_id=None):
+    gid = group_id or f"GRP-{secrets.token_hex(4).upper()}"
+    unique_members = list(dict.fromkeys([created_by, *(members or [])]))
+    doc = {
+        "group_id": gid,
+        "name": name,
+        "institution_id": institution_id,
+        "class_name": class_name,
+        "created_by": created_by,
+        "members": unique_members,
+        "blocked": False,
+        "created_at": datetime.now(timezone.utc),
+    }
+    chat_groups_col.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+def get_group(group_id):
+    return chat_groups_col.find_one({"group_id": group_id}, {"_id": 0})
+
+
+def list_groups_for(username, role):
+    query = {} if role == "admin" else {"$or": [{"members": username}, {"created_by": username}]}
+    return list(chat_groups_col.find(query, {"_id": 0}).sort("created_at", -1))
+
+
+def update_group_members(group_id, add=None, remove=None, members=None):
+    group = get_group(group_id)
+    if not group:
+        return None
+    if members is not None:
+        new_members = list(dict.fromkeys(members))
+    else:
+        current = list(group.get("members", []))
+        for u in (add or []):
+            if u not in current:
+                current.append(u)
+        remove_set = set(remove or [])
+        new_members = [u for u in current if u not in remove_set or u == group["created_by"]]
+    chat_groups_col.update_one({"group_id": group_id}, {"$set": {"members": new_members}})
+    group["members"] = new_members
+    return group
+
+
+def set_group_blocked(group_id, blocked):
+    result = chat_groups_col.update_one({"group_id": group_id}, {"$set": {"blocked": bool(blocked)}})
+    return result.matched_count > 0
+
+
+def delete_group(group_id):
+    result = chat_groups_col.delete_one({"group_id": group_id})
+    if result.deleted_count:
+        messages_col.delete_many({"group_id": group_id})
+        return True
+    return False
+
+
+def send_group_message(group_id, sender, sender_role, text):
+    result = messages_col.insert_one({
+        "group_id": group_id,
+        "sender": sender,
+        "sender_role": sender_role,
+        "text": text,
+        "created_at": datetime.now(timezone.utc),
+    })
+    return str(result.inserted_id)
+
+
+def list_group_messages(group_id, limit=100):
+    items = list(messages_col.find({"group_id": group_id}).sort("created_at", 1).limit(limit))
+    for it in items:
+        it["_id"] = str(it["_id"])
+    return items
+
+
+def delete_message(message_id):
+    from bson import ObjectId
+    result = messages_col.delete_one({"_id": ObjectId(message_id)})
+    return result.deleted_count > 0
+
