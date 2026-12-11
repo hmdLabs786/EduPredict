@@ -3,7 +3,7 @@ import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 import { apiGet, apiPost, setAuthenticated } from "@/lib/api";
-import { ThemeProvider } from "@/lib/theme";
+import { ThemeProvider, useTheme } from "@/lib/theme";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LandingPage } from "@/features/auth/LandingPage";
 import { AuthScreen } from "@/features/auth/LoginScreen";
@@ -16,7 +16,7 @@ import { DashboardApp } from "@/features/dashboard/DashboardApp";
  * "session ended" notice; a 401 from the login form does not (api.js
  * distinguishes the two via setAuthenticated).
  */
-export default function App() {
+function AppShell() {
   const [user, setUser] = React.useState(null);
   const [isSessionLoading, setIsSessionLoading] = React.useState(true);
   const [sessionExpired, setSessionExpired] = React.useState(false);
@@ -30,6 +30,7 @@ export default function App() {
   const [initialMode, setInitialMode] = React.useState("login");
   const [flags, setFlags] = React.useState(null);
   const reduceMotion = useReducedMotion();
+  const { theme, toggleTheme } = useTheme();
 
   React.useEffect(() => {
     setAuthenticated(Boolean(user));
@@ -98,56 +99,64 @@ export default function App() {
     : { duration: 0.22, ease: [0.22, 1, 0.36, 1] };
 
   return (
+    <AnimatePresence mode="wait">
+      {isSessionLoading ? null : user ? (
+        <motion.div
+          key="dashboard"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={transition}
+        >
+          <DashboardApp
+            user={user}
+            onLogout={() => window.dispatchEvent(new CustomEvent("ep:sign-out"))}
+          />
+        </motion.div>
+      ) : screen === "auth" ? (
+        <motion.div
+          key="auth"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={transition}
+        >
+          <AuthScreen
+            initialMode={initialMode}
+            onAuthenticated={(nextUser) => {
+              setSessionExpired(false);
+              setUser(nextUser);
+            }}
+            onBack={() => setScreen("landing")}
+            sessionExpired={sessionExpired}
+            onDismissSessionExpired={() => setSessionExpired(false)}
+          />
+        </motion.div>
+      ) : (
+        <motion.div
+          key="landing"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={transition}
+        >
+          <LandingPage
+            onSignIn={() => openAuth("login")}
+            onRegister={() => openAuth("register")}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+          />
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+export default function App() {
+  return (
     <ThemeProvider>
       <TooltipProvider delayDuration={250}>
-        <AnimatePresence mode="wait">
-          {isSessionLoading ? null : user ? (
-            <motion.div
-              key="dashboard"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={transition}
-            >
-              <DashboardApp
-                user={user}
-                onLogout={() => window.dispatchEvent(new CustomEvent("ep:sign-out"))}
-              />
-            </motion.div>
-          ) : screen === "auth" ? (
-            <motion.div
-              key="auth"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={transition}
-            >
-              <AuthScreen
-                initialMode={initialMode}
-                onAuthenticated={(nextUser) => {
-                  setSessionExpired(false);
-                  setUser(nextUser);
-                }}
-                onBack={() => setScreen("landing")}
-                sessionExpired={sessionExpired}
-                onDismissSessionExpired={() => setSessionExpired(false)}
-              />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="landing"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={transition}
-            >
-              <LandingPage
-                onLogin={() => openAuth("login")}
-                onSignup={() => openAuth("register")}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <AppShell />
       </TooltipProvider>
     </ThemeProvider>
   );

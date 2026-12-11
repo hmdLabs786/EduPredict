@@ -24,6 +24,7 @@ import {
   LineChart as LineChartIcon,
   Gauge,
 } from "lucide-react";
+import { useTheme } from "../../lib/theme";
 
 /* ------------------------------------------------------------------
    EduPredict — Landing Page (Liquid Glass, performance-tuned)
@@ -838,16 +839,18 @@ function Footer() {
 
 /* ---------------------------- Root component ---------------------------- */
 
-export function LandingPage({ onSignIn, onRegister, theme = "dark", onToggleTheme }) {
+export function LandingPage({ onSignIn, onRegister, onLogin, onSignup, theme: themeProp, onToggleTheme }) {
   const rootRef = useRef(null);
   useRevealOnScroll(rootRef);
+  const { theme: ctxTheme, toggleTheme: ctxToggleTheme } = useTheme();
 
-  const safeSignIn = onSignIn || (() => {});
-  const safeRegister = onRegister || (() => {});
-  const safeToggle = onToggleTheme || (() => {});
+  const activeTheme = themeProp ?? ctxTheme ?? "dark";
+  const safeSignIn = onSignIn || onLogin || (() => {});
+  const safeRegister = onRegister || onSignup || (() => {});
+  const safeToggle = onToggleTheme || ctxToggleTheme || (() => {});
 
   return (
-    <div ref={rootRef} className={`ep-root ${theme === "dark" ? "ep-theme-dark" : "ep-theme-light"}`}>
+    <div ref={rootRef} className={`ep-root ${activeTheme === "dark" ? "ep-theme-dark" : "ep-theme-light"}`}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
@@ -1701,7 +1704,7 @@ export function LandingPage({ onSignIn, onRegister, theme = "dark", onToggleThem
 
       <div className="ep-aurora-layer" aria-hidden="true" />
 
-      <Navbar onSignIn={safeSignIn} onRegister={safeRegister} theme={theme} onToggleTheme={safeToggle} />
+      <Navbar onSignIn={safeSignIn} onRegister={safeRegister} theme={activeTheme} onToggleTheme={safeToggle} />
 
       <main>
         <Hero onSignIn={safeSignIn} onRegister={safeRegister} />
