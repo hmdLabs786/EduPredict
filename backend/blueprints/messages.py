@@ -16,6 +16,18 @@ def get_conversations():
         conversations = db.list_conversations_for(user["username"])
     return jsonify({"conversations": conversations}), 200
 
+@messages_bp.route("/messages/users", methods=["GET"])
+@login_required(roles=["admin", "teacher", "student", "analyst"])
+def search_users():
+    user = session["user"]
+    q = (request.args.get("q") or request.args.get("search") or "").strip()
+    if user["role"] == "admin":
+        inst_id = (request.args.get("institution_id") or "").strip() or None
+    else:
+        inst_id = (user.get("institution_id") or user.get("school_id") or "").strip() or None
+    users = db.search_chat_users(q, user["username"], user["role"], institution_id=inst_id)
+    return jsonify({"users": users, "count": len(users)}), 200
+
 @messages_bp.route("/messages/<other_user>", methods=["GET"])
 @login_required(roles=["admin", "teacher", "student", "analyst"])
 def get_conversation(other_user):

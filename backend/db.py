@@ -209,6 +209,8 @@ def verify_user(username, password):
         "username": user["username"],
         "role": user["role"],
         "full_name": user.get("full_name", ""),
+        "student_id": user.get("student_id"),
+        "staff_id": user.get("staff_id"),
         "school_id": user.get("school_id") or user.get("institution_id"),
         "class_id": user.get("class_id") or user.get("class_name"),
         "institution_id": user.get("institution_id") or user.get("school_id"),
@@ -421,10 +423,44 @@ def bulk_upsert_students(student_docs, scope=None):
     return inserted, errors
 
 def get_student(student_id, scope=None):
+    import re
     query = {"student_id": student_id}
     if scope:
         query.update(scope)
-    return students_col.find_one(query, {"_id": 0})
+    student = students_col.find_one(query, {"_id": 0})
+    if not student and isinstance(student_id, str) and student_id.strip():
+        ci_query = {"student_id": {"$regex": f"^{re.escape(student_id.strip())}$", "$options": "i"}}
+        if scope:
+            ci_query.update(scope)
+        student = students_col.find_one(ci_query, {"_id": 0})
+    return student
+
+def enrich_student_profile(student):
+    if not student:
+        return None
+    enriched = dict(student)
+    inst_id = enriched.get("institution_id") or enriched.get("school_id")
+    if inst_id:
+        enriched.setdefault("institution_id", inst_id)
+        inst = get_institution(inst_id)
+        if inst:
+            enriched["institution_name"] = inst.get("name", inst_id)
+    cls_name = enriched.get("class_name") or enriched.get("class_id")
+    if cls_name:
+        enriched.setdefault("class_name", cls_name)
+    teacher_username = enriched.get("teacher") or enriched.get("teacher_username")
+    teacher_doc = None
+    if teacher_username:
+        teacher_doc = users_col.find_one(
+            {"username": teacher_username},
+            {"_id": 0, "username": 1, "full_name": 1},
+        )
+    elif inst_id and cls_name:
+        teacher_doc = find_teacher_for_class(inst_id, cls_name)
+    if teacher_doc:
+        enriched["teacher"] = teacher_doc.get("username")
+        enriched["teacher_name"] = teacher_doc.get("full_name") or teacher_doc.get("username")
+    return enriched
 
 def delete_student(student_id, scope=None):
     query = {"student_id": student_id}
@@ -1008,16 +1044,73 @@ def delete_institution(institution_id):
     return result.deleted_count > 0
 
 def create_notification(recipient_username, title, message, category="general"):
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(seconds=60)
+    existing = notifications_col.find_one(
+        {
+            "recipient_username": recipient_username,
+            "title": title,
+            "message": message,
+            "created_at": {"$gte": cutoff},
+        },
+        {"_id": 1},
+    )
+    if existing:
+        return str(existing["_id"])
     doc = {
         "recipient_username": recipient_username,
         "title": title,
         "message": message,
         "category": category,
         "is_read": False,
-        "created_at": datetime.now(timezone.utc),
+        "created_at": now,
     }
     result = notifications_col.insert_one(doc)
     return str(result.inserted_id)
+
+def search_chat_users(query, current_username, role, institution_id=None, limit=20):
+    import re
+    conditions = [
+        {"username": {"$ne": current_username}},
+        {"status": "approved"},
+        {"approved": {"$ne": False}},
+    ]
+    if role == "admin":
+        if institution_id:
+            conditions.append({"$or": [{"institution_id": institution_id}, {"school_id": institution_id}]})
+    else:
+        inst_filter = [{"role": "admin"}]
+        if institution_id:
+            inst_filter.append({"$or": [{"institution_id": institution_id}, {"school_id": institution_id}]})
+        conditions.append({"$or": inst_filter})
+
+    q = (query or "").strip()
+    if q:
+        safe = re.escape(q[:100])
+        conditions.append({"$or": [
+            {"username": {"$regex": safe, "$options": "i"}},
+            {"full_name": {"$regex": safe, "$options": "i"}},
+            {"student_id": {"$regex": safe, "$options": "i"}},
+            {"staff_id": {"$regex": safe, "$options": "i"}},
+            {"role": {"$regex": safe, "$options": "i"}},
+        ]})
+
+    projection = {
+        "_id": 0,
+        "username": 1,
+        "full_name": 1,
+        "role": 1,
+        "student_id": 1,
+        "class_name": 1,
+        "class_id": 1,
+        "institution_id": 1,
+        "school_id": 1,
+    }
+    items = list(users_col.find({"$and": conditions}, projection).sort("full_name", 1).limit(limit))
+    for it in items:
+        it["institution_id"] = it.get("institution_id") or it.get("school_id")
+        it["class_name"] = it.get("class_name") or it.get("class_id")
+    return items
 
 def list_notifications(recipient_username, limit=50):
     items = list(

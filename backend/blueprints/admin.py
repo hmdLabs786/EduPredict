@@ -121,8 +121,16 @@ def list_analysts():
 def delete_user_route(username):
     if username == "admin" or username == session["user"]["username"]:
         return jsonify({"error": "Cannot delete the primary admin or currently signed-in account"}), 400
+    existing = db.users_col.find_one({"username": username}, {"_id": 0, "role": 1, "full_name": 1, "teacher": 1})
     if not db.delete_user_account(username):
         return jsonify({"error": "User not found"}), 404
+    if isinstance(existing, dict) and existing.get("role") == "student" and existing.get("teacher"):
+        db.create_notification(
+            existing["teacher"],
+            "Student Account Removed",
+            f"Student {existing.get('full_name') or username} ({username}) was removed by an administrator.",
+            category="roster",
+        )
     db.log_action(session["user"]["username"], "admin", "delete-user", target=username)
     return jsonify({"message": f"{username} deleted."}), 200
 

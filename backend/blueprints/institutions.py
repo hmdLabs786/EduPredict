@@ -58,6 +58,12 @@ def create_institution_route():
         return jsonify({"error": f"Institution '{institution_id}' already exists"}), 409
 
     db.log_action(session["user"]["username"], "admin", "create-institution", target=institution_id)
+    db.create_notification(
+        "admin",
+        "Institution Created",
+        f"Institution {name} ({institution_id}) was created.",
+        category="institution",
+    )
     return jsonify({"message": "Institution created", "institution": doc}), 201
 
 
@@ -92,6 +98,12 @@ def update_institution_route(institution_id):
     if not updated:
         return jsonify({"error": "Institution not found"}), 404
     db.log_action(session["user"]["username"], "admin", "update-institution", target=institution_id)
+    db.create_notification(
+        "admin",
+        "Institution Updated",
+        f"Institution {updated.get('name', institution_id)} ({institution_id}) was updated.",
+        category="institution",
+    )
     return jsonify({"message": "Institution updated", "institution": updated}), 200
 
 
@@ -101,4 +113,10 @@ def delete_institution_route(institution_id):
     if not db.delete_institution(institution_id):
         return jsonify({"error": "Institution not found"}), 404
     db.log_action(session["user"]["username"], "admin", "delete-institution", target=institution_id)
+    db.create_notification(
+        "admin",
+        "Institution Removed",
+        f"Institution {institution_id} was removed from the platform.",
+        category="institution",
+    )
     return jsonify({"message": f"Institution '{institution_id}' deleted"}), 200

@@ -93,21 +93,41 @@ def compare_cohorts():
     )
     return jsonify(comparison), 200
 
+@students_bp.route("/students/me", methods=["GET"])
+@login_required(roles=["student"])
+def get_my_student_profile():
+    user = session["user"]
+    lookup_id = (user.get("student_id") or user["username"] or "").strip().upper()
+    if not lookup_id:
+        return jsonify({"error": "Student ID not found on session"}), 404
+    student = db.get_student(lookup_id)
+    if not student:
+        return jsonify({"error": "Not found"}), 404
+    return jsonify(db.enrich_student_profile(student)), 200
+
 @students_bp.route("/students/<student_id>", methods=["GET"])
 @login_required(roles=["admin", "teacher", "analyst", "student"])
 def get_student(student_id):
     user = session["user"]
-    if user["role"] == "student" and user["username"] != student_id:
-        return jsonify({"error": "Students may only view their own record"}), 403
     scope = {}
-    if user["role"] in ("teacher", "analyst"):
+    lookup_id = student_id
+    if user["role"] == "student":
+        allowed_ids = {
+            (user.get("username") or "").strip().upper(),
+            (user.get("student_id") or "").strip().upper(),
+        } - {""}
+        req_upper = (student_id or "").strip().upper()
+        if req_upper not in allowed_ids:
+            return jsonify({"error": "Students may only view their own record"}), 403
+        lookup_id = (user.get("student_id") or student_id).strip().upper()
+    elif user["role"] in ("teacher", "analyst"):
         scope = db.student_scope_for_user(user["username"], user["role"])
         if scope is None:
             return jsonify({"error": "Your account is not assigned to a school or class"}), 403
-    student = db.get_student(student_id, scope=scope)
+    student = db.get_student(lookup_id, scope=scope)
     if not student:
         return jsonify({"error": "Not found"}), 404
-    return jsonify(student), 200
+    return jsonify(db.enrich_student_profile(student)), 200
 
 @students_bp.route("/students/<student_id>", methods=["DELETE"])
 @login_required(roles=["admin", "teacher"])
@@ -118,12 +138,22 @@ def delete_student(student_id):
         scope = db.student_scope_for_user(user["username"], user["role"])
         if scope is None:
             return jsonify({"error": "Your account is not assigned to a school or class"}), 403
+    existing = db.students_col.find_one({"student_id": student_id}, {"_id": 0, "full_name": 1, "teacher": 1, "class_name": 1})
     try:
         deleted = db.delete_student(student_id, scope=scope or None)
     except PermissionError as error:
         return jsonify({"error": str(error)}), 403
     if not deleted:
         return jsonify({"error": "Not found"}), 404
+    if isinstance(existing, dict):
+        stu_name = existing.get("full_name") or student_id
+        if existing.get("teacher"):
+            db.create_notification(
+                existing["teacher"],
+                "Student Removed",
+                f"Student {stu_name} ({student_id}) was removed from your class.",
+                category="roster",
+            )
     return jsonify({
         "message": "Deleted",
         "related_documents_deleted": deleted,
@@ -138,12 +168,29 @@ def remove_student_from_class_route(student_id):
         scope = db.student_scope_for_user(user["username"], user["role"])
         if scope is None:
             return jsonify({"error": "Your account is not assigned to a school or class"}), 403
+    existing = db.students_col.find_one({"student_id": student_id}, {"_id": 0, "full_name": 1, "teacher": 1, "class_name": 1})
     try:
         removed = db.remove_student_from_class(student_id, scope=scope or None)
     except PermissionError as error:
         return jsonify({"error": str(error)}), 403
     if not removed:
         return jsonify({"error": "Not found"}), 404
+    if isinstance(existing, dict):
+        stu_name = existing.get("full_name") or student_id
+        cls_name = existing.get("class_name") or "class"
+        if existing.get("teacher"):
+            db.create_notification(
+                existing["teacher"],
+                "Student Removed from Class",
+                f"Student {stu_name} ({student_id}) was removed from {cls_name}.",
+                category="roster",
+            )
+        db.create_notification(
+            student_id.lower(),
+            "Class Assignment Updated",
+            f"You have been removed from {cls_name}.",
+            category="roster",
+        )
     return jsonify({"message": "Student removed from class"}), 200
 
 @students_bp.route("/students", methods=["POST"])

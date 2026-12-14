@@ -1,6 +1,6 @@
 import hmac
 import os
-from flask import Blueprint, request, jsonify, session
+from flask import Blueprint, request, jsonify, session, current_app
 import db
 import emailer
 import twofa
@@ -93,10 +93,11 @@ def register():
     )
 
     if role in db.ROLES_REQUIRING_APPROVAL:
+        inst_label = extra_fields.get("institution_id") or "Platform"
         db.create_notification(
             "admin",
-            "New Registration Pending Approval",
-            f"{full_name or username} ({role}) registered and is awaiting approval.",
+            "New Signup Awaiting Approval",
+            f"New {role.capitalize()} signup awaiting approval: {full_name or username} ({username}) for {inst_label}",
             category="registration",
         )
         return jsonify({
@@ -186,8 +187,19 @@ def verify_2fa_login():
 
 @auth_bp.route("/logout", methods=["POST"])
 def logout():
-    session.pop("user", None)
-    return jsonify({"message": "Logged out"}), 200
+    session.clear()
+    resp = jsonify({"message": "Logged out"})
+    resp.delete_cookie(
+        current_app.config.get("SESSION_COOKIE_NAME", "session"),
+        path="/",
+        samesite=current_app.config.get("SESSION_COOKIE_SAMESITE"),
+        secure=current_app.config.get("SESSION_COOKIE_SECURE", True),
+        httponly=True,
+    )
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    resp.headers["Pragma"] = "no-cache"
+    resp.headers["Expires"] = "0"
+    return resp, 200
 
 @auth_bp.route("/me", methods=["GET"])
 def me():
