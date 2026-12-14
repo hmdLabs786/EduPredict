@@ -484,26 +484,26 @@ export function AdminRegister({ institutionId }) {
                         onClick={() => setSelectedStudent(student)}
                       >
                         <TableCell>
-                          <div className="font-medium">{student.full_name || "—"}</div>
+                          <div className="font-medium">{student.full_name || "-"}</div>
                           <div className="font-mono text-xs text-muted-foreground">{student.student_id}</div>
                         </TableCell>
                         <TableCell className="text-muted-foreground">
-                          {student.father_name || "—"}
+                          {student.father_name || "-"}
                         </TableCell>
                         <TableCell>
-                          <div className="text-xs">{student.email || "—"}</div>
-                          <div className="font-mono text-[11px] text-muted-foreground">{student.phone || "—"}</div>
+                          <div className="text-xs">{student.email || "-"}</div>
+                          <div className="font-mono text-[11px] text-muted-foreground">{student.phone || "-"}</div>
                         </TableCell>
                         <TableCell>
-                          <div className="text-xs font-medium">{student.class_name || student.class_id || "—"}</div>
-                          <div className="text-[11px] text-muted-foreground">Age {student.age ?? "—"}</div>
+                          <div className="text-xs font-medium">{student.class_name || student.class_id || "-"}</div>
+                          <div className="text-[11px] text-muted-foreground">Age {student.age ?? "-"}</div>
                         </TableCell>
-                        <TableCell className="text-xs text-muted-foreground">{student.gender || "—"}</TableCell>
+                        <TableCell className="text-xs text-muted-foreground">{student.gender || "-"}</TableCell>
                         <TableCell className="font-mono tnum">
-                          {student.attendance_rate != null ? `${formatNumber(student.attendance_rate, 1)}%` : "—"}
+                          {student.attendance_rate != null ? `${formatNumber(student.attendance_rate, 1)}%` : "-"}
                         </TableCell>
                         <TableCell className="font-mono tnum">
-                          {student.previous_semester_gpa != null ? formatNumber(student.previous_semester_gpa, 2) : "—"}
+                          {student.previous_semester_gpa != null ? formatNumber(student.previous_semester_gpa, 2) : "-"}
                         </TableCell>
                         <TableCell>
                           <Badge variant={student.dropout_risk === 1 ? "destructive" : "outline"}>
@@ -578,7 +578,7 @@ export function AdminRegister({ institutionId }) {
                   <p className="font-medium">
                     {instMap[selectedStudent.institution_id || selectedStudent.school_id]
                       ? `${instMap[selectedStudent.institution_id || selectedStudent.school_id]} (${selectedStudent.institution_id || selectedStudent.school_id})`
-                      : selectedStudent.institution_id || selectedStudent.school_id || "—"}
+                      : selectedStudent.institution_id || selectedStudent.school_id || "-"}
                   </p>
                 </div>
                 <div>
@@ -590,26 +590,26 @@ export function AdminRegister({ institutionId }) {
                 </div>
                 <div>
                   <span className="text-xs text-muted-foreground">Father&apos;s Name</span>
-                  <p className="font-medium">{selectedStudent.father_name || "—"}</p>
+                  <p className="font-medium">{selectedStudent.father_name || "-"}</p>
                 </div>
                 <div>
                   <span className="text-xs text-muted-foreground">Age / Gender</span>
                   <p className="font-medium">
-                    {selectedStudent.age ?? "—"} / {selectedStudent.gender || "—"}
+                    {selectedStudent.age ?? "-"} / {selectedStudent.gender || "-"}
                   </p>
                 </div>
                 <div>
                   <span className="text-xs text-muted-foreground">Email</span>
-                  <p className="font-medium">{selectedStudent.email || "—"}</p>
+                  <p className="font-medium">{selectedStudent.email || "-"}</p>
                 </div>
                 <div>
                   <span className="text-xs text-muted-foreground">Phone</span>
-                  <p className="font-mono text-xs">{selectedStudent.phone || "—"}</p>
+                  <p className="font-mono text-xs">{selectedStudent.phone || "-"}</p>
                 </div>
                 <div>
                   <span className="text-xs text-muted-foreground">Attendance Rate</span>
                   <p className="font-mono font-medium">
-                    {selectedStudent.attendance_rate != null ? `${formatNumber(selectedStudent.attendance_rate, 1)}%` : "—"}
+                    {selectedStudent.attendance_rate != null ? `${formatNumber(selectedStudent.attendance_rate, 1)}%` : "-"}
                   </p>
                 </div>
                 <div>
@@ -617,13 +617,13 @@ export function AdminRegister({ institutionId }) {
                   <p className="font-mono font-medium">
                     {selectedStudent.previous_semester_gpa != null
                       ? formatNumber(selectedStudent.previous_semester_gpa, 2)
-                      : "—"}
+                      : "-"}
                   </p>
                 </div>
                 <div>
                   <span className="text-xs text-muted-foreground">Avg Test Score</span>
                   <p className="font-mono font-medium">
-                    {selectedStudent.avg_test_score != null ? formatNumber(selectedStudent.avg_test_score, 1) : "—"}
+                    {selectedStudent.avg_test_score != null ? formatNumber(selectedStudent.avg_test_score, 1) : "-"}
                   </p>
                 </div>
                 <div>
@@ -631,7 +631,7 @@ export function AdminRegister({ institutionId }) {
                   <p className="font-mono font-medium">
                     {selectedStudent.assignments_submitted_pct != null
                       ? `${formatNumber(selectedStudent.assignments_submitted_pct, 1)}%`
-                      : "—"}
+                      : "-"}
                   </p>
                 </div>
               </div>
@@ -662,7 +662,7 @@ export function AdminRegister({ institutionId }) {
 }
 
 function MetricCell({ value, suffix = "", threshold, max = 100 }) {
-  if (value == null) return <span className="text-muted-foreground">—</span>;
+  if (value == null) return <span className="text-muted-foreground">-</span>;
   const below = value < threshold;
   return (
     <div className="w-24">
@@ -859,7 +859,7 @@ function PendingApprovals() {
 function formatReadableAction(entry) {
   const actor = `${entry.actor_username || "system"} (${entry.actor_role || "system"})`;
   const target = entry.target ? ` on ${entry.target}` : "";
-  const details = entry.details ? ` — ${entry.details}` : "";
+  const details = entry.details ? ` - ${entry.details}` : "";
   return `${actor} performed ${entry.action}${target}${details}`;
 }
 
@@ -889,10 +889,10 @@ function AuditLog() {
         (e) => `
         <tr>
           <td>${formatDateTime(e.created_at)}</td>
-          <td><strong>${e.actor_username || "—"}</strong> <span class="role">(${e.actor_role || "—"})</span></td>
-          <td><span class="action">${e.action || "—"}</span></td>
-          <td>${e.target || "—"}</td>
-          <td>${e.details || "—"}</td>
+          <td><strong>${e.actor_username || "-"}</strong> <span class="role">(${e.actor_role || "-"})</span></td>
+          <td><span class="action">${e.action || "-"}</span></td>
+          <td>${e.target || "-"}</td>
+          <td>${e.details || "-"}</td>
         </tr>`
       )
       .join("");
@@ -901,7 +901,7 @@ function AuditLog() {
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>EduPredict — Audit Log Report</title>
+  <title>EduPredict - Audit Log Report</title>
   <style>
     body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0f172a; margin: 32px; background: #fff; }
     .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0d9488; padding-bottom: 14px; margin-bottom: 20px; }
@@ -1086,7 +1086,7 @@ export function SystemHealth({ compact = false }) {
         <CardHeader className="pb-3">
           <SectionHeader
             title="System health"
-            description={s.unresolved_alerts != null ? `${s.unresolved_alerts} unresolved alerts · ${s.user_count ?? "—"} accounts` : "Live API telemetry"}
+            description={s.unresolved_alerts != null ? `${s.unresolved_alerts} unresolved alerts · ${s.user_count ?? "-"} accounts` : "Live API telemetry"}
             actions={<ServerCog className="size-3.5 text-muted-foreground" />}
           />
         </CardHeader>

@@ -34,7 +34,7 @@ _secret = os.environ.get("FLASK_SECRET_KEY")
 if not _secret:
     print(
         "WARNING: FLASK_SECRET_KEY is not set. Using a random per-process "
-        "secret — all sessions will be invalidated on every restart/redeploy. "
+        "secret - all sessions will be invalidated on every restart/redeploy. "
         "Set FLASK_SECRET_KEY in your environment to fix this.",
         file=sys.stderr,
     )
@@ -120,7 +120,7 @@ def about():
         {
             "project": "EduPredict",
             "author": "Built by Muhammad Habban Madani",
-            "copyright": "Built by Muhammad Habban Madani — © 2026 — All Rights Reserved",
+            "copyright": "Built by Muhammad Habban Madani - © 2026 - All Rights Reserved",
         }
     ), 200
 

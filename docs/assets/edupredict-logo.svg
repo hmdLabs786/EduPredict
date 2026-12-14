@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="120" viewBox="0 0 520 120" role="img" aria-label="EduPredict Logo">
+  <defs>
+    <linearGradient id="epBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1526"/>
+      <stop offset="100%" stop-color="#172544"/>
+    </linearGradient>
+    <linearGradient id="epHex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="epGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="520" height="120" rx="20" fill="url(#epBg)"/>
+  <g transform="translate(24, 16)">
+    <polygon points="44,2 82,24 82,64 44,86 6,64 6,24" fill="url(#epHex)" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="2"/>
+    <polygon points="44,12 72,28 72,60 44,76 16,60 16,28" fill="none" stroke="url(#epGlow)" stroke-opacity="0.45" stroke-width="1.2"/>
+    <path d="M26 52 L39 39 L48 48 L63 31" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="63" cy="31" r="4" fill="#60A5FA"/>
+    <circle cx="26" cy="52" r="2.8" fill="#E2E8F0"/>
+  </g>
+  <text x="128" y="64" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#F8FAFC" letter-spacing="-0.02em">EduPredict</text>
+  <text x="130" y="88" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#93C5FD" letter-spacing="0.14em">EARLY WARNING &amp; ACADEMIC INTELLIGENCE</text>
+</svg>

@@ -152,9 +152,9 @@ export function AdminInstitutions() {
                     <TableCell>
                       <Badge variant="outline">{inst.type}</Badge>
                     </TableCell>
-                    <TableCell>{inst.city || "—"}</TableCell>
+                    <TableCell>{inst.city || "-"}</TableCell>
                     <TableCell className="text-xs text-muted-foreground">
-                      {(inst.classes || []).join(", ") || "—"}
+                      {(inst.classes || []).join(", ") || "-"}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -275,15 +275,15 @@ export function AdminInstitutions() {
                 </div>
                 <div>
                   <span className="text-xs text-muted-foreground">City</span>
-                  <p className="font-medium">{selected.city || "—"}</p>
+                  <p className="font-medium">{selected.city || "-"}</p>
                 </div>
                 <div className="col-span-2">
                   <span className="text-xs text-muted-foreground">Address</span>
-                  <p className="font-medium">{selected.address || "—"}</p>
+                  <p className="font-medium">{selected.address || "-"}</p>
                 </div>
                 <div className="col-span-2">
                   <span className="text-xs text-muted-foreground">Contact Email</span>
-                  <p className="font-medium">{selected.contact_email || "—"}</p>
+                  <p className="font-medium">{selected.contact_email || "-"}</p>
                 </div>
                 <div className="col-span-2">
                   <span className="text-xs text-muted-foreground">Classes</span>
@@ -412,7 +412,7 @@ function StaffDirectory({ role, institutionId }) {
               </TableHeader>
               <TableBody>
                 {filtered.map((u) => {
-                  const instId = u.institution_id || u.school_id || "—";
+                  const instId = u.institution_id || u.school_id || "-";
                   const instName = instMap[instId];
                   return (
                     <TableRow
@@ -421,12 +421,12 @@ function StaffDirectory({ role, institutionId }) {
                       onClick={() => setSelected(u)}
                     >
                       <TableCell className="font-mono text-xs">{u.username}</TableCell>
-                      <TableCell className="font-medium">{u.full_name || "—"}</TableCell>
-                      <TableCell className="text-xs text-muted-foreground">{u.email || "—"}</TableCell>
+                      <TableCell className="font-medium">{u.full_name || "-"}</TableCell>
+                      <TableCell className="text-xs text-muted-foreground">{u.email || "-"}</TableCell>
                       <TableCell>
                         {instName ? `${instName} (${instId})` : instId}
                       </TableCell>
-                      {isTeacher && <TableCell>{u.class_name || u.class_id || "—"}</TableCell>}
+                      {isTeacher && <TableCell>{u.class_name || u.class_id || "-"}</TableCell>}
                     </TableRow>
                   );
                 })}
@@ -450,20 +450,20 @@ function StaffDirectory({ role, institutionId }) {
               <div className="grid grid-cols-2 gap-3 rounded-lg border p-3">
                 <div>
                   <span className="text-xs text-muted-foreground">Email</span>
-                  <p className="font-medium">{selected.email || "—"}</p>
+                  <p className="font-medium">{selected.email || "-"}</p>
                 </div>
                 <div>
                   <span className="text-xs text-muted-foreground">Institution</span>
                   <p className="font-medium">
                     {instMap[selected.institution_id || selected.school_id]
                       ? `${instMap[selected.institution_id || selected.school_id]} (${selected.institution_id || selected.school_id})`
-                      : selected.institution_id || selected.school_id || "—"}
+                      : selected.institution_id || selected.school_id || "-"}
                   </p>
                 </div>
                 {isTeacher && (
                   <div className="col-span-2">
                     <span className="text-xs text-muted-foreground">Assigned Class</span>
-                    <p className="font-medium">{selected.class_name || selected.class_id || "—"}</p>
+                    <p className="font-medium">{selected.class_name || selected.class_id || "-"}</p>
                   </div>
                 )}
               </div>

@@ -494,7 +494,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
         setMode("login");
         setNotice({
           tone: "success",
-          text: "Account created — awaiting administrator approval before first sign-in",
+          text: "Account created - awaiting administrator approval before first sign-in",
         });
         return;
       }

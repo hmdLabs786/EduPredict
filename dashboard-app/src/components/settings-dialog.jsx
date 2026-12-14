@@ -152,7 +152,7 @@ export function SettingsDialog({ open, onOpenChange }) {
                 <div className="text-[0.8125rem] font-medium">Two-factor authentication</div>
                 <p className="mt-0.5 text-[0.75rem] leading-relaxed text-muted-foreground">
                   {me?.totp_enabled
-                    ? "Enabled — a 6-digit authenticator code is required at sign-in."
+                    ? "Enabled - a 6-digit authenticator code is required at sign-in."
                     : "Add a second factor from Google Authenticator, Authy, or any TOTP app."}
                 </p>
               </div>

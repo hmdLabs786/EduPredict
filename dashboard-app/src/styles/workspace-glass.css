@@ -832,6 +832,23 @@ body.ep-ws-portal [role="option"][data-state="checked"] {
 }
 .ep-ws-avatar-sm { width: 34px; height: 34px; font-size: 0.74rem; }
 
+.ep-ws-profile-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.ep-ws-profile-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 240px;
+  z-index: 80;
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid var(--ep-border-strong);
+  box-shadow: var(--ep-shadow-hover), var(--ep-rim);
+}
+
 .ep-ws-main {
   position: relative;
   z-index: 1;

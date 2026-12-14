@@ -54,7 +54,7 @@ export function AdminFeedbackQueue() {
         status: nextStatus,
         ...(admin_note ? { admin_note } : {}),
       });
-      toast.success(`Marked ${nextStatus.replace("_", " ")} — submitter notified.`);
+      toast.success(`Marked ${nextStatus.replace("_", " ")} - submitter notified.`);
       setSelected(null);
       feedback.refresh();
     } catch (error) {
@@ -397,7 +397,7 @@ export function AnalyticsTrend({ institutionId }) {
                     >
                       <div>
                         <span className="font-medium">{s.full_name || s.student_id}</span>{" "}
-                        <span className="font-mono text-muted-foreground">({s.student_id} · {s.class_name || "—"})</span>
+                        <span className="font-mono text-muted-foreground">({s.student_id} · {s.class_name || "-"})</span>
                       </div>
                       <div className="flex flex-wrap gap-1">
                         {reasons.map((reason) => (

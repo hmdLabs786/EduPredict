@@ -250,17 +250,17 @@ export function TeacherRoster() {
                         <TableCell>
                           <div className="font-mono text-[0.8125rem]">{student.student_id}</div>
                           <div className="max-w-[11rem] truncate text-[0.6875rem] text-muted-foreground">
-                            {student.full_name || "—"}
+                            {student.full_name || "-"}
                           </div>
                         </TableCell>
                         <TableCell className="hidden sm:table-cell font-mono tnum text-muted-foreground">
-                          {student.attendance_rate != null ? `${formatNumber(student.attendance_rate, 1)}%` : "—"}
+                          {student.attendance_rate != null ? `${formatNumber(student.attendance_rate, 1)}%` : "-"}
                         </TableCell>
                         <TableCell className="hidden sm:table-cell font-mono tnum text-muted-foreground">
-                          {student.avg_test_score != null ? formatNumber(student.avg_test_score, 1) : "—"}
+                          {student.avg_test_score != null ? formatNumber(student.avg_test_score, 1) : "-"}
                         </TableCell>
                         <TableCell className="hidden md:table-cell font-mono tnum text-muted-foreground">
-                          {student.previous_semester_gpa != null ? formatNumber(student.previous_semester_gpa, 2) : "—"}
+                          {student.previous_semester_gpa != null ? formatNumber(student.previous_semester_gpa, 2) : "-"}
                         </TableCell>
                         <TableCell className="text-right">
                           <div className="flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
@@ -387,35 +387,35 @@ export function TeacherRoster() {
                 <div>
                   <span className="text-muted-foreground">Institution</span>
                   <p className="mt-0.5 font-medium">
-                    {detailStudent.institution_name || detailStudent.institution_id || "—"}
+                    {detailStudent.institution_name || detailStudent.institution_id || "-"}
                   </p>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Class</span>
-                  <p className="mt-0.5 font-medium">{detailStudent.class_name || "—"}</p>
+                  <p className="mt-0.5 font-medium">{detailStudent.class_name || "-"}</p>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Assigned Teacher</span>
                   <p className="mt-0.5 font-medium">
-                    {detailStudent.teacher_name || detailStudent.teacher_username || "—"}
+                    {detailStudent.teacher_name || detailStudent.teacher_username || "-"}
                   </p>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Age / Gender</span>
                   <p className="mt-0.5 font-medium">
-                    {detailStudent.age ?? "—"} / {detailStudent.gender || "—"}
+                    {detailStudent.age ?? "-"} / {detailStudent.gender || "-"}
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {[
-                  ["Attendance", detailStudent.attendance_rate != null ? `${formatNumber(detailStudent.attendance_rate, 1)}%` : "—"],
-                  ["Avg Test Score", detailStudent.avg_test_score != null ? formatNumber(detailStudent.avg_test_score, 1) : "—"],
-                  ["Previous GPA", detailStudent.previous_semester_gpa != null ? formatNumber(detailStudent.previous_semester_gpa, 2) : "—"],
-                  ["Assignments", detailStudent.assignments_submitted_pct != null ? `${formatNumber(detailStudent.assignments_submitted_pct, 0)}%` : "—"],
-                  ["Study Hrs / Wk", detailStudent.study_hours_per_week != null ? formatNumber(detailStudent.study_hours_per_week, 1) : "—"],
-                  ["LMS Logins / Wk", detailStudent.lms_login_frequency_per_week != null ? formatNumber(detailStudent.lms_login_frequency_per_week, 0) : "—"],
+                  ["Attendance", detailStudent.attendance_rate != null ? `${formatNumber(detailStudent.attendance_rate, 1)}%` : "-"],
+                  ["Avg Test Score", detailStudent.avg_test_score != null ? formatNumber(detailStudent.avg_test_score, 1) : "-"],
+                  ["Previous GPA", detailStudent.previous_semester_gpa != null ? formatNumber(detailStudent.previous_semester_gpa, 2) : "-"],
+                  ["Assignments", detailStudent.assignments_submitted_pct != null ? `${formatNumber(detailStudent.assignments_submitted_pct, 0)}%` : "-"],
+                  ["Study Hrs / Wk", detailStudent.study_hours_per_week != null ? formatNumber(detailStudent.study_hours_per_week, 1) : "-"],
+                  ["LMS Logins / Wk", detailStudent.lms_login_frequency_per_week != null ? formatNumber(detailStudent.lms_login_frequency_per_week, 0) : "-"],
                 ].map(([label, value]) => (
                   <div key={label} className="rounded-lg border border-border/60 p-3">
                     <div className="text-[0.6875rem] text-muted-foreground">{label}</div>

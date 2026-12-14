@@ -1,4 +1,4 @@
-# EduPredict — Cloud Deployment Guide
+# EduPredict - Cloud Deployment Guide
 
 The canonical deployed application is
 https://edupredict-blue.vercel.app and its API is
@@ -13,7 +13,7 @@ assigned to your own Render and Vercel services instead.
 1. Go to https://www.mongodb.com/cloud/atlas/register and sign up (free).
 2. Create a free "M0" cluster (any region close to you).
 3. Under **Database Access**: create a user, e.g. username `edupredict`,
-   generate a password — **save it**, you'll need it.
+   generate a password - **save it**, you'll need it.
 4. Under **Network Access**, allow only the specific IP addresses or
    ranges that need database access. Do not allow access from anywhere
    (`0.0.0.0/0`).
@@ -54,7 +54,7 @@ assigned to your own Render and Vercel services instead.
    | `FLASK_SECRET_KEY` | A unique, cryptographically strong generated secret; do not use a guessable or reused value |
    | `APP_ENCRYPTION_KEY` | A persistent Fernet key, generated with `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` |
    | `FRONTEND_ORIGIN` | `https://edupredict-blue.vercel.app` for the canonical app; for a separate deployment, use its frontend URL |
-   | `ADMIN_SETUP_KEY` | any random string — this is required to create the first Admin account, see "Creating accounts" in the main README |
+   | `ADMIN_SETUP_KEY` | any random string - this is required to create the first Admin account, see "Creating accounts" in the main README |
 
    **Never change or rotate `APP_ENCRYPTION_KEY`** after encrypted TOTP
    secrets or reset tokens have been stored. Changing it makes those

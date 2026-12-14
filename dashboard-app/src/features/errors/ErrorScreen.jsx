@@ -35,7 +35,7 @@ const CONTENT = {
   405: {
     icon: Ban,
     title: "That action isn't supported",
-    message: "This looks like a bug rather than something you did — please let an admin know.",
+    message: "This looks like a bug rather than something you did - please let an admin know.",
   },
   500: {
     icon: ServerCrash,
@@ -45,7 +45,7 @@ const CONTENT = {
   503: {
     icon: Clock,
     title: "Just a moment",
-    message: "The server is starting up or briefly busy — this can take up to a minute on the free tier. Please try again shortly.",
+    message: "The server is starting up or briefly busy - this can take up to a minute on the free tier. Please try again shortly.",
   },
 };
 

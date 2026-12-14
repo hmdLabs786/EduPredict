@@ -186,11 +186,11 @@ function computeRisk(attendance, gpa, assignment) {
 
   const copy = {
     attendance:
-      "Irregular attendance is the leading driver — recommend a guardian check-in and an attendance recovery plan.",
+      "Irregular attendance is the leading driver - recommend a guardian check-in and an attendance recovery plan.",
     gpa:
-      "Academic performance is the leading driver — recommend pairing with a subject tutor and a GPA recovery plan.",
+      "Academic performance is the leading driver - recommend pairing with a subject tutor and a GPA recovery plan.",
     assignment:
-      "Falling behind on coursework is the leading driver — recommend an assignment catch-up plan with the class teacher.",
+      "Falling behind on coursework is the leading driver - recommend an assignment catch-up plan with the class teacher.",
   };
 
   return {
@@ -199,7 +199,7 @@ function computeRisk(attendance, gpa, assignment) {
     status: isAtRisk ? "Needs attention" : "On track",
     recommendation: isAtRisk
       ? copy[weakest.key]
-      : "Indicators are stable across attendance, GPA, and coursework — continue routine monitoring.",
+      : "Indicators are stable across attendance, GPA, and coursework - continue routine monitoring.",
   };
 }
 
@@ -576,7 +576,7 @@ function Hero({ onSignIn, onRegister }) {
             <span>100-Student Cohort Live · Hadoop + Impala + ML</span>
           </div>
           <h1 className="ep-animate-rise ep-delay-1">
-            Predictive Academic Intelligence — Built to Keep Every Student on Track
+            Predictive Academic Intelligence - Built to Keep Every Student on Track
           </h1>
           <p className="ep-hero-sub ep-animate-rise ep-delay-2">
             EduPredict reads attendance, grades, and coursework the way a watchful advisor would, scores

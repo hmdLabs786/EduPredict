@@ -14,7 +14,7 @@ def main():
         print("  - all documents in 'users' (accounts will need to be re-registered)")
     typed = input(f"\nType '{CONFIRM_PHRASE}' to confirm: ").strip()
     if typed != CONFIRM_PHRASE:
-        print("Cancelled — nothing was deleted.")
+        print("Cancelled - nothing was deleted.")
         return
     r1 = db.students_col.delete_many({})
     r2 = db.predictions_col.delete_many({})

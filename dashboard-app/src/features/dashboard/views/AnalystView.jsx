@@ -134,7 +134,7 @@ export function AnalystOverview({ onNavigate }) {
             />
           )}
           <div className="mt-2 rounded-lg border border-border/60 bg-muted/25 p-3 text-[0.75rem] leading-relaxed text-muted-foreground">
-            <strong className="text-foreground">How to read this:</strong> Bars pointing left (negative) mean higher values protect students from dropping out — for example, better attendance and test scores. <strong className="text-foreground">Next step:</strong> Share the top warning signs with teachers during weekly check-ins.
+            <strong className="text-foreground">How to read this:</strong> Bars pointing left (negative) mean higher values protect students from dropping out - for example, better attendance and test scores. <strong className="text-foreground">Next step:</strong> Share the top warning signs with teachers during weekly check-ins.
           </div>
         </ChartCard>
 
@@ -334,9 +334,9 @@ export function AnalystModel() {
                 ["Alert Precision", formatPercent(m.precision, 2)],
                 ["Risk Detection Rate (Recall)", formatPercent(m.recall, 2)],
                 ["Balance Score (F1)", formatPercent(m.f1_score, 2)],
-                ["Confidence Score (AUC)", m.roc_auc != null ? formatPercent(m.roc_auc, 2) : "—"],
-                ["Records Learned From", m.train_size != null ? formatNumber(m.train_size) : "—"],
-                ["Records Tested On", m.test_size != null ? formatNumber(m.test_size) : "—"],
+                ["Confidence Score (AUC)", m.roc_auc != null ? formatPercent(m.roc_auc, 2) : "-"],
+                ["Records Learned From", m.train_size != null ? formatNumber(m.train_size) : "-"],
+                ["Records Tested On", m.test_size != null ? formatNumber(m.test_size) : "-"],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-center justify-between py-2.5 text-[0.8125rem]">
                   <dt className="text-muted-foreground">{label}</dt>
@@ -345,7 +345,7 @@ export function AnalystModel() {
               ))}
             </dl>
             <div className="mt-3 rounded-lg border border-border/60 bg-muted/25 p-3 text-[0.75rem] leading-relaxed text-muted-foreground">
-              <strong className="text-foreground">What to do with this:</strong> EduPredict prioritizes catching at-risk students early — even if a few flags turn out to be false alarms — because every flag is reviewed by a teacher or counselor.
+              <strong className="text-foreground">What to do with this:</strong> EduPredict prioritizes catching at-risk students early - even if a few flags turn out to be false alarms - because every flag is reviewed by a teacher or counselor.
             </div>
           </CardContent>
         </Card>
@@ -514,10 +514,10 @@ export function AnalystCohorts() {
                     <TableRow key={row.label}>
                       <TableCell className="text-muted-foreground">{row.label}</TableCell>
                       <TableCell className="text-right font-mono tnum">
-                        {comparison.group_a[row.key] != null ? row.format(comparison.group_a[row.key]) : "—"}
+                        {comparison.group_a[row.key] != null ? row.format(comparison.group_a[row.key]) : "-"}
                       </TableCell>
                       <TableCell className="text-right font-mono tnum">
-                        {comparison.group_b[row.key] != null ? row.format(comparison.group_b[row.key]) : "—"}
+                        {comparison.group_b[row.key] != null ? row.format(comparison.group_b[row.key]) : "-"}
                       </TableCell>
                     </TableRow>
                   ))}

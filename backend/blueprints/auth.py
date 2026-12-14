@@ -101,7 +101,7 @@ def register():
             category="registration",
         )
         return jsonify({
-            "message": "Account created — awaiting admin approval before you can log in.",
+            "message": "Account created - awaiting admin approval before you can log in.",
             "user_id": user_id,
         }), 201
     return jsonify({"message": "User created", "user_id": user_id}), 201
@@ -241,7 +241,7 @@ def reset_password():
     ok = db.reset_password_with_token(token, new_password)
     if not ok:
         return jsonify({"error": "This reset link is invalid or has expired."}), 400
-    return jsonify({"message": "Password updated — you can now sign in."}), 200
+    return jsonify({"message": "Password updated - you can now sign in."}), 200
 
 @auth_bp.route("/change-password", methods=["POST"])
 @rate_limit(max_attempts=8, window_seconds=60)
@@ -287,7 +287,7 @@ def confirm_2fa():
     data = request.get_json(force=True)
     secret = db.get_totp_secret(username)
     if not twofa.verify_code(secret, data.get("code", "")):
-        return jsonify({"error": "Incorrect code — check your authenticator app and try again."}), 400
+        return jsonify({"error": "Incorrect code - check your authenticator app and try again."}), 400
     db.confirm_totp(username)
     session["user"]["totp_enabled"] = True
     db.log_action(username, session["user"]["role"], "enable-2fa")

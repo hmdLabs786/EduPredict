@@ -1,4 +1,4 @@
-"""TOTP-based two-factor authentication (RFC 6238) — compatible with
+"""TOTP-based two-factor authentication (RFC 6238) - compatible with
 Google Authenticator, Authy, and similar apps."""
 
 import pyotp

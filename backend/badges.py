@@ -1,5 +1,5 @@
 """Rule-based achievement badges computed from a student's current
-academic record — no separate model or storage needed."""
+academic record - no separate model or storage needed."""
 
 BADGE_DEFINITIONS = [
     {

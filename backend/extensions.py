@@ -30,7 +30,7 @@ def rate_limit(max_attempts=8, window_seconds=60):
             now = time.time()
             attempts = [t for t in _rate_limit_hits.get(key, []) if now - t < window_seconds]
             if len(attempts) >= max_attempts:
-                return jsonify({"error": "Too many attempts — please wait a minute and try again."}), 429
+                return jsonify({"error": "Too many attempts - please wait a minute and try again."}), 429
             attempts.append(now)
             _rate_limit_hits[key] = attempts
             return fn(*args, **kwargs)

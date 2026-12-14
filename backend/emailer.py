@@ -22,7 +22,7 @@ def is_configured():
 
 def send_email(to_address, subject, body):
     if not is_configured():
-        print(f"[emailer] SMTP not configured — would have sent to {to_address}: {subject}")
+        print(f"[emailer] SMTP not configured - would have sent to {to_address}: {subject}")
         return False
     try:
         msg = MIMEText(body)
@@ -51,7 +51,7 @@ def send_high_risk_alert_email(to_address, student_id, probability):
 
 
 def send_password_reset_email(to_address, reset_token, frontend_url):
-    subject = "EduPredict — Password reset request"
+    subject = "EduPredict - Password reset request"
     reset_link = f"{frontend_url}/?reset_token={reset_token}"
     body = (
         f"Someone requested a password reset for your EduPredict account.\n\n"

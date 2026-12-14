@@ -1,11 +1,11 @@
-"""Exports every MongoDB collection to timestamped JSON files — a
+"""Exports every MongoDB collection to timestamped JSON files - a
 manual substitute for automated backups on Atlas's free tier.
 
 Run with the same MONGO_URI used elsewhere:
     export MONGO_URI="mongodb+srv://...."
     python3 backup_db.py
 
-Export only — restore manually via mongoimport if needed.
+Export only - restore manually via mongoimport if needed.
 """
 
 import os

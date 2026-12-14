@@ -400,7 +400,7 @@ export function InstitutionSelector({ user, onSelect, onLogout }) {
       <Dialog open={!!editTarget} onOpenChange={(open) => !open && setEditTarget(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Edit Institution — {editTarget?.institution_id}</DialogTitle>
+            <DialogTitle>Edit Institution - {editTarget?.institution_id}</DialogTitle>
             <DialogDescription>Update institution profile details and classes.</DialogDescription>
           </DialogHeader>
           <InstitutionFormFields form={form} setForm={setForm} isEdit />

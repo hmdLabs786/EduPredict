@@ -18,7 +18,7 @@ const FEATURES = [
   {
     icon: ShieldCheck,
     title: "Dropout-risk detection",
-    body: "A trained classifier scores every student from attendance, test performance, assignment completion and LMS engagement — then keeps scoring as new data lands.",
+    body: "A trained classifier scores every student from attendance, test performance, assignment completion and LMS engagement - then keeps scoring as new data lands.",
   },
   {
     icon: Waypoints,
@@ -28,7 +28,7 @@ const FEATURES = [
   {
     icon: BellRing,
     title: "Live risk alerts",
-    body: "Server-sent events push a banner to admins, teachers and analysts the moment a student is flagged — no refresh, no polling loop in the browser.",
+    body: "Server-sent events push a banner to admins, teachers and analysts the moment a student is flagged - no refresh, no polling loop in the browser.",
   },
   {
     icon: LineChart,
@@ -109,8 +109,8 @@ export function LandingPage({ onLogin, onSignup }) {
                 className="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-muted-foreground"
               >
                 EduPredict pairs Hadoop-scale data processing with machine learning to predict
-                dropout risk, recommend academic pathways and give every stakeholder — admin,
-                teacher, student, analyst — the view they actually need.
+                dropout risk, recommend academic pathways and give every stakeholder - admin,
+                teacher, student, analyst - the view they actually need.
               </motion.p>
               <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-3">
                 <Button size="lg" onClick={onSignup}>
@@ -246,7 +246,7 @@ export function LandingPage({ onLogin, onSignup }) {
                 </h2>
                 <p className="mt-1.5 max-w-md text-[0.8125rem] leading-relaxed text-muted-foreground">
                   Upload a CSV or JSON export, and the risk model scores every student on the next
-                  pass. No model training required — the classifiers ship with the API.
+                  pass. No model training required - the classifiers ship with the API.
                 </p>
               </div>
               <Button size="lg" onClick={onSignup} className="shrink-0">

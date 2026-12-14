@@ -11,8 +11,7 @@ reviewing or extending it.
   support the cross-origin frontend/backend split), with a 30-minute
   idle timeout by default. Configure `SESSION_IDLE_TIMEOUT_SECONDS` to
   change the timeout.
-- Admin accounts cannot be created through public self-registration —
-  only through a separate endpoint gated behind an `ADMIN_SETUP_KEY`
+- Admin accounts cannot be created through public self-registration - only through a separate endpoint gated behind an `ADMIN_SETUP_KEY`
   environment variable, so no client-side path exists for a user to
   grant themselves elevated privileges.
 - Login, registration, and password-reset endpoints are rate-limited
@@ -48,7 +47,7 @@ reviewing or extending it.
   `$regex` queries to prevent injection and catastrophic-backtracking
   (ReDoS) patterns.
 - Role checks (`login_required(roles=[...])`) are enforced on every
-  privileged route server-side — the UI hides options a role
+  privileged route server-side - the UI hides options a role
   shouldn't see, but the API is the actual boundary.
 - Student data uploads accept CSV or JSON, are capped at 5 MB per
   request, and are validated row-by-row before being written to the
@@ -58,7 +57,7 @@ reviewing or extending it.
 
 - HTTPS is terminated by the hosting platform (Render/Vercel).
 - CORS is restricted to the comma-separated origins configured in
-  `FRONTEND_ORIGIN` — never a wildcard.
+  `FRONTEND_ORIGIN` - never a wildcard.
 - Every response receives `X-Content-Type-Options: nosniff`,
   `X-Frame-Options: DENY`, `Strict-Transport-Security`,
   `Referrer-Policy: no-referrer`, and a restrictive
@@ -74,7 +73,7 @@ reviewing or extending it.
 
 ## Known limitations
 
-- The rate limiter is in-process memory — fine for a single backend
+- The rate limiter is in-process memory - fine for a single backend
   instance, but wouldn't share state if this were horizontally scaled
   across multiple instances.
 - No automated dependency scanning is configured; run `npm audit` and

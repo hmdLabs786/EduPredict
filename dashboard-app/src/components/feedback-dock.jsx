@@ -38,7 +38,7 @@ export function FeedbackDock() {
     setSubmitting(true);
     try {
       await apiPost("/feedback", { category, message });
-      toast.success("Feedback sent — thank you.");
+      toast.success("Feedback sent - thank you.");
       setMessage("");
       setOpen(false);
     } catch (err) {

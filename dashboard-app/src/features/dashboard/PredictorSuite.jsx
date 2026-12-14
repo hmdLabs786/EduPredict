@@ -392,7 +392,7 @@ function ResultPair({ left, right }) {
             {item.label}
           </div>
           <div className="mt-1 text-[1.0625rem] font-semibold tracking-tight">
-            {item.value ?? "—"}
+            {item.value ?? "-"}
           </div>
           {item.confidence != null ? (
             <div className="mt-1.5 flex items-center gap-2">

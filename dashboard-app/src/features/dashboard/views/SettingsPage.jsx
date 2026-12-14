@@ -52,15 +52,15 @@ export function SettingsPage({ user }) {
         <CardContent className="space-y-3 text-sm">
           <div className="flex items-center justify-between border-b border-border/60 pb-2">
             <span className="text-muted-foreground">Full name</span>
-            <span className="font-medium">{user?.full_name || "—"}</span>
+            <span className="font-medium">{user?.full_name || "-"}</span>
           </div>
           <div className="flex items-center justify-between border-b border-border/60 pb-2">
             <span className="text-muted-foreground">Username</span>
-            <span className="font-mono">{user?.username || "—"}</span>
+            <span className="font-mono">{user?.username || "-"}</span>
           </div>
           <div className="flex items-center justify-between border-b border-border/60 pb-2">
             <span className="text-muted-foreground">Role</span>
-            <Badge variant="outline" className="capitalize">{user?.role || "—"}</Badge>
+            <Badge variant="outline" className="capitalize">{user?.role || "-"}</Badge>
           </div>
           {(user?.institution_id || user?.school_id) && (
             <div className="flex items-center justify-between border-b border-border/60 pb-2">

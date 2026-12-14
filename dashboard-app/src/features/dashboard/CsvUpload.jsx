@@ -26,7 +26,7 @@ export function CsvUpload({ onUploaded, className }) {
         `Ingested ${result.inserted} record(s)${result.skipped ? `, ${result.skipped} skipped` : ""}.`
       );
       if (result.errors?.length) {
-        toast.warning(`${result.errors.length} row(s) failed — check your column names.`);
+        toast.warning(`${result.errors.length} row(s) failed - check your column names.`);
       }
       setFile(null);
       if (inputRef.current) inputRef.current.value = "";

@@ -69,8 +69,10 @@ export function WhatsAppMessages({ user, institutionId }) {
         try {
           const params = new URLSearchParams();
           if (rawQuery.trim()) params.set("q", rawQuery.trim());
-          if (isAdmin && institutionId) params.set("institution_id", institutionId);
-          const res = await apiGet(`/messages/users?${params.toString()}`);
+          const scopedInstitution = isAdmin ? institutionId : (user?.institution_id || user?.school_id || "");
+          if (scopedInstitution) params.set("institution_id", scopedInstitution);
+          const qs = params.toString();
+          const res = await apiGet(`/messages/users${qs ? `?${qs}` : ""}`);
           if (!cancelled) setItems(res.users || []);
         } catch {
           if (!cancelled) setItems([]);
@@ -557,7 +559,7 @@ export function WhatsAppMessages({ user, institutionId }) {
       <Dialog open={membersOpen} onOpenChange={setMembersOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Group Members — {activeGroup?.name}</DialogTitle>
+            <DialogTitle>Group Members - {activeGroup?.name}</DialogTitle>
             <DialogDescription>Search and add or remove students from this group.</DialogDescription>
           </DialogHeader>
           <div className="space-y-2">
@@ -645,30 +647,35 @@ export function WhatsAppMessages({ user, institutionId }) {
 
 function SuggestionList({ items, searching, onSelect, emptyLabel }) {
   if (searching && items.length === 0) {
-    return <p className="text-[0.6875rem] text-muted-foreground">Searching users…</p>;
+    return <p className="text-[0.6875rem] text-muted-foreground">Searching...</p>;
   }
   if (items.length === 0) {
     return <p className="text-[0.6875rem] text-muted-foreground">{emptyLabel}</p>;
   }
   return (
-    <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-lg border border-border/60 bg-muted/20 p-2">
-      {items.map((u) => (
-        <button
-          key={u.username}
-          type="button"
-          onClick={() => onSelect(u)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/70 px-2.5 py-1 text-[0.6875rem] transition hover:border-primary/60 hover:bg-primary/10"
-        >
-          <span className="font-medium">{u.full_name || u.username}</span>
-          <span className="font-mono text-[0.625rem] text-muted-foreground">@{u.username}</span>
-          <Badge variant="outline" className="px-1 py-0 text-[0.5625rem] capitalize">
-            {u.role}
-          </Badge>
-          {u.class_name ? (
-            <span className="text-[0.625rem] text-muted-foreground">· {u.class_name}</span>
-          ) : null}
-        </button>
-      ))}
+    <div className="space-y-1">
+      {searching ? (
+        <p className="text-[0.625rem] text-muted-foreground">Searching...</p>
+      ) : null}
+      <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-lg border border-border/60 bg-muted/20 p-2">
+        {items.map((u) => (
+          <button
+            key={u.username}
+            type="button"
+            onClick={() => onSelect(u)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/70 px-2.5 py-1 text-[0.6875rem] transition hover:border-primary/60 hover:bg-primary/10"
+          >
+            <span className="font-medium">{u.full_name || u.username}</span>
+            <span className="font-mono text-[0.625rem] text-muted-foreground">@{u.username}</span>
+            <Badge variant="outline" className="px-1 py-0 text-[0.5625rem] capitalize">
+              {u.role}
+            </Badge>
+            {u.class_name ? (
+              <span className="text-[0.625rem] text-muted-foreground">· {u.class_name}</span>
+            ) : null}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

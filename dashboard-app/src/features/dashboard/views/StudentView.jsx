@@ -87,7 +87,7 @@ export function StudentOverview({ user }) {
   const instId = r.institution_id || r.school_id || user.institution_id || "";
   const instDisplay = r.institution_name
     ? `${r.institution_name} (${instId})`
-    : instId || "—";
+    : instId || "-";
   const teacherDisplay = r.teacher_name
     ? `${r.teacher_name}${r.teacher ? ` (@${r.teacher})` : ""}`
     : r.teacher
@@ -111,7 +111,7 @@ export function StudentOverview({ user }) {
         <span className="text-muted-foreground">·</span>
         <span>
           <span className="text-muted-foreground">Class: </span>
-          <span className="font-medium">{r.class_name || r.class_id || user.class_name || "—"}</span>
+          <span className="font-medium">{r.class_name || r.class_id || user.class_name || "-"}</span>
         </span>
         <span className="text-muted-foreground">·</span>
         <span>
@@ -136,7 +136,7 @@ export function StudentOverview({ user }) {
           </div>
           <p className="mt-0.5 text-[0.8125rem] leading-relaxed text-muted-foreground">
             {highRisk
-              ? "Your attendance, scores or engagement are below the cohort's healthy band. Look at the metrics below and reach out to your advisor — this is an early-warning signal, not a verdict."
+              ? "Your attendance, scores or engagement are below the cohort's healthy band. Look at the metrics below and reach out to your advisor - this is an early-warning signal, not a verdict."
               : "Attendance, test scores and assignment completion are all in a healthy range. Keep the routine that got you here."}
           </p>
         </div>
@@ -213,7 +213,7 @@ export function StudentOverview({ user }) {
             <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
               Your estimate comes from attendance rate, recent test scores, assignment
               completion and LMS engagement, compared against patterns across the student
-              population. It's a signal for early support — not a fixed outcome.
+              population. It's a signal for early support - not a fixed outcome.
             </p>
             <div className="space-y-3 rounded-lg border border-border/70 p-3">
               {metrics.map((m) => (
@@ -277,7 +277,7 @@ export function StudentGoals({ user }) {
       <PageHeader
         eyebrow="Student portal"
         title="Goals & achievements"
-        description="Set a target for the term, then let your metrics — and the badges they unlock — do the tracking."
+        description="Set a target for the term, then let your metrics - and the badges they unlock - do the tracking."
       />
 
       <div className="grid gap-3 lg:grid-cols-2">
@@ -285,7 +285,7 @@ export function StudentGoals({ user }) {
           <CardHeader className="pb-3">
             <SectionHeader
               title="My goal"
-              description="One target at a time — pick the metric that matters most"
+              description="One target at a time - pick the metric that matters most"
               actions={<Target className="size-3.5 text-muted-foreground" />}
             />
           </CardHeader>
@@ -309,7 +309,7 @@ export function StudentGoals({ user }) {
               </div>
             ) : (
               <p className="text-[0.8125rem] text-muted-foreground">
-                No goal set yet — choose a metric and target below.
+                No goal set yet - choose a metric and target below.
               </p>
             )}
 
@@ -361,7 +361,7 @@ export function StudentGoals({ user }) {
               <EmptyState
                 icon={Medal}
                 title="No badges yet"
-                description="Attend consistently, keep assignments current and lift your scores — badges unlock as your record improves."
+                description="Attend consistently, keep assignments current and lift your scores - badges unlock as your record improves."
                 className="py-8"
               />
             ) : null}
@@ -395,7 +395,7 @@ export function StudentPredictors() {
       <PageHeader
         eyebrow="Student portal"
         title="Pathway tools"
-        description="Explore where your marks point — field, college tier, university tier and next-semester GPA."
+        description="Explore where your marks point - field, college tier, university tier and next-semester GPA."
         actions={<Compass className="size-4 text-muted-foreground" />}
       />
       <Card>

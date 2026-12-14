@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Bell,
   BookOpen,
@@ -154,7 +154,28 @@ export function AppShell({
   const [profileOpen, setProfileOpen] = useState(false);
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
   const [userInstName, setUserInstName] = useState("");
+  const profileMenuRef = useRef(null);
   const userInstId = user?.institution_id || user?.school_id || "";
+
+  useEffect(() => {
+    if (!profileOpen) return undefined;
+    const handlePointerDown = (event) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target)) {
+        setProfileOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setProfileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [profileOpen]);
 
   useEffect(() => {
     if (!userInstId || user?.role === "admin") return;
@@ -429,7 +450,7 @@ export function AppShell({
               {isDark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
 
-            <div className="relative">
+            <div className="ep-ws-profile-menu-wrap" ref={profileMenuRef}>
               <button
                 type="button"
                 className="ep-ws-avatar ep-ws-avatar-sm cursor-pointer border-0"
@@ -441,46 +462,42 @@ export function AppShell({
                 {initialsOf(displayName)}
               </button>
               {profileOpen && (
-                <>
-                  <div
-                    className="fixed inset-0 z-40"
-                    onClick={() => setProfileOpen(false)}
-                  />
-                  <div className="ep-glass absolute right-0 top-11 z-50 w-64 rounded-xl border border-border/70 p-4 shadow-xl">
-                    <div className="space-y-1 border-b border-border/50 pb-3">
-                      <p className="truncate text-sm font-semibold">{displayName}</p>
-                      <p className="truncate text-xs text-muted-foreground">{roleLabel}</p>
-                      <p className="truncate font-mono text-[11px] text-muted-foreground">
-                        @{user?.username}
-                        {user?.student_id ? ` · ${user.student_id}` : user?.staff_id ? ` · ${user.staff_id}` : ""}
-                      </p>
-                    </div>
-                    <div className="mt-3 flex flex-col gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setProfileOpen(false);
-                          openSettings();
-                        }}
-                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium hover:bg-muted/60"
-                      >
-                        <Settings size={14} />
-                        Settings &amp; Security
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setProfileOpen(false);
-                          setLogoutConfirmOpen(true);
-                        }}
-                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-rose-400 hover:bg-rose-500/10"
-                      >
-                        <LogOut size={14} />
-                        Sign Out
-                      </button>
-                    </div>
+                <div className="ep-ws-profile-popover ep-glass" role="menu" aria-label="Account menu">
+                  <div className="space-y-1 border-b border-border/50 pb-3">
+                    <p className="truncate text-sm font-semibold">{displayName}</p>
+                    <p className="truncate text-xs text-muted-foreground">{roleLabel}</p>
+                    <p className="truncate font-mono text-[11px] text-muted-foreground">
+                      @{user?.username}
+                      {user?.student_id ? ` · ${user.student_id}` : user?.staff_id ? ` · ${user.staff_id}` : ""}
+                    </p>
                   </div>
-                </>
+                  <div className="mt-3 flex flex-col gap-1.5">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setProfileOpen(false);
+                        openSettings();
+                      }}
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium hover:bg-muted/60"
+                    >
+                      <Settings size={14} />
+                      Settings &amp; Security
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setProfileOpen(false);
+                        setLogoutConfirmOpen(true);
+                      }}
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-rose-400 hover:bg-rose-500/10"
+                    >
+                      <LogOut size={14} />
+                      Sign Out
+                    </button>
+                  </div>
+                </div>
               )}
             </div>
           </div>

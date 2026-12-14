@@ -182,7 +182,7 @@ def verify_user(username, password):
     Step 1 of login: checks username/password only. Returns a dict
     with pending_2fa=True if the account has TOTP enabled (the caller
     must then call verify_totp_code before considering the user
-    logged in) — see /api/auth/login and /api/auth/login/verify-2fa.
+    logged in) - see /api/auth/login and /api/auth/login/verify-2fa.
     """
     identifier = (username or "").strip()
     if not identifier:
@@ -1072,8 +1072,9 @@ def search_chat_users(query, current_username, role, institution_id=None, limit=
     import re
     conditions = [
         {"username": {"$ne": current_username}},
-        {"status": "approved"},
+        {"$or": [{"status": "approved"}, {"approved": True}]},
         {"approved": {"$ne": False}},
+        {"status": {"$nin": ["pending", "rejected"]}},
     ]
     if role == "admin":
         if institution_id:
@@ -1088,10 +1089,11 @@ def search_chat_users(query, current_username, role, institution_id=None, limit=
     if q:
         safe = re.escape(q[:100])
         conditions.append({"$or": [
-            {"username": {"$regex": safe, "$options": "i"}},
             {"full_name": {"$regex": safe, "$options": "i"}},
+            {"username": {"$regex": safe, "$options": "i"}},
             {"student_id": {"$regex": safe, "$options": "i"}},
             {"staff_id": {"$regex": safe, "$options": "i"}},
+            {"email": {"$regex": safe, "$options": "i"}},
             {"role": {"$regex": safe, "$options": "i"}},
         ]})
 
@@ -1101,6 +1103,8 @@ def search_chat_users(query, current_username, role, institution_id=None, limit=
         "full_name": 1,
         "role": 1,
         "student_id": 1,
+        "staff_id": 1,
+        "email": 1,
         "class_name": 1,
         "class_id": 1,
         "institution_id": 1,

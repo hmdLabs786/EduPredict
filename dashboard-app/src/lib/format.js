@@ -1,5 +1,5 @@
 export function formatNumber(value, digits = 0) {
-  if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
+  if (value === null || value === undefined || Number.isNaN(Number(value))) return "-";
   return Number(value).toLocaleString(undefined, {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
@@ -7,12 +7,12 @@ export function formatNumber(value, digits = 0) {
 }
 
 export function formatPercent(value, digits = 1) {
-  if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
+  if (value === null || value === undefined || Number.isNaN(Number(value))) return "-";
   return `${formatNumber(Number(value) * 100, digits)}%`;
 }
 
 export function formatValue(value) {
-  if (value === null || value === undefined || value === "") return "—";
+  if (value === null || value === undefined || value === "") return "-";
   if (typeof value === "number") {
     return Number.isInteger(value) ? formatNumber(value) : formatNumber(value, 2);
   }
@@ -20,9 +20,9 @@ export function formatValue(value) {
 }
 
 export function formatDateTime(value) {
-  if (!value) return "—";
+  if (!value) return "-";
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
+  if (Number.isNaN(date.getTime())) return "-";
   return date.toLocaleString(undefined, {
     month: "short",
     day: "numeric",

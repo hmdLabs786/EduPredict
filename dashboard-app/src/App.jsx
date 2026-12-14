@@ -68,7 +68,7 @@ function AppShell() {
       try {
         await apiPost("/auth/logout");
       } catch (error) {
-        toast.error(error.message || "Couldn't sign out cleanly — clearing local session.");
+        toast.error(error.message || "Couldn't sign out cleanly - clearing local session.");
       } finally {
         setAuthenticated(false);
         setUser(null);
