@@ -48,8 +48,10 @@ const GOAL_META = {
   test_score: { label: "Avg test score", unit: "", max: 100, field: "avg_test_score" },
 };
 
+import { apiGet } from "@/lib/api";
+
 export function StudentOverview({ user }) {
-  const record = useAsync(() => getStudent(user.username), [user.username]);
+  const record = useAsync(() => apiGet("/students/me"), [user.username]);
 
   if (record.status === "error") {
     return (
@@ -82,6 +84,16 @@ export function StudentOverview({ user }) {
     { label: "Assignments", value: r.assignments_submitted_pct ?? 0, target: 90, max: 100, unit: "%" },
   ];
 
+  const instId = r.institution_id || r.school_id || user.institution_id || "";
+  const instDisplay = r.institution_name
+    ? `${r.institution_name} (${instId})`
+    : instId || "—";
+  const teacherDisplay = r.teacher_name
+    ? `${r.teacher_name}${r.teacher ? ` (@${r.teacher})` : ""}`
+    : r.teacher
+      ? `@${r.teacher}`
+      : "Not yet assigned";
+
   return (
     <div className="space-y-5">
       <PageHeader
@@ -94,7 +106,7 @@ export function StudentOverview({ user }) {
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border/70 bg-card/60 px-4 py-3 text-xs">
         <span>
           <span className="text-muted-foreground">Institution: </span>
-          <span className="font-mono font-medium">{r.institution_id || r.school_id || user.institution_id || "—"}</span>
+          <span className="font-medium">{instDisplay}</span>
         </span>
         <span className="text-muted-foreground">·</span>
         <span>
@@ -104,7 +116,7 @@ export function StudentOverview({ user }) {
         <span className="text-muted-foreground">·</span>
         <span>
           <span className="text-muted-foreground">Assigned Teacher: </span>
-          <span className="font-mono font-medium">{r.teacher ? `@${r.teacher}` : "Not yet assigned"}</span>
+          <span className="font-medium">{teacherDisplay}</span>
         </span>
       </div>
 

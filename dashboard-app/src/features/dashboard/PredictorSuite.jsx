@@ -68,7 +68,7 @@ export function PredictorSuite({ defaultTab = "field" }) {
   );
 }
 
-function PredictorLayout({ title, description, controls, onSubmit, loading, error, children, icon: Icon }) {
+function PredictorLayout({ title, description, whatThisDoes, howToUse, controls, onSubmit, loading, error, children, icon: Icon }) {
   return (
     <div className="rounded-lg border border-border/70 bg-background/40 p-4 sm:p-5">
       <div className="flex items-start gap-2.5">
@@ -81,6 +81,23 @@ function PredictorLayout({ title, description, controls, onSubmit, loading, erro
         </div>
       </div>
 
+      {(whatThisDoes || howToUse) ? (
+        <div className="mt-3 grid gap-2 rounded-lg border border-border/60 bg-muted/25 p-3 text-[0.75rem] sm:grid-cols-2">
+          {whatThisDoes ? (
+            <div>
+              <span className="font-semibold text-foreground">What this does</span>
+              <p className="mt-0.5 leading-relaxed text-muted-foreground">{whatThisDoes}</p>
+            </div>
+          ) : null}
+          {howToUse ? (
+            <div>
+              <span className="font-semibold text-foreground">How to use it in class</span>
+              <p className="mt-0.5 leading-relaxed text-muted-foreground">{howToUse}</p>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
       <form
         className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end"
         onSubmit={(e) => {
@@ -91,7 +108,7 @@ function PredictorLayout({ title, description, controls, onSubmit, loading, erro
         {controls}
         <Button type="submit" disabled={loading} className="sm:ml-auto">
           {loading ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
-          {loading ? "Predicting…" : "Predict"}
+          {loading ? "Calculating…" : "Calculate"}
         </Button>
       </form>
 
@@ -129,8 +146,10 @@ function FieldPredictor() {
   return (
     <PredictorLayout
       icon={GraduationCap}
-      title="Field & college admission predictor"
-      description="Estimate a likely intermediate field and college tier from a matric percentage. Guidance only — based on typical merit patterns."
+      title="College Stream & Admission Estimator"
+      description="See which intermediate study stream and college tier fit a student's matric marks."
+      whatThisDoes="Uses historical merit patterns to suggest a realistic next study track (like Pre-Engineering or Computer Science) and college tier."
+      howToUse="Move the slider with a student to show what extra percentage points unlock a higher college tier or a new study field."
       loading={loading}
       error={error}
       onSubmit={run}
@@ -201,8 +220,10 @@ function UniversityPredictor() {
   return (
     <PredictorLayout
       icon={BookOpen}
-      title="University admission predictor"
-      description="Estimate a likely program and university tier from an intermediate percentage and completed field."
+      title="University Program Estimator"
+      description="Check likely university degree programs and tiers based on intermediate percentage and stream."
+      whatThisDoes="Matches a student's completed intermediate field and score to common university degree programs and admission tiers."
+      howToUse="Use during parent-teacher meetings to set clear target scores for upcoming exams."
       loading={loading}
       error={error}
       onSubmit={run}
@@ -297,8 +318,10 @@ function CgpaPredictor() {
   return (
     <PredictorLayout
       icon={LineIcon}
-      title="CGPA trend predictor"
-      description="Predict next semester's likely GPA from current attendance, scores and study habits."
+      title="Next-Semester GPA Calculator"
+      description="See how attendance, test scores, assignments, and study hours shape next semester's GPA."
+      whatThisDoes="Calculates whether a student's GPA is likely to improve, stay steady, or drop if current classroom habits continue."
+      howToUse="Adjust one habit at a time (like raising attendance or weekly study hours) to agree on a realistic improvement goal."
       loading={loading}
       error={error}
       onSubmit={run}

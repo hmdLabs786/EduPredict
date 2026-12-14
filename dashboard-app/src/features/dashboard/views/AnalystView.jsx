@@ -95,11 +95,11 @@ export function AnalystOverview({ onNavigate }) {
 
       <div className="grid gap-3 lg:grid-cols-[1.35fr_1fr]">
         <ChartCard
-          title="Feature correlation with dropout risk"
-          description="Pearson correlation across the live cohort"
+          title="What drives dropout risk the most?"
+          description="Shows which student habits push risk up or help keep students on track"
           actions={
             <Button variant="ghost" size="sm" onClick={() => onNavigate?.("model")}>
-              Model lab
+              Accuracy &amp; Health
             </Button>
           }
         >
@@ -119,7 +119,7 @@ export function AnalystOverview({ onNavigate }) {
                   tickLine={false}
                 />
                 <ChartTooltip formatter={(value) => formatNumber(value, 3)} />
-                <Bar dataKey="value" name="Correlation" radius={[0, 3, 3, 0]} maxBarSize={16}>
+                <Bar dataKey="value" name="Impact score" radius={[0, 3, 3, 0]} maxBarSize={16}>
                   {correlationRows.map((entry) => (
                     <Cell key={entry.feature} fill={entry.value < 0 ? "var(--chart-2)" : "var(--chart-3)"} />
                   ))}
@@ -129,15 +129,13 @@ export function AnalystOverview({ onNavigate }) {
           ) : (
             <EmptyState
               title="Not enough live data"
-              description="Correlations appear once at least two student records are present."
+              description="Drivers appear once at least two student records are present."
               className="py-10"
             />
           )}
-          <p className="mt-2 text-[0.75rem] leading-relaxed text-muted-foreground">
-            Negative values mean higher values of that feature are associated with lower dropout
-            risk. Attendance and test score dominate, consistent with the anomalies flagged in the
-            Spark pipeline.
-          </p>
+          <div className="mt-2 rounded-lg border border-border/60 bg-muted/25 p-3 text-[0.75rem] leading-relaxed text-muted-foreground">
+            <strong className="text-foreground">How to read this:</strong> Bars pointing left (negative) mean higher values protect students from dropping out — for example, better attendance and test scores. <strong className="text-foreground">Next step:</strong> Share the top warning signs with teachers during weekly check-ins.
+          </div>
         </ChartCard>
 
         <AlertsPanel />
@@ -155,9 +153,9 @@ export function AnalystOverview({ onNavigate }) {
 function AnalystHeader() {
   return (
     <PageHeader
-      eyebrow="Analysis"
-      title="Cohort intelligence"
-      description="Correlation structure, risk mix and the live alert stream — the analyst's daily read."
+      eyebrow="School Insights"
+      title="Student Risk Overview"
+      description="A clear summary of attendance, warning signs, and live alerts so you can spot where support is needed most."
     />
   );
 }
@@ -252,7 +250,7 @@ export function AnalystModel() {
   if (metrics.status === "error") {
     return (
       <div className="space-y-5">
-        <PageHeader eyebrow="Analysis" title="Model lab" description="Quality metrics, feature importance and cohort characteristics." />
+        <PageHeader eyebrow="School Insights" title="Prediction Accuracy & Health" description="See how reliable the early-warning system is and which student factors matter most." />
         <ErrorState message={metrics.error} onRetry={metrics.refresh} />
       </div>
     );
@@ -261,7 +259,7 @@ export function AnalystModel() {
   if (metrics.loading || !metrics.data) {
     return (
       <div className="space-y-5">
-        <PageHeader eyebrow="Analysis" title="Model lab" />
+        <PageHeader eyebrow="School Insights" title="Prediction Accuracy & Health" />
         <LoadingCards />
         <LoadingChart height={280} />
       </div>
@@ -276,26 +274,26 @@ export function AnalystModel() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Analysis"
-        title="Model lab"
-        description={`Dropout classifier${m.model_type ? ` · ${m.model_type}` : ""}${m.trained_at ? ` · trained ${m.trained_at}` : ""}`}
+        eyebrow="School Insights"
+        title="Prediction Accuracy & Health"
+        description={`Shows how reliably EduPredict flags at-risk students${m.trained_at ? ` · last updated ${m.trained_at}` : ""}.`}
         actions={
           <Badge variant="safe" className="gap-1.5">
             <span className="size-1.5 rounded-full bg-safe" />
-            Production
+            Active
           </Badge>
         }
       />
 
       <StatGrid>
-        <StatCard label="Accuracy" value={formatPercent(m.accuracy, 1)} icon={Target} hint="All predictions" />
-        <StatCard label="Precision" value={formatPercent(m.precision, 1)} icon={FlaskConical} hint="Of flagged, how many were right" />
-        <StatCard label="Recall" value={formatPercent(m.recall, 1)} icon={Activity} hint="Of at-risk, how many were caught" />
-        <StatCard label="F1 score" value={formatPercent(m.f1_score, 1)} icon={BarChart3} hint="Precision / recall balance" />
+        <StatCard label="Overall Accuracy" value={formatPercent(m.accuracy, 1)} icon={Target} hint="Share of all checks that were right" />
+        <StatCard label="Alert Precision" value={formatPercent(m.precision, 1)} icon={FlaskConical} hint="When flagged, how often it was right" />
+        <StatCard label="Risk Detection Rate" value={formatPercent(m.recall, 1)} icon={Activity} hint="At-risk students caught early" />
+        <StatCard label="Balance Score (F1)" value={formatPercent(m.f1_score, 1)} icon={BarChart3} hint="Overall balance of accuracy & reach" />
       </StatGrid>
 
       <div className="grid gap-3 lg:grid-cols-[1.25fr_1fr]">
-        <ChartCard title="Feature importance" description="Relative contribution to the model's decisions">
+        <ChartCard title="Which Factors Matter Most" description="The student habits EduPredict weighs heaviest when estimating risk">
           {importance.length > 0 ? (
             <ChartFrame height={300}>
               <BarChart data={importance} layout="vertical" margin={{ top: 4, right: 40, left: 24, bottom: 0 }}>
@@ -310,7 +308,7 @@ export function AnalystModel() {
                   tickLine={false}
                 />
                 <ChartTooltip formatter={(value) => formatNumber(value, 3)} />
-                <Bar dataKey="value" name="Importance" fill="var(--chart-1)" radius={[0, 3, 3, 0]} maxBarSize={16}>
+                <Bar dataKey="value" name="Weight" fill="var(--chart-1)" radius={[0, 3, 3, 0]} maxBarSize={16}>
                   <LabelList
                     dataKey="value"
                     position="right"
@@ -321,24 +319,24 @@ export function AnalystModel() {
               </BarChart>
             </ChartFrame>
           ) : (
-            <EmptyState title="No feature-importance data" className="py-10" />
+            <EmptyState title="No factor breakdown yet" className="py-10" />
           )}
         </ChartCard>
 
         <Card>
           <CardHeader className="pb-3">
-            <SectionHeader title="Metric detail" description="Full evaluation output from the training run" />
+            <SectionHeader title="Quality Scorecard" description="Plain-English evaluation summary" />
           </CardHeader>
           <CardContent className="pt-0">
             <dl className="divide-y divide-border/50">
               {[
-                ["Accuracy", formatPercent(m.accuracy, 2)],
-                ["Precision", formatPercent(m.precision, 2)],
-                ["Recall", formatPercent(m.recall, 2)],
-                ["F1 score", formatPercent(m.f1_score, 2)],
-                ["ROC AUC", m.roc_auc != null ? formatPercent(m.roc_auc, 2) : "—"],
-                ["Training samples", m.train_size != null ? formatNumber(m.train_size) : "—"],
-                ["Test samples", m.test_size != null ? formatNumber(m.test_size) : "—"],
+                ["Overall Accuracy", formatPercent(m.accuracy, 2)],
+                ["Alert Precision", formatPercent(m.precision, 2)],
+                ["Risk Detection Rate (Recall)", formatPercent(m.recall, 2)],
+                ["Balance Score (F1)", formatPercent(m.f1_score, 2)],
+                ["Confidence Score (AUC)", m.roc_auc != null ? formatPercent(m.roc_auc, 2) : "—"],
+                ["Records Learned From", m.train_size != null ? formatNumber(m.train_size) : "—"],
+                ["Records Tested On", m.test_size != null ? formatNumber(m.test_size) : "—"],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-center justify-between py-2.5 text-[0.8125rem]">
                   <dt className="text-muted-foreground">{label}</dt>
@@ -346,17 +344,16 @@ export function AnalystModel() {
                 </div>
               ))}
             </dl>
-            <p className="mt-3 text-[0.75rem] leading-relaxed text-muted-foreground">
-              Recall is prioritized: missing an at-risk student is costlier than a false alarm,
-              since every flag routes to a human review.
-            </p>
+            <div className="mt-3 rounded-lg border border-border/60 bg-muted/25 p-3 text-[0.75rem] leading-relaxed text-muted-foreground">
+              <strong className="text-foreground">What to do with this:</strong> EduPredict prioritizes catching at-risk students early — even if a few flags turn out to be false alarms — because every flag is reviewed by a teacher or counselor.
+            </div>
           </CardContent>
         </Card>
       </div>
 
       <Card>
         <CardHeader className="pb-3">
-          <SectionHeader title="Cohort snapshot" description="What the model is scoring" actions={<Users className="size-3.5 text-muted-foreground" />} />
+          <SectionHeader title="Typical Student Averages" description="Average, lowest, and highest values across your active students" actions={<Users className="size-3.5 text-muted-foreground" />} />
         </CardHeader>
         <CardContent className="p-0">
           <CohortTable students={students.data || []} />
@@ -470,9 +467,9 @@ export function AnalystCohorts() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Analysis"
-        title="Cohort comparison"
-        description="Hold two risk groups side by side and see where their distributions actually diverge."
+        eyebrow="School Insights"
+        title="Compare Student Groups"
+        description="Compare at-risk and on-track students side by side to see where attendance, test scores, and GPA differ most."
       />
 
       <Card>

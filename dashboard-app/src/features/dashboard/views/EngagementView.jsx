@@ -23,6 +23,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
 export function AdminFeedbackQueue() {
   const [statusFilter, setStatusFilter] = React.useState("all");
   const feedback = useAsync(
@@ -34,6 +43,7 @@ export function AdminFeedbackQueue() {
   );
   const [busy, setBusy] = React.useState(null);
   const [notes, setNotes] = React.useState({});
+  const [selected, setSelected] = React.useState(null);
   const rows = feedback.data || [];
 
   async function updateItem(item, nextStatus) {
@@ -44,7 +54,8 @@ export function AdminFeedbackQueue() {
         status: nextStatus,
         ...(admin_note ? { admin_note } : {}),
       });
-      toast.success(`Updated to ${nextStatus}`);
+      toast.success(`Marked ${nextStatus.replace("_", " ")} — submitter notified.`);
+      setSelected(null);
       feedback.refresh();
     } catch (error) {
       toast.error(error.message || "Couldn't update feedback.");
@@ -58,6 +69,7 @@ export function AdminFeedbackQueue() {
     try {
       await apiDelete(`/feedback/${item._id}`);
       toast.success("Feedback deleted.");
+      if (selected?._id === item._id) setSelected(null);
       feedback.refresh();
     } catch (error) {
       toast.error(error.message || "Couldn't delete feedback.");
@@ -71,7 +83,7 @@ export function AdminFeedbackQueue() {
       <PageHeader
         eyebrow="Administration"
         title="Help Requests"
-        description="Review user feedback, reply with notes, update status, or remove resolved entries."
+        description="Click any request to read the full message, reply, or update its status. Resolved requests are locked."
       />
       <Card>
         <CardHeader className="pb-3">
@@ -100,65 +112,149 @@ export function AdminFeedbackQueue() {
             <EmptyState title="Queue is clear" description="No feedback matches this filter." className="py-8" />
           ) : null}
           {rows.length > 0 ? (
-            <ul className="divide-y divide-border/50">
-              {rows.map((item) => (
-                <li key={item._id} className="flex flex-col gap-3 py-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-medium">{item.username}</span>
-                      <Badge variant="outline" className="capitalize">{item.category}</Badge>
-                      <Badge variant={item.status === "resolved" ? "secondary" : "default"} className="capitalize">
-                        {item.status || "open"}
-                      </Badge>
-                      <span className="text-[0.6875rem] text-muted-foreground">
-                        {item.role} · {formatDateTime(item.created_at)}
-                      </span>
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      disabled={busy === item._id}
-                      onClick={() => deleteItem(item)}
-                      className="text-destructive hover:text-destructive"
-                    >
-                      <Trash2 className="mr-1 h-3.5 w-3.5" />
-                      Delete
-                    </Button>
-                  </div>
-                  <p className="whitespace-pre-wrap text-sm text-muted-foreground">{item.message}</p>
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                    <Input
-                      className="h-8 text-xs"
-                      placeholder="Add admin reply / resolution note..."
-                      value={notes[item._id] ?? item.admin_note ?? ""}
-                      onChange={(e) => setNotes((prev) => ({ ...prev, [item._id]: e.target.value }))}
-                    />
-                    <div className="flex shrink-0 gap-1.5">
+            <div className="space-y-3">
+              {rows.map((item) => {
+                const isResolved = item.status === "resolved";
+                return (
+                  <div
+                    key={item._id}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelected(item)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelected(item);
+                      }
+                    }}
+                    className={`cursor-pointer rounded-xl border p-4 transition ${
+                      isResolved
+                        ? "border-border/50 bg-muted/20 opacity-60"
+                        : "border-primary/40 bg-primary/5 hover:border-primary/70"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-semibold">{item.username}</span>
+                        <Badge variant="outline" className="capitalize">{item.category}</Badge>
+                        <Badge variant={isResolved ? "secondary" : "default"} className="capitalize">
+                          {(item.status || "open").replace("_", " ")}
+                        </Badge>
+                        <span className="text-[0.6875rem] text-muted-foreground">
+                          {item.role} · {formatDateTime(item.created_at)}
+                        </span>
+                      </div>
                       <Button
-                        variant="outline"
+                        variant="ghost"
                         size="sm"
                         disabled={busy === item._id}
-                        onClick={() => updateItem(item, "in_progress")}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          deleteItem(item);
+                        }}
+                        className="text-destructive hover:text-destructive"
                       >
-                        In Progress
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        disabled={busy === item._id}
-                        onClick={() => updateItem(item, "resolved")}
-                      >
-                        {busy === item._id ? <Loader2 className="mr-1 size-3.5 animate-spin" /> : <Check className="mr-1 size-3.5" />}
-                        Resolve
+                        <Trash2 className="mr-1 h-3.5 w-3.5" />
+                        Delete
                       </Button>
                     </div>
+                    <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{item.message}</p>
+                    {item.admin_note && (
+                      <p className="mt-2 text-xs text-primary">
+                        Admin reply: {item.admin_note}
+                      </p>
+                    )}
                   </div>
-                </li>
-              ))}
-            </ul>
+                );
+              })}
+            </div>
           ) : null}
         </CardContent>
       </Card>
+
+      <Dialog open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              Help Request
+              {selected && (
+                <Badge variant={selected.status === "resolved" ? "secondary" : "default"} className="capitalize">
+                  {(selected.status || "open").replace("_", " ")}
+                </Badge>
+              )}
+            </DialogTitle>
+            <DialogDescription>
+              {selected ? `${selected.username} (${selected.role}) · ${formatDateTime(selected.created_at)}` : ""}
+            </DialogDescription>
+          </DialogHeader>
+          {selected && (
+            <div className="space-y-4 text-sm">
+              <div className="grid grid-cols-2 gap-3 rounded-lg border p-3 text-xs">
+                <div>
+                  <span className="text-muted-foreground">Submitted by</span>
+                  <p className="font-mono font-medium">@{selected.username}</p>
+                </div>
+                <div>
+                  <span className="text-muted-foreground">Category</span>
+                  <p className="font-medium capitalize">{selected.category}</p>
+                </div>
+                <div className="col-span-2">
+                  <span className="text-muted-foreground">Full Message</span>
+                  <p className="mt-1 whitespace-pre-wrap text-sm text-foreground">{selected.message}</p>
+                </div>
+              </div>
+
+              {selected.status === "resolved" ? (
+                <div className="rounded-lg border border-border/60 bg-muted/30 p-3 text-xs text-muted-foreground">
+                  This request is <strong>Resolved</strong> and locked. Its status can no longer be changed.
+                  {selected.admin_note && (
+                    <p className="mt-2 text-foreground">
+                      <strong>Admin reply:</strong> {selected.admin_note}
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <label className="text-xs font-medium text-muted-foreground" htmlFor="fb-admin-note">
+                    Admin Reply / Resolution Note
+                  </label>
+                  <Textarea
+                    id="fb-admin-note"
+                    rows={3}
+                    placeholder="Write a helpful reply for the user..."
+                    value={notes[selected._id] ?? selected.admin_note ?? ""}
+                    onChange={(e) => setNotes((prev) => ({ ...prev, [selected._id]: e.target.value }))}
+                  />
+                </div>
+              )}
+
+              <DialogFooter className="flex flex-wrap gap-2">
+                <Button variant="outline" onClick={() => setSelected(null)}>
+                  Close
+                </Button>
+                {selected.status !== "resolved" && (
+                  <>
+                    <Button
+                      variant="outline"
+                      disabled={busy === selected._id}
+                      onClick={() => updateItem(selected, "in_progress")}
+                    >
+                      In Progress
+                    </Button>
+                    <Button
+                      disabled={busy === selected._id}
+                      onClick={() => updateItem(selected, "resolved")}
+                    >
+                      {busy === selected._id ? <Loader2 className="mr-1 size-3.5 animate-spin" /> : <Check className="mr-1 size-3.5" />}
+                      Resolve
+                    </Button>
+                  </>
+                )}
+              </DialogFooter>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -611,10 +611,27 @@ body.ep-ws-portal :is(
   box-shadow: var(--ep-shadow-hover), var(--ep-rim);
   font-family: var(--ep-font-sans);
 }
+body.ep-ws-portal [role="dialog"],
+body.ep-ws-portal [role="alertdialog"] {
+  padding: 24px;
+  gap: 16px;
+}
 body.ep-ws-portal [role="dialog"] h2,
 body.ep-ws-portal [role="alertdialog"] h2 {
   font-family: var(--ep-font-display);
   letter-spacing: -0.03em;
+  line-height: 1.25;
+  padding-right: 28px;
+}
+body.ep-ws-portal [role="dialog"] label,
+body.ep-ws-portal [role="alertdialog"] label {
+  display: block;
+  line-height: 1.35;
+}
+body.ep-ws-portal [role="dialog"] p,
+body.ep-ws-portal [role="alertdialog"] p {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 body.ep-ws-portal :is([role="menuitem"], [role="option"], [role="menuitemcheckbox"], [role="menuitemradio"])[data-highlighted],
 body.ep-ws-portal [role="option"][data-state="checked"] {

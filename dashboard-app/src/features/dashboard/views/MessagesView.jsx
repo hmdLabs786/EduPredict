@@ -55,6 +55,59 @@ export function WhatsAppMessages({ user, institutionId }) {
   const [directOpen, setDirectOpen] = React.useState(false);
   const [directRecipient, setDirectRecipient] = React.useState("");
 
+  const useUserSuggestions = (rawQuery, active) => {
+    const [items, setItems] = React.useState([]);
+    const [searching, setSearching] = React.useState(false);
+    React.useEffect(() => {
+      if (!active) {
+        setItems([]);
+        return undefined;
+      }
+      let cancelled = false;
+      const timer = window.setTimeout(async () => {
+        setSearching(true);
+        try {
+          const params = new URLSearchParams();
+          if (rawQuery.trim()) params.set("q", rawQuery.trim());
+          if (isAdmin && institutionId) params.set("institution_id", institutionId);
+          const res = await apiGet(`/messages/users?${params.toString()}`);
+          if (!cancelled) setItems(res.users || []);
+        } catch {
+          if (!cancelled) setItems([]);
+        } finally {
+          if (!cancelled) setSearching(false);
+        }
+      }, 180);
+      return () => {
+        cancelled = true;
+        window.clearTimeout(timer);
+      };
+    }, [rawQuery, active]);
+    return { items, searching };
+  };
+
+  const lastGroupToken = React.useMemo(() => {
+    const parts = newGroupMembers.split(",");
+    return (parts[parts.length - 1] || "").trim();
+  }, [newGroupMembers]);
+
+  const directSuggestions = useUserSuggestions(directRecipient, directOpen);
+  const groupSuggestions = useUserSuggestions(lastGroupToken, createOpen);
+  const memberSuggestions = useUserSuggestions(memberInput, membersOpen);
+
+  const appendGroupMember = (username) => {
+    const existing = newGroupMembers
+      .split(",")
+      .map((m) => m.trim())
+      .filter(Boolean);
+    const endsWithComma = newGroupMembers.trim().endsWith(",");
+    const base = !endsWithComma && existing.length > 0 && lastGroupToken ? existing.slice(0, -1) : existing;
+    if (!base.some((m) => m.toLowerCase() === username.toLowerCase())) {
+      base.push(username);
+    }
+    setNewGroupMembers(`${base.join(", ")}, `);
+  };
+
   const loadLists = React.useCallback(async () => {
     setLoading(true);
     try {
@@ -482,7 +535,13 @@ export function WhatsAppMessages({ user, institutionId }) {
                 id="grp-members"
                 value={newGroupMembers}
                 onChange={(e) => setNewGroupMembers(e.target.value)}
-                placeholder="STU1000, STU1001, STU1003"
+                placeholder="Type a name or ID, e.g. STU1000"
+              />
+              <SuggestionList
+                items={groupSuggestions.items}
+                searching={groupSuggestions.searching}
+                onSelect={(u) => appendGroupMember(u.username)}
+                emptyLabel="No matching users found."
               />
             </div>
             <DialogFooter>
@@ -499,16 +558,26 @@ export function WhatsAppMessages({ user, institutionId }) {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Group Members — {activeGroup?.name}</DialogTitle>
-            <DialogDescription>Add or remove students from this group.</DialogDescription>
+            <DialogDescription>Search and add or remove students from this group.</DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleAddMember} className="flex gap-2">
-            <Input
-              value={memberInput}
-              onChange={(e) => setMemberInput(e.target.value)}
-              placeholder="Enter student username (e.g. STU1000)"
+          <div className="space-y-2">
+            <form onSubmit={handleAddMember} className="flex gap-2">
+              <Input
+                value={memberInput}
+                onChange={(e) => setMemberInput(e.target.value)}
+                placeholder="Search name or ID (e.g. STU1000)"
+              />
+              <Button type="submit">Add</Button>
+            </form>
+            <SuggestionList
+              items={memberSuggestions.items.filter(
+                (u) => !(activeGroup?.members || []).some((m) => m.toLowerCase() === u.username.toLowerCase())
+              )}
+              searching={memberSuggestions.searching}
+              onSelect={(u) => setMemberInput(u.username)}
+              emptyLabel="No more matching users to add."
             />
-            <Button type="submit">Add</Button>
-          </form>
+          </div>
           <div className="max-h-56 space-y-2 overflow-y-auto pt-2">
             {(activeGroup?.members || []).map((m) => (
               <div key={m} className="flex items-center justify-between rounded-lg border px-3 py-2 text-sm">
@@ -528,7 +597,7 @@ export function WhatsAppMessages({ user, institutionId }) {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>New Direct Chat</DialogTitle>
-            <DialogDescription>Enter a username (e.g. teacher, STU1000, admin) to message.</DialogDescription>
+            <DialogDescription>Search by name, ID, or username to start a direct message.</DialogDescription>
           </DialogHeader>
           <form
             onSubmit={(e) => {
@@ -542,12 +611,25 @@ export function WhatsAppMessages({ user, institutionId }) {
             }}
             className="space-y-4"
           >
-            <Input
-              value={directRecipient}
-              onChange={(e) => setDirectRecipient(e.target.value)}
-              placeholder="Username..."
-              required
-            />
+            <div className="space-y-2">
+              <Input
+                value={directRecipient}
+                onChange={(e) => setDirectRecipient(e.target.value)}
+                placeholder="Search name, ID, or username..."
+                required
+              />
+              <SuggestionList
+                items={directSuggestions.items}
+                searching={directSuggestions.searching}
+                onSelect={(u) => {
+                  setDirectRecipient("");
+                  setDirectOpen(false);
+                  setTab("direct");
+                  selectPeer(u.username);
+                }}
+                emptyLabel="No matching users found."
+              />
+            </div>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setDirectOpen(false)}>
                 Cancel
@@ -557,6 +639,36 @@ export function WhatsAppMessages({ user, institutionId }) {
           </form>
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+function SuggestionList({ items, searching, onSelect, emptyLabel }) {
+  if (searching && items.length === 0) {
+    return <p className="text-[0.6875rem] text-muted-foreground">Searching users…</p>;
+  }
+  if (items.length === 0) {
+    return <p className="text-[0.6875rem] text-muted-foreground">{emptyLabel}</p>;
+  }
+  return (
+    <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-lg border border-border/60 bg-muted/20 p-2">
+      {items.map((u) => (
+        <button
+          key={u.username}
+          type="button"
+          onClick={() => onSelect(u)}
+          className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/70 px-2.5 py-1 text-[0.6875rem] transition hover:border-primary/60 hover:bg-primary/10"
+        >
+          <span className="font-medium">{u.full_name || u.username}</span>
+          <span className="font-mono text-[0.625rem] text-muted-foreground">@{u.username}</span>
+          <Badge variant="outline" className="px-1 py-0 text-[0.5625rem] capitalize">
+            {u.role}
+          </Badge>
+          {u.class_name ? (
+            <span className="text-[0.625rem] text-muted-foreground">· {u.class_name}</span>
+          ) : null}
+        </button>
+      ))}
     </div>
   );
 }

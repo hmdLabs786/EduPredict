@@ -82,6 +82,7 @@ export function TeacherRoster() {
   const [savingStudent, setSavingStudent] = React.useState(false);
   const [deletingStudent, setDeletingStudent] = React.useState(null);
   const [deletePending, setDeletePending] = React.useState(false);
+  const [detailStudent, setDetailStudent] = React.useState(null);
 
   React.useEffect(() => {
     const timer = window.setTimeout(() => setDebounced(search.trim()), 300);
@@ -243,7 +244,8 @@ export function TeacherRoster() {
                       <TableRow
                         key={student.student_id}
                         data-selected={isSelected || undefined}
-                        className={isSelected ? "bg-accent/50" : undefined}
+                        onClick={() => setDetailStudent(student)}
+                        className={`cursor-pointer ${isSelected ? "bg-accent/50" : "hover:bg-accent/30"}`}
                       >
                         <TableCell>
                           <div className="font-mono text-[0.8125rem]">{student.student_id}</div>
@@ -261,7 +263,7 @@ export function TeacherRoster() {
                           {student.previous_semester_gpa != null ? formatNumber(student.previous_semester_gpa, 2) : "—"}
                         </TableCell>
                         <TableCell className="text-right">
-                          <div className="flex justify-end gap-1">
+                          <div className="flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
                             <Button
                               variant="outline"
                               size="sm"
@@ -350,14 +352,114 @@ export function TeacherRoster() {
       <Card className="mt-2">
         <CardHeader className="pb-2">
           <SectionHeader
-            title="Pathway predictors"
-            description="Field, university and CGPA-trend models — useful in one-to-one guidance sessions"
+            title="What-If Calculators"
+            description="Simple classroom tools to test how grades, attendance, or study habits affect next-step outcomes during student check-ins."
           />
         </CardHeader>
         <CardContent className="pt-2">
           <PredictorSuite />
         </CardContent>
       </Card>
+
+      <Dialog
+        open={Boolean(detailStudent)}
+        onOpenChange={(open) => {
+          if (!open) setDetailStudent(null);
+        }}
+      >
+        <DialogContent className="max-h-[85vh] max-w-xl overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex flex-wrap items-center gap-2">
+              {detailStudent?.full_name || detailStudent?.student_id}
+              {detailStudent ? (
+                <RiskBadge risk={detailStudent.dropout_risk === 1 ? "High Risk" : "Safe"} />
+              ) : null}
+            </DialogTitle>
+            <DialogDescription>
+              {detailStudent
+                ? `${detailStudent.student_id}${detailStudent.class_name ? ` · ${detailStudent.class_name}` : ""}${detailStudent.institution_id ? ` · ${detailStudent.institution_id}` : ""}`
+                : ""}
+            </DialogDescription>
+          </DialogHeader>
+          {detailStudent ? (
+            <div className="space-y-4 text-sm">
+              <div className="grid grid-cols-2 gap-3 rounded-lg border border-border/70 bg-muted/20 p-3.5 text-xs">
+                <div>
+                  <span className="text-muted-foreground">Institution</span>
+                  <p className="mt-0.5 font-medium">
+                    {detailStudent.institution_name || detailStudent.institution_id || "—"}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-muted-foreground">Class</span>
+                  <p className="mt-0.5 font-medium">{detailStudent.class_name || "—"}</p>
+                </div>
+                <div>
+                  <span className="text-muted-foreground">Assigned Teacher</span>
+                  <p className="mt-0.5 font-medium">
+                    {detailStudent.teacher_name || detailStudent.teacher_username || "—"}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-muted-foreground">Age / Gender</span>
+                  <p className="mt-0.5 font-medium">
+                    {detailStudent.age ?? "—"} / {detailStudent.gender || "—"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {[
+                  ["Attendance", detailStudent.attendance_rate != null ? `${formatNumber(detailStudent.attendance_rate, 1)}%` : "—"],
+                  ["Avg Test Score", detailStudent.avg_test_score != null ? formatNumber(detailStudent.avg_test_score, 1) : "—"],
+                  ["Previous GPA", detailStudent.previous_semester_gpa != null ? formatNumber(detailStudent.previous_semester_gpa, 2) : "—"],
+                  ["Assignments", detailStudent.assignments_submitted_pct != null ? `${formatNumber(detailStudent.assignments_submitted_pct, 0)}%` : "—"],
+                  ["Study Hrs / Wk", detailStudent.study_hours_per_week != null ? formatNumber(detailStudent.study_hours_per_week, 1) : "—"],
+                  ["LMS Logins / Wk", detailStudent.lms_login_frequency_per_week != null ? formatNumber(detailStudent.lms_login_frequency_per_week, 0) : "—"],
+                ].map(([label, value]) => (
+                  <div key={label} className="rounded-lg border border-border/60 p-3">
+                    <div className="text-[0.6875rem] text-muted-foreground">{label}</div>
+                    <div className="mt-1 font-mono text-base font-semibold tnum">{value}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-lg border border-border/60 bg-muted/20 p-3 text-xs text-muted-foreground">
+                {detailStudent.dropout_risk === 1
+                  ? "This student is currently flagged as needing extra attention. Consider a short 1-on-1 check-in or running a live risk check below."
+                  : "This student is currently on track based on their latest recorded attendance, test scores, and assignments."}
+              </div>
+
+              <DialogFooter className="flex flex-wrap gap-2">
+                <Button variant="outline" onClick={() => setDetailStudent(null)}>
+                  Close
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    const target = detailStudent;
+                    setDetailStudent(null);
+                    openStudentEditor(target);
+                  }}
+                >
+                  <Pencil className="mr-1.5 size-3.5" />
+                  Edit Record
+                </Button>
+                <Button
+                  onClick={() => {
+                    const target = detailStudent;
+                    setDetailStudent(null);
+                    selectStudentForPrediction(target);
+                  }}
+                >
+                  <Sparkles className="mr-1.5 size-3.5" />
+                  Run Risk Check
+                </Button>
+              </DialogFooter>
+            </div>
+          ) : null}
+        </DialogContent>
+      </Dialog>
 
       <Dialog
         open={Boolean(editingStudent)}
@@ -562,9 +664,9 @@ export function TeacherPredictors() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Teaching"
-        title="Pathway predictors"
-        description="Estimate likely fields, universities and next-semester GPA from a student's current numbers."
+        eyebrow="Teaching Tools"
+        title="What-If Calculators"
+        description="Use these quick calculators to explore how a student's grades, attendance, and study habits could shape their next college, university, or GPA outcome."
       />
       <Card>
         <CardContent className="pt-5">

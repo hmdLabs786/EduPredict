@@ -23,6 +23,16 @@ import {
   X,
 } from "lucide-react";
 import { useTheme } from "../lib/theme";
+import { apiGet } from "../lib/api";
+import { Button } from "./ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "./ui/dialog";
 import "../styles/workspace-glass.css";
 
 export const ROLE_LABEL = {
@@ -51,7 +61,6 @@ export const ROLE_NAV = {
   ],
   student: [
     { id: "overview", label: "Home Dashboard", icon: GraduationCap, group: "Workspace" },
-    { id: "goal", label: "Goals & Badges", icon: Compass, group: "Workspace" },
     { id: "predictors", label: "What-If Calculators", icon: LineChart, group: "Workspace" },
     { id: "messages", label: "Messages", icon: MessageSquare, group: "Communication" },
     { id: "notifications", label: "Notifications", icon: Bell, group: "Communication" },
@@ -142,6 +151,25 @@ export function AppShell({
   onSwitchInstitution,
 }) {
   const [navOpen, setNavOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
+  const [userInstName, setUserInstName] = useState("");
+  const userInstId = user?.institution_id || user?.school_id || "";
+
+  useEffect(() => {
+    if (!userInstId || user?.role === "admin") return;
+    let active = true;
+    apiGet(`/institutions?search=${encodeURIComponent(userInstId)}`)
+      .then((res) => {
+        if (!active) return;
+        const match = (res.institutions || []).find((i) => i.institution_id === userInstId);
+        if (match?.name) setUserInstName(match.name);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [userInstId, user?.role]);
 
   const themeCtx = useTheme() || {};
   const rawTheme = themeCtx.resolvedTheme || themeCtx.theme || "dark";
@@ -299,7 +327,11 @@ export function AppShell({
               </span>
             </div>
           </div>
-          <button type="button" className="ep-ws-signout" onClick={onLogout}>
+          <button
+            type="button"
+            className="ep-ws-signout"
+            onClick={() => setLogoutConfirmOpen(true)}
+          >
             <LogOut size={15} aria-hidden="true" />
             <span>Sign out</span>
           </button>
@@ -337,7 +369,7 @@ export function AppShell({
           </nav>
 
           <div className="ep-ws-top-actions">
-            {role === "admin" && selectedInstitution && (
+            {role === "admin" && selectedInstitution ? (
               <div className="flex items-center gap-2">
                 <span className="ep-pill ep-pill-info flex items-center gap-1.5">
                   <Building2 size={12} aria-hidden="true" />
@@ -355,7 +387,14 @@ export function AppShell({
                   </button>
                 )}
               </div>
-            )}
+            ) : userInstId ? (
+              <span className="ep-pill ep-pill-info flex items-center gap-1.5">
+                <Building2 size={12} aria-hidden="true" />
+                <span>
+                  {userInstName ? `${userInstName} · ${userInstId}` : userInstId}
+                </span>
+              </span>
+            ) : null}
             <span className="ep-pill ep-pill-info ep-ws-role-pill">{roleLabel}</span>
 
             <span className="ep-ws-live" data-live={isLive ? "true" : "false"} role="status">
@@ -390,9 +429,60 @@ export function AppShell({
               {isDark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
 
-            <span className="ep-ws-avatar ep-ws-avatar-sm" title={displayName} aria-label={`Signed in as ${displayName}`}>
-              {initialsOf(displayName)}
-            </span>
+            <div className="relative">
+              <button
+                type="button"
+                className="ep-ws-avatar ep-ws-avatar-sm cursor-pointer border-0"
+                title={displayName}
+                aria-label={`Account menu for ${displayName}`}
+                aria-expanded={profileOpen}
+                onClick={() => setProfileOpen((v) => !v)}
+              >
+                {initialsOf(displayName)}
+              </button>
+              {profileOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => setProfileOpen(false)}
+                  />
+                  <div className="ep-glass absolute right-0 top-11 z-50 w-64 rounded-xl border border-border/70 p-4 shadow-xl">
+                    <div className="space-y-1 border-b border-border/50 pb-3">
+                      <p className="truncate text-sm font-semibold">{displayName}</p>
+                      <p className="truncate text-xs text-muted-foreground">{roleLabel}</p>
+                      <p className="truncate font-mono text-[11px] text-muted-foreground">
+                        @{user?.username}
+                        {user?.student_id ? ` · ${user.student_id}` : user?.staff_id ? ` · ${user.staff_id}` : ""}
+                      </p>
+                    </div>
+                    <div className="mt-3 flex flex-col gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setProfileOpen(false);
+                          openSettings();
+                        }}
+                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium hover:bg-muted/60"
+                      >
+                        <Settings size={14} />
+                        Settings &amp; Security
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setProfileOpen(false);
+                          setLogoutConfirmOpen(true);
+                        }}
+                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-rose-400 hover:bg-rose-500/10"
+                      >
+                        <LogOut size={14} />
+                        Sign Out
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </header>
 
@@ -405,6 +495,31 @@ export function AppShell({
           <p>Built by Muhammad Habban Madani · © 2026 EduPredict</p>
         </footer>
       </div>
+
+      <Dialog open={logoutConfirmOpen} onOpenChange={setLogoutConfirmOpen}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle>Sign out?</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to sign out of your EduPredict session?
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2">
+            <Button variant="outline" onClick={() => setLogoutConfirmOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={() => {
+                setLogoutConfirmOpen(false);
+                if (typeof onLogout === "function") onLogout();
+              }}
+            >
+              Yes, Sign Out
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

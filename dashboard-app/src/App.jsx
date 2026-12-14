@@ -67,10 +67,16 @@ function AppShell() {
     async function onSignOut() {
       try {
         await apiPost("/auth/logout");
-        setUser(null);
-        setScreen("landing");
       } catch (error) {
-        toast.error(error.message || "Couldn't sign out. Try again.");
+        toast.error(error.message || "Couldn't sign out cleanly — clearing local session.");
+      } finally {
+        setAuthenticated(false);
+        setUser(null);
+        setSessionExpired(false);
+        setScreen("landing");
+        if (typeof window !== "undefined") {
+          window.history.replaceState(null, "", "/");
+        }
       }
     }
     window.addEventListener("ep:session-expired", onSessionExpired);

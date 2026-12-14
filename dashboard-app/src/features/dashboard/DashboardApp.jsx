@@ -135,7 +135,6 @@ function SectionView({ role, section, user, onNavigate, onUnreadChange, institut
   }
   if (role === "student") {
     if (section === "predictors") return <StudentPredictors />;
-    if (section === "goal") return <StudentGoals user={user} />;
     return <StudentOverview user={user} />;
   }
   if (role === "analyst") {

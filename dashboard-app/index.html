@@ -16,9 +16,18 @@
         z-index: 9999;
         display: grid;
         place-items: center;
-        background: oklch(0.152 0.004 110);
-        color: oklch(0.945 0.006 100);
-        font-family: ui-sans-serif, system-ui, sans-serif;
+        background: #0d1526;
+        color: #f2f5fb;
+        font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: light) {
+        #splash {
+          background: #e7e4dc;
+          color: #182030;
+        }
+        .splash-message {
+          color: #4e596e;
+        }
       }
       .splash-content {
         display: flex;
@@ -32,44 +41,31 @@
         display: flex;
         align-items: center;
         gap: 0.75rem;
-        font-size: 1.5rem;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 1.65rem;
         font-weight: 600;
-        letter-spacing: -0.04em;
+        letter-spacing: -0.03em;
       }
       .splash-wordmark span {
-        color: oklch(0.905 0.166 118);
+        color: #3b82f6;
       }
-      .splash-mark {
-        display: flex;
-        width: 2rem;
-        height: 2rem;
-        align-items: end;
-        justify-content: center;
-        gap: 0.2rem;
-        padding: 0.4rem;
-        border-radius: 0.6rem;
-        background: oklch(0.905 0.166 118);
+      .splash-crest {
+        width: 2.25rem;
+        height: 2.25rem;
+        color: #3b82f6;
       }
-      .splash-mark i {
-        width: 0.2rem;
-        border-radius: 1rem;
-        background: oklch(0.175 0.02 120);
-      }
-      .splash-mark i:nth-child(1) { height: 0.45rem; opacity: 0.55; }
-      .splash-mark i:nth-child(2) { height: 0.7rem; opacity: 0.78; }
-      .splash-mark i:nth-child(3) { height: 1rem; }
       .splash-spinner {
         width: 1.5rem;
         height: 1.5rem;
-        border: 2px solid oklch(0.905 0.166 118 / 25%);
-        border-top-color: oklch(0.905 0.166 118);
+        border: 2px solid rgba(59, 130, 246, 0.25);
+        border-top-color: #3b82f6;
         border-radius: 50%;
         animation: splash-spin 0.8s linear infinite;
       }
       .splash-message {
         max-width: 24rem;
         min-height: 1.25rem;
-        color: oklch(0.66 0.01 100);
+        color: #a5b2cc;
         font-size: 0.875rem;
       }
       @keyframes splash-spin {
@@ -84,7 +80,12 @@
     <div id="splash" role="status" aria-live="polite">
       <div class="splash-content">
         <div class="splash-wordmark">
-          <div class="splash-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+          <svg class="splash-crest" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <path d="M15 2 L27 8.5 V21.5 L15 28 L3 21.5 V8.5 Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="none" opacity="0.55" />
+            <path d="M15 8 L21 11.3 V17.7 L15 21 L9 17.7 V11.3 Z" fill="currentColor" opacity="0.9" />
+            <path d="M15 11.3 V21" stroke="#0d1526" stroke-width="1.1" />
+            <path d="M9.6 14.2 L20.4 14.2" stroke="#0d1526" stroke-width="1.1" />
+          </svg>
           <div>Edu<span>Predict</span></div>
         </div>
         <div class="splash-spinner" aria-hidden="true"></div>
