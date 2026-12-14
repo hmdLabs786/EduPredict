@@ -832,20 +832,24 @@ body.ep-ws-portal [role="option"][data-state="checked"] {
 }
 .ep-ws-avatar-sm { width: 34px; height: 34px; font-size: 0.74rem; }
 
-.ep-ws-profile-menu-wrap {
+.ep-workspace .ep-ws-profile-menu-wrap {
   position: relative;
   display: inline-flex;
   align-items: center;
 }
-.ep-ws-profile-popover {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  width: 240px;
-  z-index: 80;
-  border-radius: 16px;
+.ep-workspace .ep-ws-profile-popover {
+  position: absolute !important;
+  top: calc(100% + 12px) !important;
+  right: 0 !important;
+  width: 248px;
+  z-index: 90;
+  border-radius: 18px;
   padding: 14px;
   border: 1px solid var(--ep-border-strong);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
   box-shadow: var(--ep-shadow-hover), var(--ep-rim);
 }
 
@@ -868,6 +872,7 @@ body.ep-ws-portal [role="option"][data-state="checked"] {
   margin: 16px clamp(14px, 2.5vw, 28px) 0;
   padding: 8px 10px 8px 16px;
   border-radius: 999px;
+  overflow: visible;
 }
 .ep-ws-crumbs { flex: 1; min-width: 0; }
 .ep-ws-crumbs ol { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; min-width: 0; }

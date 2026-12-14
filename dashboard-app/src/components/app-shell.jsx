@@ -462,7 +462,7 @@ export function AppShell({
                 {initialsOf(displayName)}
               </button>
               {profileOpen && (
-                <div className="ep-ws-profile-popover ep-glass" role="menu" aria-label="Account menu">
+                <div className="ep-ws-profile-popover" role="menu" aria-label="Account menu">
                   <div className="space-y-1 border-b border-border/50 pb-3">
                     <p className="truncate text-sm font-semibold">{displayName}</p>
                     <p className="truncate text-xs text-muted-foreground">{roleLabel}</p>
