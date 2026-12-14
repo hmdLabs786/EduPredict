@@ -93,7 +93,7 @@ export function exportToCsv(filename, rows) {
   URL.revokeObjectURL(url);
 }
 
-/** Fetch wrapper that tracks loading/error state for a single resource. */
+
 export async function safeGet(path) {
   try {
     return { data: await apiGet(path), error: null };

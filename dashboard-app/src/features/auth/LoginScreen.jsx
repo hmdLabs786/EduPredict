@@ -519,7 +519,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
   return (
     <div className={`ep-root lg-root ${themeClass}`}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        @import url('https:
 
         .ep-root {
           --ep-radius-sm: 10px;
@@ -532,7 +532,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
           --ep-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
         }
 
-        /* ===== Midnight Navy-Slate Liquid Glass (dark) ===== */
+        
         .ep-theme-dark {
           color-scheme: dark;
           --ep-bg: #0D1526;
@@ -579,7 +579,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
             inset 0 0 30px rgba(255, 255, 255, 0.03);
         }
 
-        /* ===== Warm Alabaster / Sandstone Mist Glass (light) ===== */
+        
         .ep-theme-light {
           color-scheme: light;
           --ep-bg: #E7E4DC;
@@ -644,7 +644,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
         .ep-root * { box-sizing: border-box; }
         .ep-mono { font-family: var(--ep-font-mono); font-variant-numeric: tabular-nums; }
 
-        /* ===== Custom scrollbar (matches LandingPage) ===== */
+        
         html:has(.ep-theme-dark) {
           --ep-sb-thumb: rgba(96, 165, 250, 0.38);
           --ep-sb-thumb-hover: rgba(96, 165, 250, 0.72);
@@ -683,7 +683,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
           }
         }
 
-        /* ---------- liquid glass core ---------- */
+        
         .ep-glass {
           position: relative;
           isolation: isolate;
@@ -726,7 +726,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
           background: radial-gradient(var(--ep-spot-r, 380px) circle at var(--mx, 50%) var(--my, 0%), var(--ep-spot), transparent 62%);
         }
 
-        /* ---------- hover elevation (transform only; skipped on touch) ---------- */
+        
         .ep-lift {
           transition:
             transform 0.5s var(--ep-spring),
@@ -743,7 +743,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
           .ep-glass.ep-lift:hover { box-shadow: var(--ep-shadow-hover), var(--ep-insets); }
         }
 
-        /* ---------- shared controls ---------- */
+        
         .ep-nav-brand {
           display: flex;
           align-items: center;
@@ -826,9 +826,9 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
           outline-offset: 2px;
         }
 
-        /* ===================== LOGIN SCREEN ===================== */
+        
 
-        /* ---------- ambient aurora (fixed, transform-only drift) ---------- */
+        
         .lg-aurora {
           position: fixed;
           inset: 0;
@@ -850,7 +850,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
         @keyframes lg-drift-b { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-6vw, 7vh, 0) scale(1.06); } }
         @keyframes lg-drift-c { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(5vw, -6vh, 0) scale(1.1); } }
 
-        /* ---------- shell ---------- */
+        
         .lg-shell {
           position: relative;
           z-index: 1;
@@ -882,7 +882,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
           padding: clamp(24px, 5vw, 56px) 0;
         }
 
-        /* ---------- asymmetrical two-column layout (max-w-5xl) ---------- */
+        
         .lg-grid {
           width: 100%;
           max-width: 1024px;
@@ -934,7 +934,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
           color: var(--ep-cobalt);
         }
 
-        /* ---------- auth console ---------- */
+        
         .lg-console { padding: clamp(22px, 3.2vw, 32px); animation: lg-rise 0.5s var(--ep-ease) both; --ep-spot-r: 420px; min-width: 0; }
 
         .lg-seg {
@@ -994,7 +994,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
         @keyframes lg-form-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes lg-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* ---------- inputs ---------- */
+        
         .lg-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
         .lg-field-in { animation: lg-form-in 0.35s var(--ep-ease) both; }
         .lg-label-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -1075,7 +1075,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
         .lg-row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
         .lg-row-1 { grid-template-columns: minmax(0, 1fr); }
 
-        /* ---------- rule hint ---------- */
+        
         .lg-rules { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 2px; }
         .lg-rule {
           display: inline-flex;
@@ -1096,7 +1096,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
           border-color: color-mix(in srgb, var(--ep-safe) 40%, transparent);
         }
 
-        /* ---------- role selector ---------- */
+        
         .lg-roles-wrap { display: flex; flex-direction: column; gap: 10px; border: none; padding: 0; margin: 0; min-width: 0; }
         .lg-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
         .lg-role {
@@ -1158,7 +1158,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
         }
         .lg-admin-note svg { color: var(--ep-cobalt); flex-shrink: 0; margin-top: 2px; }
 
-        /* ---------- banners ---------- */
+        
         .lg-banner {
           display: flex;
           align-items: flex-start;
@@ -1187,7 +1187,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
         .lg-switch { margin: 18px 0 0; text-align: center; font-size: 0.84rem; color: var(--ep-ink-dim); }
         .lg-switch .lg-link { font-size: 0.84rem; }
 
-        /* ---------- forgot-password modal ---------- */
+        
         .lg-modal-backdrop {
           position: fixed;
           inset: 0;
@@ -1260,12 +1260,12 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
         .lg-modal-tip { margin: 16px 0 20px; font-size: 0.8rem; line-height: 1.5; color: var(--ep-ink-dim); }
         .lg-modal-done { width: 100%; }
 
-        /* ---------- footer ---------- */
+        
         .lg-back-short { display: none; }
         .lg-footer { position: relative; z-index: 1; padding: 8px 0 28px; text-align: center; }
         .lg-footer p { margin: 0; font-size: 0.8rem; color: var(--ep-ink-dim); overflow-wrap: break-word; }
 
-        /* ---------- reduced motion ---------- */
+        
         @media (prefers-reduced-motion: reduce) {
           .ep-root *, .ep-root *::before, .ep-root *::after {
             animation-duration: 0.01ms !important;
@@ -1276,13 +1276,13 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
           .lg-orb { animation: none; }
         }
 
-        /* ===================== RESPONSIVE ===================== */
+        
         @media (min-width: 1440px) {
           .lg-topbar { max-width: 1280px; }
           .lg-grid { max-width: 1080px; }
         }
 
-        /* Tablet and below: single column; form comes before the feature pills */
+        
         @media (max-width: 900px) {
           .lg-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; gap: 24px; }
           .lg-left { display: contents; }
