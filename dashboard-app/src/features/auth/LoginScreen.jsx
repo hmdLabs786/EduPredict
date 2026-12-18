@@ -519,7 +519,7 @@ export function LoginScreen({ initialMode = "login", onSuccess, onBack, theme: t
   return (
     <div className={`ep-root lg-root ${themeClass}`}>
       <style>{`
-        @import url('https:
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
         .ep-root {
           --ep-radius-sm: 10px;
