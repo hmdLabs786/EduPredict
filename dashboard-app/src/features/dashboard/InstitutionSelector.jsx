@@ -29,6 +29,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import "@/styles/workspace-glass.css";
+import { SpotlightCard } from "@/components/bits/SpotlightCard";
+import { CountUp } from "@/components/bits/CountUp";
 
 const EMPTY_FORM = {
   institution_id: "",
@@ -268,8 +270,12 @@ export function InstitutionSelector({ user, onSelect, onLogout }) {
               {institutions.map((inst) => {
                 const st = statsMap[inst.institution_id];
                 return (
-                  <div
+                  <SpotlightCard
                     key={inst.institution_id}
+                    theme={resolvedTheme}
+                    spotlightColor={isDark ? "#3b82f6" : "#2457d6"}
+                    intensity={0.14}
+                    borderGlow={0.5}
                     role="button"
                     tabIndex={0}
                     onClick={() => onSelect(inst)}
@@ -330,21 +336,21 @@ export function InstitutionSelector({ user, onSelect, onLogout }) {
                         <div>
                           <div className="flex items-center justify-center gap-1 font-mono text-sm font-semibold">
                             <Users className="h-3.5 w-3.5 text-muted-foreground" />
-                            {st?.total_students ?? 0}
+                            <CountUp to={st?.total_students ?? 0} duration={0.8} />
                           </div>
                           <div className="text-[10px] text-muted-foreground">Students</div>
                         </div>
                         <div>
                           <div className="flex items-center justify-center gap-1 font-mono text-sm font-semibold">
                             <GraduationCap className="h-3.5 w-3.5 text-muted-foreground" />
-                            {st?.total_teachers ?? 0}
+                            <CountUp to={st?.total_teachers ?? 0} duration={0.8} />
                           </div>
                           <div className="text-[10px] text-muted-foreground">Teachers</div>
                         </div>
                         <div>
                           <div className="flex items-center justify-center gap-1 font-mono text-sm font-semibold">
                             <UserCheck className="h-3.5 w-3.5 text-muted-foreground" />
-                            {st?.total_analysts ?? 0}
+                            <CountUp to={st?.total_analysts ?? 0} duration={0.8} />
                           </div>
                           <div className="text-[10px] text-muted-foreground">Analysts</div>
                         </div>
@@ -355,25 +361,33 @@ export function InstitutionSelector({ user, onSelect, onLogout }) {
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                       </div>
                     </div>
-                  </div>
+                  </SpotlightCard>
                 );
               })}
 
-              <button
-                type="button"
-                onClick={openCreate}
-                className="ep-glass ep-lift flex min-h-[230px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border/80 p-6 text-center transition hover:border-primary/60 hover:bg-primary/5"
+              <SpotlightCard
+                theme={resolvedTheme}
+                spotlightColor={isDark ? "#6366f1" : "#4f46e5"}
+                intensity={0.14}
+                borderGlow={0.5}
+                className="ep-glass ep-lift flex min-h-[230px] rounded-2xl border border-dashed border-border/80 transition hover:border-primary/60 hover:bg-primary/5"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border/70 bg-background/40">
-                  <Plus className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <div className="font-semibold">Add Institution</div>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Create a new School, College, or University
-                  </p>
-                </div>
-              </button>
+                <button
+                  type="button"
+                  onClick={openCreate}
+                  className="flex w-full flex-col items-center justify-center gap-3 p-6 text-center"
+                >
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border/70 bg-background/40">
+                    <Plus className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <div className="font-semibold">Add Institution</div>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Create a new School, College, or University
+                    </p>
+                  </div>
+                </button>
+              </SpotlightCard>
             </div>
           )}
         </main>
