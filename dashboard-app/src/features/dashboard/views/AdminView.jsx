@@ -40,12 +40,9 @@ import {
   listStudents,
 } from "@/lib/resources";
 import { useAsync } from "@/lib/use-async";
-import { useTheme } from "@/lib/theme";
 import { formatDateTime, formatNumber } from "@/lib/format";
 import { PageHeader, SectionHeader } from "@/components/page-header";
 import { StatCard, StatGrid } from "@/components/stat-card";
-import { SpotlightCard } from "@/components/bits/SpotlightCard";
-import { CountUp } from "@/components/bits/CountUp";
 import { RiskBadge } from "@/components/risk-badge";
 import { ChartCard, ChartFrame, ChartTooltip, axisTick, gridProps } from "@/components/chart";
 import { EmptyState, ErrorState, LoadingBlock, LoadingCards, LoadingChart } from "@/components/states";
@@ -75,9 +72,6 @@ import {
 } from "@/components/ui/table";
 
 export function AdminOverview({ onNavigate, institutionId }) {
-  const { theme } = useTheme();
-  const activeTheme = theme === "dark" ? "dark" : "light";
-  const spotColor = activeTheme === "dark" ? "#3b82f6" : "#2457d6";
   const q = institutionId ? `?institution_id=${encodeURIComponent(institutionId)}` : "";
   const summary = useAsync(() => apiGet(`/dashboard/summary${q}`), [institutionId]);
   const students = useAsync(() => apiGet(`/students${q}`).then((r) => r.students || []), [institutionId]);
@@ -121,62 +115,30 @@ export function AdminOverview({ onNavigate, institutionId }) {
       <Header />
 
       <StatGrid>
-        <SpotlightCard
-          theme={activeTheme}
-          spotlightColor={spotColor}
-          intensity={0.14}
-          borderGlow={0.5}
-          className="rounded-[var(--radius)]"
-        >
-          <StatCard
-            label="Total Institutions"
-            value={<CountUp to={(institutions.data || []).length} duration={0.9} />}
-            icon={Building2}
-            hint="Schools & universities"
-          />
-        </SpotlightCard>
-        <SpotlightCard
-          theme={activeTheme}
-          spotlightColor={spotColor}
-          intensity={0.14}
-          borderGlow={0.5}
-          className="rounded-[var(--radius)]"
-        >
-          <StatCard
-            label="Total Students"
-            value={<CountUp to={s.total_students || 0} duration={0.9} />}
-            icon={Users}
-            hint={`${formatNumber(s.high_risk_count)} high risk`}
-          />
-        </SpotlightCard>
-        <SpotlightCard
-          theme={activeTheme}
-          spotlightColor={spotColor}
-          intensity={0.14}
-          borderGlow={0.5}
-          className="rounded-[var(--radius)]"
-        >
-          <StatCard
-            label="Total Teachers"
-            value={<CountUp to={(teachers.data || []).length} duration={0.9} />}
-            icon={GraduationCap}
-            hint="Approved faculty"
-          />
-        </SpotlightCard>
-        <SpotlightCard
-          theme={activeTheme}
-          spotlightColor={spotColor}
-          intensity={0.14}
-          borderGlow={0.5}
-          className="rounded-[var(--radius)]"
-        >
-          <StatCard
-            label="Total Analysts"
-            value={<CountUp to={(analysts.data || []).length} duration={0.9} />}
-            icon={UserCheck}
-            hint="Institutional analysts"
-          />
-        </SpotlightCard>
+        <StatCard
+          label="Total Institutions"
+          value={formatNumber((institutions.data || []).length)}
+          icon={Building2}
+          hint="Schools & universities"
+        />
+        <StatCard
+          label="Total Students"
+          value={formatNumber(s.total_students)}
+          icon={Users}
+          hint={`${formatNumber(s.high_risk_count)} high risk`}
+        />
+        <StatCard
+          label="Total Teachers"
+          value={formatNumber((teachers.data || []).length)}
+          icon={GraduationCap}
+          hint="Approved faculty"
+        />
+        <StatCard
+          label="Total Analysts"
+          value={formatNumber((analysts.data || []).length)}
+          icon={UserCheck}
+          hint="Institutional analysts"
+        />
       </StatGrid>
 
       <div className="grid gap-3 lg:grid-cols-3">

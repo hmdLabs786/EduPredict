@@ -25,9 +25,6 @@ import {
   Gauge,
 } from "lucide-react";
 import { useTheme } from "../../lib/theme";
-import { SplitText } from "../../components/bits/SplitText";
-import { SpotlightCard } from "../../components/bits/SpotlightCard";
-import { CountUp } from "../../components/bits/CountUp";
 
 const NAV_LINKS = [
   { id: "capabilities", label: "Capabilities" },
@@ -437,7 +434,7 @@ function Navbar({ onSignIn, onRegister, theme, onToggleTheme }) {
   );
 }
 
-function RiskSimulator({ theme }) {
+function RiskSimulator() {
   const [attendance, setAttendance] = useState(78);
   const [gpa, setGpa] = useState(2.3);
   const [assignment, setAssignment] = useState(68);
@@ -465,6 +462,8 @@ function RiskSimulator({ theme }) {
       const rect = el.getBoundingClientRect();
       const x = pointRef.current.x - rect.left;
       const y = pointRef.current.y - rect.top;
+      el.style.setProperty("--mx", `${x}px`);
+      el.style.setProperty("--my", `${y}px`);
       const px = x / rect.width - 0.5;
       const py = y / rect.height - 0.5;
       el.style.transform = `perspective(1000px) rotateX(${(py * -6).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg)`;
@@ -485,14 +484,10 @@ function RiskSimulator({ theme }) {
   const dash = (score / 100) * circumference;
 
   return (
-    <SpotlightCard
+    <div
       id="simulator"
       ref={cardRef}
-      theme={theme}
-      spotlightColor={theme === "dark" ? "#3b82f6" : "#2457d6"}
-      intensity={0.14}
-      borderGlow={0.5}
-      className="ep-glass ep-sim-card"
+      className="ep-glass ep-spot ep-sim-card"
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
     >
@@ -520,9 +515,7 @@ function RiskSimulator({ theme }) {
           />
         </svg>
         <div className="ep-ring-readout">
-          <span className="ep-mono ep-ring-score">
-            <CountUp from={0} to={score} duration={0.6} trigger="view" />
-          </span>
+          <span className="ep-mono ep-ring-score">{score}</span>
           <span className="ep-ring-sub">risk score / 100</span>
         </div>
       </div>
@@ -545,7 +538,7 @@ function RiskSimulator({ theme }) {
       <div className={`ep-sim-rec ${isAtRisk ? "ep-sim-rec-risk" : "ep-sim-rec-safe"}`}>
         <p>{recommendation}</p>
       </div>
-    </SpotlightCard>
+    </div>
   );
 }
 
@@ -573,27 +566,17 @@ function SimSlider({ label, value, onChange, min, max, step, unit, decimals = 0 
   );
 }
 
-function Hero({ onSignIn, onRegister, theme }) {
+function Hero({ onSignIn, onRegister }) {
   return (
     <section id="top" className="ep-hero">
       <div className="ep-hero-grid">
         <div className="ep-hero-copy">
           <div className="ep-pill ep-pill-neutral ep-animate-rise">
             <Activity size={12} />
-            <span>
-              <CountUp from={0} to={100} duration={0.9} trigger="view" />
-              -Student Cohort Live · Hadoop + Impala + ML
-            </span>
+            <span>100-Student Cohort Live · Hadoop + Impala + ML</span>
           </div>
-          <h1>
-            <SplitText
-              text="Predictive Academic Intelligence - Built to Keep Every Student on Track"
-              effect="rise"
-              splitType="words"
-              delay={40}
-              duration={0.9}
-              trigger="view"
-            />
+          <h1 className="ep-animate-rise ep-delay-1">
+            Predictive Academic Intelligence - Built to Keep Every Student on Track
           </h1>
           <p className="ep-hero-sub ep-animate-rise ep-delay-2">
             EduPredict reads attendance, grades, and coursework the way a watchful advisor would, scores
@@ -611,15 +594,14 @@ function Hero({ onSignIn, onRegister, theme }) {
           </div>
         </div>
         <div className="ep-hero-sim ep-animate-rise ep-delay-2">
-          <RiskSimulator theme={theme} />
+          <RiskSimulator />
         </div>
       </div>
     </section>
   );
 }
 
-function Capabilities({ theme }) {
-  const spotColor = theme === "dark" ? "#3b82f6" : "#2457d6";
+function Capabilities() {
   return (
     <section id="capabilities" className="ep-section">
       <div className="ep-section-head" data-reveal>
@@ -628,15 +610,12 @@ function Capabilities({ theme }) {
       </div>
       <div className="ep-bento">
         {CAPABILITIES.map((c, i) => (
-          <SpotlightCard
+          <div
             key={c.title}
-            theme={theme}
-            spotlightColor={spotColor}
-            intensity={0.14}
-            borderGlow={0.5}
-            className={`ep-glass ep-lift ep-bento-card ep-bento-${c.size}`}
+            className={`ep-glass ep-spot ep-lift ep-bento-card ep-bento-${c.size}`}
             data-reveal
             style={{ "--ep-d": stagger(i) }}
+            {...spot}
           >
             <div className="ep-bento-icon">
               <c.icon size={20} />
@@ -644,7 +623,7 @@ function Capabilities({ theme }) {
             <h3>{c.title}</h3>
             <p>{c.body}</p>
             <span className="ep-mono ep-bento-meta">{c.meta}</span>
-          </SpotlightCard>
+          </div>
         ))}
       </div>
     </section>
@@ -1682,8 +1661,8 @@ export function LandingPage({ onSignIn, onRegister, onLogin, onSignup, theme: th
       <Navbar onSignIn={safeSignIn} onRegister={safeRegister} theme={activeTheme} onToggleTheme={safeToggle} />
 
       <main>
-        <Hero onSignIn={safeSignIn} onRegister={safeRegister} theme={activeTheme} />
-        <Capabilities theme={activeTheme} />
+        <Hero onSignIn={safeSignIn} onRegister={safeRegister} />
+        <Capabilities />
         <RoleWorkspaces />
         <Architecture />
         <CtaBanner onSignIn={safeSignIn} onRegister={safeRegister} />
