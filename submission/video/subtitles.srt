@@ -1,0 +1,31 @@
+1
+00:00:00,300 --> 00:00:05,700
+Welcome to EduPredict, an institution-centric Big Data and Machine Learning academic intelligence platform.
+
+2
+00:00:06,300 --> 00:00:28,580
+Visitors can test the live dropout risk simulator, toggle themes, and sign in or register under their institution.
+
+3
+00:00:29,180 --> 00:00:51,300
+School Admin selects Karachi Model Collegiate (INST-101) to view KPIs, risk distributions, and Course Demand Forecast.
+
+4
+00:00:51,900 --> 00:01:15,900
+Admins inspect individual student profiles, moderate WhatsApp-style direct and group chats, and review notifications.
+
+5
+00:01:16,500 --> 00:01:35,700
+Class Teacher TCH100 views only their assigned class and uses plain-English What-If calculators for early intervention.
+
+6
+00:01:36,300 --> 00:01:54,540
+Student STU1000 checks their institution, class, teacher, and GPA snapshot, and simulates next-term GPA gains.
+
+7
+00:01:55,140 --> 00:02:15,820
+Data Analyst ANL100 explores cohort comparisons, risk trends, and Model Lab metrics across all four ML models.
+
+8
+00:02:16,420 --> 00:02:21,820
+EduPredict combines Hadoop HDFS, Impala, PySpark, MongoDB, and 53 passing tests. Thank you for watching.
