@@ -118,5 +118,19 @@ You can sign in using the username, staff/student ID, or full name (case-insensi
 
 ## License & Attribution
 
-**Built by Muhammad Habban Madani**  
-ADSE II E-Project - EduPredict (2026)
+**EduPredict — Aptech ADSE-II Big Data eProject (2026)**
+
+- **Faculty Name:** Miss Summaiya Aslam
+- **Batch Code:** `2402B1`
+- **Semester:** `ADSE-II`
+
+### Project Team Members
+
+| Student ID | Name |
+| :--- | :--- |
+| `Student1497925` | Muhammad Habban Madani |
+| `Student1560190` | Umar Bin Amir |
+| `Student1549919` | Zaid Ahmed |
+| `Student1549921` | Muhammad Mubashir |
+| `Student1529123` | Ubaid Ullah |
+| `Student1550977` | Sudais Khan |

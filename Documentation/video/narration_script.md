@@ -1,6 +1,6 @@
 # EduPredict Final Project Demonstration: Narration Script
 
-1. **[00:00 - 00:06]** Welcome to EduPredict, an institution-centric Big Data and Machine Learning academic intelligence platform built for the Aptech ADSE II eProject by Muhammad Habban Madani.
+1. **[00:00 - 00:06]** Welcome to EduPredict, an institution-centric Big Data and Machine Learning academic intelligence platform built for the Aptech ADSE-II eProject (Batch 2402B1, Faculty: Miss Summaiya Aslam) by the EduPredict team: Muhammad Habban Madani, Umar Bin Amir, Zaid Ahmed, Muhammad Mubashir, Ubaid Ullah, and Sudais Khan.
 2. **[00:06 - 00:28]** On the public landing page, visitors can test a live dropout risk simulator, switch between dark and light Liquid Glass themes, and sign in or register under their institution.
 3. **[00:28 - 00:54]** Signing in as School Admin opens the Institution Switcher. Selecting Karachi Model Collegiate (`INST-101`) loads institutional KPIs, risk distributions, and the Course and Stream Demand Forecast.
 4. **[00:54 - 01:18]** Admins can inspect any student's profile in detail, moderate WhatsApp-style direct and group messages, and review real-time notifications.
